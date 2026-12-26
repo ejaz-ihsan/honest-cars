@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honest Cars</title>
+<meta name="theme-color" content="#ffd84a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#5b6670,#9aa5b0);--line:light-dark(#e3e7eb,#262d34);--panel:light-dark(#f5f7f9,#171d23);--yel:#ffd84a;--ok:light-dark(#127a45,#4cc985);--bad:light-dark(#c2261b,#ff6b5e);--warn:light-dark(#9a6400,#f0b429)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.15}.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #2f6fdf;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.hsplit{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 10px}
+.hsplit.three{grid-template-columns:1fr 1fr 1fr;gap:10px}
+.hero .hsplit.three .v{font-size:clamp(16px,4.4vw,30px)}
+.hsplit.three>div+div{padding-left:10px}
+.hsplit>div+div{border-left:1px solid rgba(16,20,24,.18);padding-left:14px}
+.hsplit .who{font-size:13px;font-weight:700;opacity:.75;margin-bottom:2px}
+.hero .hsplit .v{font-size:clamp(20px,5.4vw,40px);margin:0 0 6px;white-space:nowrap}
+.hsplit>div{min-width:0}
+.hsplit .sub{font-size:13px;line-height:1.6}
+.an .tbl th:first-child,.an .tbl td:first-child{position:sticky;left:0;background:var(--bg);z-index:1;min-width:150px;white-space:normal}
+.an .tbl tbody tr:hover td{background:var(--panel)}
+.login{position:fixed;inset:0;background:var(--bg);z-index:50;display:flex;align-items:center;justify-content:center;padding:24px}
+.login form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}
+.login .logo{width:72px;height:72px;border-radius:18px;margin:0 auto 4px}
+.login h2{text-align:center;margin:0}.login p{text-align:center;color:var(--mut);margin:0 0 8px}
+.login input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font-size:16px}
+.linkbtn{border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;padding:8px;font-size:14px}
+.ro .fab,.ro #addCapBtn,.ro #addDueBtn,.ro #sheet form,.ro #sheet .btn:not([data-close]),.ro #sheet .xbtn,.ro #sheet .acts,.ro .xbtn{display:none!important}
+.rotag{display:none;font-size:11px;font-weight:700;background:var(--panel);border-radius:8px;padding:2px 8px;margin-left:6px}.ro .rotag{display:inline-block}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 6px;max-width:820px;margin:0 auto}
+.top h1{font-size:21px;font-weight:800}.top small{color:var(--mut);font-size:13px}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 120px}
+.hero{background:var(--yel);color:#101418;border-radius:18px;padding:18px 20px;margin:8px 0 14px}
+.hero .l{font-size:14px;font-weight:600}.hero .v{font-size:40px;font-weight:800;line-height:1.05;margin:2px 0 8px}
+.hero .row{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tile{background:var(--panel);border-radius:14px;padding:13px 14px}
+.tile .l{color:var(--mut);font-size:13px}.tile .v{font-size:22px;font-weight:800;margin-top:2px}.tile .s{font-size:12px;color:var(--mut)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:20px 0 8px}
+.sec h2{font-size:18px;font-weight:800}.sec span{color:var(--mut);font-size:13px}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--panel);border:0;border-radius:14px;padding:12px 14px;min-height:62px;cursor:pointer}
+.item .m{flex:1}.item .n{font-weight:700}.item .d{font-size:13px;color:var(--mut)}.item .r{text-align:right;font-weight:700;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 9px;margin-top:3px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 15%,transparent)}.pill.bad{background:color-mix(in srgb,var(--bad) 15%,transparent)}.pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent)}
+.empty{color:var(--mut);padding:16px;text-align:center;background:var(--panel);border-radius:14px}
+.seg{display:flex;background:var(--panel);border-radius:12px;padding:4px;margin:6px 0 10px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:9px;font-weight:700;min-height:44px;cursor:pointer;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;margin-bottom:10px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}.scroll{overflow-x:auto}
+.tbl th{text-align:right;color:var(--mut);font-weight:600;font-size:12px;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tr.tot td{font-weight:800;border-bottom:0}
+.inv{background:var(--panel);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.inv h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.inv .ln{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
+.inv .ln:last-child{border:0}.inv .ln span{color:var(--mut)}
+.inv .ln.tot{font-weight:800;border:0}.inv .ln.tot span{color:var(--ink)}
+.inv .ln.hl{font-weight:800;border-bottom:0;margin-top:4px}.inv .ln.hl span{color:var(--ink)}
+.inv .ln.sub{font-size:13.5px;padding:3px 0 3px 14px;border-bottom:0}.inv .ln.sub:last-of-type{border-bottom:1px solid var(--line)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;display:flex;margin:8px 0 4px}.bar i{display:block;height:100%}
+.fab{position:fixed;right:18px;bottom:88px;z-index:6;border:0;background:var(--yel);color:#101418;font-weight:800;border-radius:99px;padding:14px 20px;box-shadow:0 4px 14px rgba(0,0,0,.2);min-height:52px;cursor:pointer}
+</style>
+<header class="top"><div><h1>Honest Cars<span class="rotag">View only</span></h1><small id="sync">Connecting…</small></div><div style="text-align:right"><small class="num" id="todayLbl"></small><br><button class="linkbtn" id="logoutBtn" hidden>Sign out</button></div></header>
+<div class="login" id="login" hidden><form id="loginForm">
+  <img class="logo" src="icon-192.png" alt="">
+  <h2>Honest Cars</h2><p>Partners only. Sign in with the email Ejaz added for you.</p>
+  <input id="lg-email" type="email" autocomplete="email" placeholder="Email" required>
+  <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Password" required>
+  <div class="err" id="lg-err" role="status"></div>
+  <button class="btn" type="submit">Sign in</button>
+  <button class="linkbtn" type="button" id="lg-reset">Forgot password?</button>
+</form></div>
+
+<main class="wrap">
+
+<section id="v-cars" class="view">
+  <div class="hero">
+    <div class="l">Principal hold (money not yet back)</div>
+    <div class="v num" id="c-total">—</div>
+    <div class="hsplit">
+      <div><div class="who">Ejaz</div><div class="v num" id="c-hold">—</div>
+        <div class="sub">In stock cars <b class="num" id="c-h1">—</b></div><div class="sub">Buyers owe <b class="num" id="c-h2">—</b></div><div class="sub">With others <b class="num" id="c-h3">—</b></div></div>
+      <div><div class="who">Mushtaq</div><div class="v num" id="c-mhold">—</div>
+        <div class="sub">In stock cars <b class="num" id="c-m1">—</b></div><div class="sub">Buyers owe <b class="num" id="c-m2">—</b></div></div>
+    </div>
+    <div class="row" style="margin-top:6px;font-weight:500"><span><b id="c-stockn">0</b> cars in stock, total cost <b class="num" id="c-stockval">—</b></span><span>Sold: <b id="c-soldn">0</b></span><span>Profit: <b class="num" id="c-profit">—</b></span></div>
+  </div>
+  <div id="alerts"></div>
+  <div class="seg" role="group" aria-label="Show"><button data-f="stock" aria-pressed="true">In stock</button><button data-f="sold" aria-pressed="false">Sold</button><button data-f="all" aria-pressed="false">All</button></div>
+  <input class="search" id="q" type="search" placeholder="Search car or customer" aria-label="Search car or customer">
+  <div id="carList" class="list"></div>
+  <button class="fab" id="addCarBtn">+ Add car</button>
+</section>
+
+<section id="v-invest" class="view" hidden>
+  <div class="hero">
+    <div class="l">Free cash to buy cars</div>
+    <div class="v num" id="i-free">—</div>
+    <div class="hsplit">
+      <div><div class="who">Ejaz</div><div class="v num" id="i-efree">—</div>
+        <div class="bar" style="background:rgba(16,20,24,.15);margin:0 0 8px"><i id="i-b1" style="background:#101418"></i></div>
+        <div class="sub">Hold <b class="num" id="i-incars">—</b></div><div class="sub">Capital <b class="num" id="i-ecap">—</b></div></div>
+      <div><div class="who">Mushtaq</div><div class="v num" id="i-mfree">—</div>
+        <div class="bar" style="background:rgba(16,20,24,.15);margin:0 0 8px"><i id="i-b2" style="background:#9a6400"></i></div>
+        <div class="sub">Hold <b class="num" id="i-pend">—</b></div><div class="sub">Capital <b class="num" id="i-mcap">—</b></div></div>
+    </div>
+  </div>
+  <div id="invCards"></div>
+  <div class="inv" id="xlCard"></div>
+  <div class="sec"><h2>Money in unsold cars</h2><span>Who funded each car</span></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Car</th><th>Days</th><th>Ejaz</th><th>Mushtaq</th><th>Outside</th></tr></thead><tbody id="stockTbl"></tbody></table></div>
+  <div class="sec"><h2>Capital log</h2><button class="ghost" id="addCapBtn">+ Add entry</button></div>
+  <div id="capList" class="list"></div>
+</section>
+
+<section id="v-pending" class="view" hidden>
+  <div class="hero">
+    <div class="l">Total amount to be recovered</div>
+    <div class="v num" id="p-total">—</div>
+    <div class="hsplit">
+      <div><div class="who">Ejaz</div><div class="v num" id="p-e">—</div>
+        <div class="sub">From buyers <b class="num" id="p-eb">—</b></div><div class="sub">Other dues <b class="num" id="p-dues">—</b></div></div>
+      <div><div class="who">Mushtaq</div><div class="v num" id="p-m">—</div>
+        <div class="sub">From buyers <b class="num" id="p-mb">—</b></div><div class="sub" id="p-mdw">Other dues <b class="num" id="p-md">—</b></div></div>
+    </div>
+    <div class="row" style="font-weight:500"><span>All buyers owe: <b class="num" id="p-buyers">—</b></span></div>
+  </div>
+  <div class="sec"><h2>CC (documents) pending</h2><span id="cc-n"></span></div>
+  <div class="tiles"><div class="tile"><div class="l">Buyers holding (we get after CC)</div><div class="v num ok" id="cc-in">—</div></div><div class="tile"><div class="l">We hold for sellers (we pay after CC)</div><div class="v num bad" id="cc-out">—</div></div></div>
+  <div id="ccList" class="list"></div>
+  <div class="sec"><h2>From car buyers</h2><span id="p-bn"></span></div>
+  <div id="pBuyers" class="list"></div>
+  <div class="sec"><h2>Money with others</h2><span>Not cars for sale</span></div>
+  <div id="pHeld" class="list"></div>
+  <div class="sec"><h2>Other dues</h2><button class="ghost" id="addDueBtn">+ Add due</button></div>
+  <div id="pDues" class="list"></div>
+  <div class="sec"><h2>Settled dues</h2></div>
+  <div id="pSettled" class="list"></div>
+</section>
+
+<section id="v-pl" class="view" hidden>
+  <div class="hero">
+    <div class="l">Total profit</div>
+    <div class="v num" id="l-total">—</div>
+    <div class="hsplit three">
+      <div><div class="who">Ejaz</div><div class="v num" id="l-ejaz">—</div><div class="sub" id="l-ep">—</div></div>
+      <div><div class="who">Shakeel</div><div class="v num" id="l-shakeel">—</div><div class="sub" id="l-sp">—</div></div>
+      <div><div class="who">Mushtaq</div><div class="v num" id="l-mushtaq">—</div><div class="sub" id="l-mp">—</div></div>
+    </div>
+    <div class="row" id="l-outwrap" style="font-weight:500"><span>Outside partners <b class="num" id="l-out">—</b></span></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><div class="l">Cars sold</div><div class="v num" id="l-sold">—</div><div class="s">Avg profit <span id="l-avg">—</span></div></div>
+    <div class="tile"><div class="l">Avg days to sell</div><div class="v num" id="l-days">—</div><div class="s">Target 15 days or less</div></div>
+    <div class="tile"><div class="l">Return on capital</div><div class="v num" id="l-roi">—</div><div class="s">Profit ÷ capital</div></div>
+    <div class="tile"><div class="l">Cars at a loss</div><div class="v num bad" id="l-loss">—</div><div class="s" id="l-lossamt"></div></div>
+  </div>
+  <div class="sec"><h2>Month by month</h2><span>By month of sale</span></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Month</th><th>Cars</th><th>Profit</th><th>Ejaz</th><th>Shakeel</th><th>Mushtaq</th></tr></thead><tbody id="mTbl"></tbody></table></div>
+  <div class="sec"><h2>Fast vs slow cars</h2></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Group</th><th>Cars</th><th>Avg days</th><th>Profit/car</th><th>Margin</th></tr></thead><tbody id="fsTbl"></tbody></table></div>
+  <div class="sec"><h2>Every sold car</h2><span>Best profit first</span></div>
+  <div class="scroll"><table class="tbl"><thead><tr><th>Car</th><th>Days</th><th>Profit</th><th>Ejaz</th><th>Shakeel</th><th>Mushtaq</th></tr></thead><tbody id="carPl"></tbody></table></div>
+  <p style="color:var(--mut);font-size:13px">Profit rule: Mushtaq gets ₹5,000 per ₹1 lakh of his money in a car (never more than that car's profit; ₹0 on a loss). Any outside partner's share comes off next. The rest is split 50:50 between Ejaz and Shakeel.</p>
+</section>
+<section id="v-an" class="view" hidden>
+  <div class="hero">
+    <div class="l">All cars · analytics</div>
+    <div class="v num" id="a-n">—</div>
+    <div class="row" style="font-weight:500;margin-bottom:6px"><span id="a-sub">—</span></div>
+    <div class="hsplit three">
+      <div><div class="who">Avg days to sell</div><div class="v num" id="a-days">—</div></div>
+      <div><div class="who">Avg margin</div><div class="v num" id="a-mar">—</div></div>
+      <div><div class="who">Avg profit per car</div><div class="v num" id="a-ppd">—</div></div>
+    </div>
+  </div>
+  <div class="seg" role="group" aria-label="Show cars" id="aSeg"><button data-af="all" aria-pressed="true">All</button><button data-af="sold" aria-pressed="false">Sold</button><button data-af="stock" aria-pressed="false">In stock</button></div>
+  <label class="fl" style="margin:0 0 10px">Sort by<select id="aSort"><option value="sno">S.No</option><option value="profit">Profit (high to low)</option><option value="margin">Margin % (high to low)</option><option value="ppd">Profit per day (high to low)</option><option value="days">Days (low to high)</option><option value="cost">Cost (high to low)</option><option value="bought">Date bought (newest)</option></select></label>
+  <div class="scroll an"><table class="tbl"><thead><tr><th>Car</th><th>Status</th><th>Bought</th><th>Sold</th><th>Days</th><th>Cost</th><th>Sold for</th><th>Profit</th><th>Margin</th><th>₹ / day</th><th>Ejaz money</th><th>Mushtaq money</th><th>Outside</th><th>Ejaz profit</th><th>Shakeel</th><th>Mushtaq profit</th></tr></thead><tbody id="aTbl"></tbody></table></div>
+  <p class="hint">Tap a row to open the car. Swipe the table sideways to see all columns.</p>
+</section>
+</main>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav.tabs div{display:flex;max-width:820px;width:100%;gap:4px}
+nav.tabs button{flex:1;border:0;background:none;padding:6px 2px;border-radius:12px;font-weight:700;font-size:12px;min-height:54px;cursor:pointer;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:1px}
+nav.tabs button b{font-size:19px;line-height:1.1}
+nav.tabs button[aria-current=page]{color:var(--ink);background:var(--panel)}
+.sheetBg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:600px;border-radius:20px 20px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto}
+.sheet h3{font-size:21px;font-weight:800}
+.hint{color:var(--mut);font-size:13px;font-weight:500}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.kv div{background:var(--panel);border-radius:12px;padding:9px 12px}.kv span{display:block;color:var(--mut);font-size:12px}.kv b{font-size:16px}
+.brk{background:var(--panel);border-radius:12px;padding:4px 12px;margin:8px 0}
+.brk div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.brk div:last-child{border:0}.brk span{color:var(--mut)}.brk .t{font-weight:800}
+.brk small{display:block;color:var(--mut);font-size:12px;white-space:pre-line}
+h4{margin:16px 0 4px;font-size:15px;font-weight:800}
+form.f{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+label.fl{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:14px}
+label.fl input,label.fl textarea,label.fl select{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;min-height:48px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;min-height:50px;cursor:pointer;background:#101418;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--yel);color:#101418}}
+:root[data-theme=dark] .btn{background:var(--yel);color:#101418}
+.btn.sec2{background:var(--panel);color:var(--ink)}.btn.danger{background:none;color:var(--bad);border:1px solid var(--bad)}
+.ghost{border:1px solid var(--line);background:none;border-radius:10px;padding:7px 12px;font-weight:700;min-height:44px;cursor:pointer}
+.acts{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.total{display:flex;justify-content:space-between;align-items:baseline;background:var(--yel);color:#101418;border-radius:12px;padding:11px 14px;font-weight:700}.total b{font-size:20px}
+.err{color:var(--bad);font-weight:700;min-height:1.2em}
+.xbtn{border:0;background:none;color:var(--bad);font-weight:700;cursor:pointer;padding:4px 8px;min-height:36px}
+</style>
+<nav class="tabs" aria-label="Main"><div>
+  <button data-v="cars" aria-current="page"><b>🚗</b>Cars log</button>
+  <button data-v="invest"><b>₹</b>Investment</button>
+  <button data-v="pending"><b>⏳</b>Pending</button>
+  <button data-v="pl"><b>📈</b>Profit &amp; loss</button>
+  <button data-v="an"><b>📊</b>Analytics</button>
+</div></nav>
+<div class="sheetBg" id="sheetBg" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-title"></div></div>
+
+<script>
+{
+const $ = (i) => document.getElementById(i);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const inr = (n) => (n == null || isNaN(n) ? '—' : (n < 0 ? '−₹' : '₹') + Math.abs(Math.round(n)).toLocaleString('en-IN'));
+const lakh = (n) => (n == null || isNaN(n) ? '—' : (n < 0 ? '−' : '') + '₹' + (Math.abs(n) / 1e5).toFixed(2) + ' L');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+const dn = (s) => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 86400000; };
+const fmtD = (s) => (s ? new Date(dn(s) * 86400000).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: '2-digit', timeZone: 'UTC' }) : '—');
+const monthLbl = (k) => new Date(dn(k + '-01') * 86400000).toLocaleDateString('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const n0 = (v) => (+v || 0);
+const uid = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const LIMIT = 20, PUSH = 10;
+const ccBuyOpen = (c) => (n0(c.ccBuyHold) > 0 && !c.ccBuyDone ? n0(c.ccBuyHold) : 0);
+const ccSellOpen = (c) => (c.status === 'sold' && n0(c.ccSellHold) > 0 && !c.ccSellDone ? n0(c.ccSellHold) : 0);
+const cutOf = (c) => n0(c.cutoff ?? c.target) || null;
+const pv = (v) => (v == null || v === '' ? null : +v);
+function priceLadder(c) {
+  const d = daysOf(c), late = d != null && d > LIMIT, cut = cutOf(c), cost = costOf(c);
+  const row = (l, v, hint, on) => `<div${on ? ' style="background:var(--yel);color:#101418;margin:0 -12px;padding:8px 12px;border-radius:10px"' : ''}><span${on ? ' style="color:#101418"' : ''}>${l}<small${on ? ' style="color:#101418"' : ''}>${hint}</small></span><b class="num">${v ? esc(inr(v)) : '—'}${v && cost ? `<small style="text-align:right${on ? ';color:#101418' : ''}">${esc(inr(v - cost))} profit</small>` : ''}</b></div>`;
+  return '<div class="brk">'
+    + row('1. Asking price', pv(c.askingPrice), 'Say this first to the customer', false)
+    + row('2. Final price', pv(c.finalPrice), 'Say "this is final" while bargaining', false)
+    + row('3. Internal cut-off', cut, 'Our main target – don\'t go below', !late)
+    + row('4. Minimum price', pv(c.minPrice), late ? `Allowed now: parked ${d} days (over ${LIMIT})` : `Only after ${LIMIT} days parked`, late)
+    + '</div>';
+}
+const CATS = [['commission', 'Commission'], ['repair', 'Repair'], ['fuel', 'Fuel'], ['recovery', 'Recovery'], ['cleaning', 'Interior cleaning & rubbing'], ['washing', 'Washing'], ['accessories', 'Accessories'], ['travel', 'Travel'], ['other', 'Other']];
+const catName = (k) => (CATS.find((c) => c[0] === k) || [, k])[1];
+const PAYERS = ['Business', 'Ejaz', 'Shakeel', 'Mushtaq'];
+
+let db = null, cars = [], exps = [], recs = [], dues = [], caps = [];
+let view = 'cars', filter = 'stock', aFilter = 'all', aSort = 'sno';
+
+const expOf = (id) => exps.filter((e) => e.carId === id);
+const recOf = (id) => recs.filter((r) => r.carId === id);
+const costOf = (c) => n0(c.buyPrice) + expOf(c.id).reduce((s, e) => s + n0(e.amount), 0);
+const mushOf = (c) => n0(c.mushtaqInv);
+const outOf = (c) => n0(c.outsideInv);
+const ejazOf = (c) => Math.max(0, costOf(c) - mushOf(c) - outOf(c));
+const daysOf = (c) => (c.bought ? Math.round(dn(c.status === 'sold' && c.soldOn ? c.soldOn : today()) - dn(c.bought)) : null);
+const profitOf = (c) => (c.status === 'sold' ? n0(c.soldPrice) - costOf(c) : null);
+const receivedOf = (c) => recOf(c.id).reduce((s, r) => s + n0(r.amount), 0);
+const pendingOf = (c) => (c.status === 'sold' ? Math.max(0, n0(c.soldPrice) - receivedOf(c)) : 0);
+// Buyer's CC hold is Ejaz's money: he pays partners' profit share from his own pocket before it comes in.
+// Any other unpaid balance is counted against Mushtaq's money first (as in the Excel), then Ejaz.
+// If the profit is not yet shared, the first part of what the buyer still owes is that profit, not anyone's principal.
+function pendSplit(c) {
+  const all = pendingOf(c), pr = Math.max(0, n0(profitOf(c)));
+  const profitUnpaid = c.profitPending ? Math.min(all, pr) : 0, principal = all - profitUnpaid;
+  const cc = c.profitPending ? 0 : Math.min(principal, c.ccSellDone ? 0 : n0(c.ccSellHold)), rest = principal - cc;
+  const m = Math.min(rest, mushOf(c));
+  // ccOwner 'Mushtaq': his money is the part still held (as in the Excel for Etios and Ertiga)
+  if (c.ccOwner === 'Mushtaq') { const mm = Math.min(principal, mushOf(c)); return { mushtaq: mm, ejaz: principal - mm, cc: 0, ccM: cc, profitUnpaid, principal, all }; }
+  return { mushtaq: m, ejaz: cc + (rest - m), cc, profitUnpaid, principal, all };
+}
+function split(c) {
+  const p = profitOf(c);
+  if (p == null) return null;
+  const auto = mushOf(c) > 0 && p > 0 ? Math.min(Math.round(mushOf(c) * 0.05), p) : 0;
+  const m = c.mushtaqShare != null && c.mushtaqShare !== '' ? n0(c.mushtaqShare) : auto;
+  const o = n0(c.outsideShare);
+  const rest = p - m - o;
+  return { profit: p, mushtaq: m, mushtaqAuto: auto, outside: o, ejaz: rest / 2, shakeel: rest / 2 };
+}
+const capitalOf = (who) => caps.filter((k) => k.investor === who).reduce((s, k) => s + (k.type === 'withdraw' ? -1 : 1) * n0(k.amount), 0);
+
+function show(v) {
+  view = v;
+  document.querySelectorAll('.view').forEach((s) => (s.hidden = s.id !== 'v-' + v));
+  document.querySelectorAll('nav.tabs button').forEach((b) => (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
+  if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
+  scrollTo(0, 0);
+}
+
+function carItem(c) {
+  const d = daysOf(c);
+  let right, pill;
+  if (c.status === 'sold') {
+    const s = split(c), pend = pendingOf(c);
+    right = `<div class="r num ${s.profit < 0 ? 'bad' : 'ok'}">${esc(inr(s.profit))}</div>`;
+    pill = `<span class="pill ${d != null && d > 15 ? 'warn' : 'ok'}">Sold${d != null ? ' in ' + d + ' days' : ''}</span>` + (pend ? ` <span class="pill bad">${esc(inr(pend))} pending${ccSellOpen(c) ? ' (incl. CC)' : ''}</span>` : '');
+  } else {
+    const k = c.status === 'held' ? 'warn' : d == null ? 'warn' : d > LIMIT ? 'bad' : d > PUSH ? 'warn' : 'ok';
+    const late = d != null && d > LIMIT, tgt = late && pv(c.minPrice) ? pv(c.minPrice) : cutOf(c);
+    right = `<div class="r num">${esc(lakh(costOf(c)))}${tgt ? `<div class="d" style="font-weight:600">${late && pv(c.minPrice) ? 'Min' : 'Cut-off'} ${esc(lakh(tgt))}</div>` : ''}</div>`;
+    pill = `<span class="pill ${k}">${d == null ? 'No date' : (d > LIMIT ? 'Sell now · ' : d > PUSH ? 'Push sale · ' : '') + d + ' days'}</span>`;
+  }
+  if (c.status === 'held') { right = `<div class="r num">${esc(inr(costOf(c)))}</div>`; pill = '<span class="pill warn">Money with others</span>'; }
+  if (c.noPL) pill += ' <span class="pill warn">Not in profit report</span>';
+  if (ccBuyOpen(c) || ccSellOpen(c)) pill += ' <span class="pill warn">CC pending</span>';
+  if (c.status === 'sold' && c.profitPending) pill += ' <span class="pill warn">Profit not shared</span>';
+  return `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}${c.year && !String(c.model).includes(String(c.year)) ? ' · ' + esc(c.year) : ''}</div><div class="d">${[c.variant, c.color].filter(Boolean).map(esc).join(' · ')}${c.variant || c.color ? ' · ' : ''}Bought ${esc(fmtD(c.bought))}${c.customer ? ' · ' + esc(c.customer) : ''}</div>${pill}</div>${right}</button>`;
+}
+
+function render() {
+  $('todayLbl').textContent = fmtD(today());
+  const stock = cars.filter((c) => c.status === 'stock'), held = cars.filter((c) => c.status === 'held');
+  const soldAll = cars.filter((c) => c.status === 'sold'), sold = soldAll.filter((c) => !c.noPL);
+  const splits = sold.map(split);
+  const tot = (k) => splits.reduce((s, x) => s + x[k], 0);
+  const profit = tot('profit');
+
+  // Cars
+  $('c-stockval').textContent = inr(stock.reduce((s, c) => s + costOf(c), 0));
+  { const h1 = stock.reduce((s, c) => s + ejazOf(c), 0), h2 = soldAll.reduce((s, c) => s + pendSplit(c).ejaz, 0), h3 = held.reduce((s, c) => s + ejazOf(c), 0);
+    $('c-hold').textContent = inr(h1 + h2 + h3); $('c-h1').textContent = inr(h1); $('c-h2').textContent = inr(h2); $('c-h3').textContent = inr(h3);
+    const m1 = stock.reduce((s, c) => s + mushOf(c), 0), m2 = soldAll.reduce((s, c) => s + pendSplit(c).mushtaq, 0);
+    $('c-mhold').textContent = inr(m1 + m2); $('c-total').textContent = inr(h1 + h2 + h3 + m1 + m2); $('c-m1').textContent = inr(m1); $('c-m2').textContent = inr(m2); }
+  $('c-stockn').textContent = stock.length; $('c-soldn').textContent = sold.length; $('c-profit').textContent = lakh(profit);
+  const al = [], late = stock.filter((c) => daysOf(c) > LIMIT);
+  if (late.length) al.push(['bad', `${late.length} car${late.length > 1 ? 's' : ''} parked over ${LIMIT} days: ${late.map((c) => c.model).join(', ')}. Sell now.`]);
+  const last = cars.map((c) => c.bought).filter(Boolean).sort().pop();
+  if (last && dn(today()) - dn(last) > 7) al.push(['warn', `No car bought for ${Math.round(dn(today()) - dn(last))} days.`]);
+  $('alerts').innerHTML = al.map(([k, t]) => `<div class="${k}" style="padding:12px 14px;border-radius:14px;font-weight:700;margin-bottom:8px;border:1px solid currentColor">${esc(t)}</div>`).join('');
+  const q = $('q').value.trim().toLowerCase();
+  let list = filter === 'stock' ? stock : filter === 'sold' ? soldAll : cars.slice();
+  if (q) list = list.filter((c) => (c.model + ' ' + (c.variant || '') + ' ' + (c.color || '') + ' ' + (c.customer || '')).toLowerCase().includes(q));
+  list = list.slice().sort((a, b) => (filter === 'sold' ? (b.soldOn || '').localeCompare(a.soldOn || '') : (b.bought || '').localeCompare(a.bought || '')));
+  $('carList').innerHTML = list.length ? list.map(carItem).join('') : '<div class="empty">No cars here.</div>';
+
+  // Investment
+  const inv = ['Ejaz', 'Mushtaq'].map((who) => {
+    const cap = capitalOf(who);
+    const key = who === 'Ejaz' ? ejazOf : mushOf;
+    const inCars = stock.reduce((s, c) => s + key(c), 0) + (who === 'Ejaz' ? held.reduce((s, c) => s + ejazOf(c), 0) : 0);
+    const pend = soldAll.reduce((s, c) => s + pendSplit(c)[who === 'Ejaz' ? 'ejaz' : 'mushtaq'], 0);
+    const prof = who === 'Ejaz' ? tot('ejaz') : tot('mushtaq');
+    const owe = who === 'Ejaz' ? cars.reduce((s, c) => s + ccBuyOpen(c), 0) : 0;
+    return { who, cap, inCars, pend, owe, free: cap - inCars - pend + owe, prof };
+  });
+  const T = (k) => inv.reduce((s, x) => s + x[k], 0);
+  $('i-free').textContent = inr(T('free')); $('i-incars').textContent = inr(T('inCars')); $('i-pend').textContent = inr(T('pend'));
+  const cap = T('cap') || 1;
+  $('i-b1').style.width = Math.min(100, T('inCars') / cap * 100) + '%'; $('i-b2').style.width = Math.min(100, T('pend') / cap * 100) + '%';
+  {
+    const eStock = stock.reduce((s, c) => s + ejazOf(c), 0), eHeld = held.reduce((s, c) => s + ejazOf(c), 0);
+    const pendAll = soldAll.reduce((s, c) => s + pendSplit(c).ejaz, 0), profWait = soldAll.reduce((s, c) => s + pendSplit(c).profitUnpaid, 0), pendM = soldAll.reduce((s, c) => s + pendSplit(c).mushtaq, 0), ccHeldE = soldAll.reduce((s, c) => s + pendSplit(c).cc, 0);
+    const eHold = eStock + pendAll + eHeld, owe = cars.reduce((s, c) => s + ccBuyOpen(c), 0);
+    const eCap = capitalOf('Ejaz'), eFree = eCap - eHold + owe;
+    const mStock = stock.reduce((s, c) => s + mushOf(c), 0), mHold = mStock + pendM, mCap = capitalOf('Mushtaq'), mFree = mCap - mHold;
+    const L = (label, v, cls = '', sub = '') => `<div class="ln${sub ? ' sub' : ''}"><span>${label}</span><b class="num ${cls}">${esc(v)}</b></div>`;
+    $('invCards').innerHTML = `<div class="inv"><h3>Ejaz · main investor</h3>`
+      + L('Capital put in', inr(eCap))
+      + `<div class="ln hl"><span>Investment hold (not yet back)</span><b class="num">${esc(inr(eHold))}</b></div>`
+      + L('In unsold cars', inr(eStock), '', 1)
+      + L('Buyers still owe', inr(pendAll), '', 1)
+      + (eHeld ? L('Money with others', inr(eHeld), '', 1) : '')
+      + (owe ? L('CC money we hold for sellers (to pay)', '+' + inr(owe)) : '')
+      + L('Profit earned so far', inr(tot('ejaz')), 'ok')
+      + `<div class="ln tot"><span>Free cash</span><b class="num ${eFree < 0 ? 'bad' : ''}">${esc(inr(eFree))}</b></div></div>`
+      + `<div class="inv"><h3>Mushtaq (Hafeez Saab) · investor</h3>`
+      + L('Capital put in', inr(mCap))
+      + `<div class="ln hl"><span>Investment hold (not yet back)</span><b class="num">${esc(inr(mHold))}</b></div>`
+      + L('In unsold cars', inr(mStock), '', 1)
+      + L('Buyers still owe', inr(pendM), '', 1)
+      + L('Profit earned so far', inr(tot('mushtaq')), 'ok')
+      + `<div class="ln tot"><span>Free cash</span><b class="num ${mFree < 0 ? 'bad' : ''}">${esc(inr(mFree))}</b></div></div>`
+      + `<div class="inv"><h3>Shakeel · working partner</h3>` + L('Capital', 'None (50% profit partner)') + (profWait ? L('To pay Shakeel when buyers pay', inr(soldAll.reduce((s, c) => s + (c.profitPending ? split(c).shakeel : 0), 0)), 'warn') : '') + `<div class="ln tot"><span>Profit earned so far</span><b class="num ok">${esc(inr(tot('shakeel')))}</b></div></div>`;
+    $('xlCard').innerHTML = `<h3>Business totals</h3>`
+      + L('Total capital (Ejaz + Mushtaq)', inr(eCap + mCap))
+      + L('Total selling value (all cars sold)', inr(cars.reduce((s, c) => s + n0(c.soldPrice), 0)))
+      + L('Total profit', inr(profit), 'ok')
+      + `<div class="ln tot"><span>Total free cash</span><b class="num">${esc(inr(eFree + mFree))}</b></div>`;
+    $('i-free').textContent = inr(eFree + mFree); $('i-efree').textContent = inr(eFree); $('i-mfree').textContent = inr(mFree); $('i-incars').textContent = inr(eHold); $('i-pend').textContent = inr(mHold);
+    $('i-ecap').textContent = inr(eCap); $('i-mcap').textContent = inr(mCap); $('i-b1').style.width = Math.min(100, eHold / (eCap || 1) * 100) + '%'; $('i-b2').style.width = Math.min(100, mHold / (mCap || 1) * 100) + '%';
+  }
+  $('stockTbl').innerHTML = stock.length ? stock.sort((a, b) => (daysOf(b) ?? -1) - (daysOf(a) ?? -1)).map((c) => `<tr><td>${esc(c.model)}</td><td class="${daysOf(c) > LIMIT ? 'bad' : ''}">${daysOf(c) ?? '—'}</td><td>${esc(inr(ejazOf(c)))}</td><td>${esc(inr(mushOf(c)))}</td><td>${esc(inr(outOf(c)))}</td></tr>`).join('')
+    + `<tr class="tot"><td>Total</td><td></td><td>${esc(inr(stock.reduce((s, c) => s + ejazOf(c), 0)))}</td><td>${esc(inr(stock.reduce((s, c) => s + mushOf(c), 0)))}</td><td>${esc(inr(stock.reduce((s, c) => s + outOf(c), 0)))}</td></tr>` : '<tr><td colspan="5">No cars in stock</td></tr>';
+  $('capList').innerHTML = caps.length ? caps.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '')).map((k) => `<button class="item" data-cap="${esc(k.id)}"><div class="m"><div class="n">${esc(k.investor)} · ${k.type === 'withdraw' ? 'Withdraw' : k.type === 'topup' ? 'Top up' : 'Starting capital'}</div><div class="d">${esc(fmtD(k.date))}${k.note ? ' · ' + esc(k.note) : ''}</div></div><div class="r num ${k.type === 'withdraw' ? 'bad' : 'ok'}">${k.type === 'withdraw' ? '−' : '+'}${esc(inr(k.amount))}</div></button>`).join('') : '<div class="empty">No entries.</div>';
+
+  // Pending
+  const pb = soldAll.filter((c) => pendingOf(c) > 0).sort((a, b) => pendingOf(b) - pendingOf(a));
+  const openDues = dues.filter((d) => !d.settled), doneDues = dues.filter((d) => d.settled);
+  const pbT = pb.reduce((s, c) => s + pendingOf(c), 0), phT = held.reduce((s, c) => s + costOf(c), 0), pdT = openDues.reduce((s, d) => s + n0(d.amount), 0) + phT;
+  $('pHeld').innerHTML = held.length ? held.map((c) => `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}</div><div class="d">${esc(c.notes ? c.notes.split('\n')[0] : 'Money given out')}</div></div><div class="r num bad">${esc(inr(costOf(c)))}</div></button>`).join('') : '<div class="empty">None.</div>';
+  const ccIn = cars.filter((c) => ccSellOpen(c)), ccOut = cars.filter((c) => ccBuyOpen(c));
+  $('cc-in').textContent = inr(ccIn.reduce((s, c) => s + ccSellOpen(c), 0)); $('cc-out').textContent = inr(ccOut.reduce((s, c) => s + ccBuyOpen(c), 0));
+  $('cc-n').textContent = (ccIn.length + ccOut.length) + ' open';
+  $('ccList').innerHTML = (ccIn.map((c) => `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}</div><div class="d">Buyer ${esc(c.customer || '')} holding till we finish CC · sold ${esc(fmtD(c.soldOn))}</div><span class="pill ok">We will receive</span></div><div class="r num ok">${esc(inr(ccSellOpen(c)))}</div></button>`).join('')
+    + ccOut.map((c) => `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}</div><div class="d">Seller's CC money we kept · bought ${esc(fmtD(c.bought))}</div><span class="pill bad">We will pay</span></div><div class="r num bad">${esc(inr(ccBuyOpen(c)))}</div></button>`).join('')) || '<div class="empty">No CC pending.</div>';
+  { const mb = soldAll.reduce((s, c) => s + pendSplit(c).mushtaq, 0), md = held.reduce((s, c) => s + mushOf(c), 0), pp = soldAll.reduce((s, c) => s + pendSplit(c).profitUnpaid, 0);
+    $('p-m').textContent = inr(mb + md); $('p-mb').textContent = inr(mb); $('p-md').textContent = inr(md); $('p-mdw').hidden = !md;
+    $('p-e').textContent = inr(pbT + pdT - mb - md); $('p-eb').textContent = inr(pbT - mb); }
+  $('p-total').textContent = inr(pbT + pdT); $('p-buyers').textContent = inr(pbT); $('p-dues').textContent = inr(pdT - held.reduce((s, c) => s + mushOf(c), 0)); $('p-bn').textContent = pb.length + ' cars';
+  $('pBuyers').innerHTML = pb.length ? pb.map((c) => `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}</div><div class="d">Sold ${esc(fmtD(c.soldOn))} for ${esc(inr(c.soldPrice))}${c.customer ? ' · ' + esc(c.customer) : ''}</div><span class="pill warn">${Math.round(dn(today()) - dn(c.soldOn || today()))} days since sale</span></div><div class="r num bad">${esc(inr(pendingOf(c)))}</div></button>`).join('') : '<div class="empty">Nothing pending from buyers.</div>';
+  const dueItem = (d) => `<button class="item" data-due="${esc(d.id)}"><div class="m"><div class="n">${esc(d.who)}</div><div class="d">${esc(fmtD(d.date))}${d.note ? ' · ' + esc(d.note) : ''}</div></div><div class="r num ${d.settled ? 'ok' : 'bad'}">${esc(inr(d.amount))}</div></button>`;
+  $('pDues').innerHTML = openDues.length ? openDues.map(dueItem).join('') : '<div class="empty">No open dues.</div>';
+  $('pSettled').innerHTML = doneDues.length ? doneDues.map(dueItem).join('') : '<div class="empty">None yet.</div>';
+
+  // P&L
+  $('l-total').textContent = inr(profit); $('l-ejaz').textContent = inr(tot('ejaz')); $('l-shakeel').textContent = inr(tot('shakeel')); $('l-mushtaq').textContent = inr(tot('mushtaq'));
+  { const pc = (k) => (profit ? Math.round(tot(k) / profit * 100) : 0) + '% of profit'; $('l-ep').textContent = pc('ejaz'); $('l-sp').textContent = pc('shakeel'); $('l-mp').textContent = pc('mushtaq'); }
+  $('l-out').textContent = inr(tot('outside')); $('l-outwrap').hidden = !tot('outside');
+  $('l-sold').textContent = sold.length; $('l-avg').textContent = sold.length ? inr(profit / sold.length) : '—';
+  const dd = sold.map(daysOf).filter((x) => x != null);
+  $('l-days').textContent = dd.length ? (dd.reduce((a, b) => a + b, 0) / dd.length).toFixed(1) : '—';
+  $('l-roi').textContent = T('cap') ? (profit / T('cap') * 100).toFixed(1) + '%' : '—';
+  const losses = splits.filter((s) => s.profit < 0);
+  $('l-loss').textContent = losses.length; $('l-lossamt').textContent = losses.length ? 'Lost ' + inr(-losses.reduce((s, x) => s + x.profit, 0)) : 'None';
+  const months = new Map();
+  sold.forEach((c) => { const k = (c.soldOn || 'No date').slice(0, 7), s = split(c), m = months.get(k) || { n: 0, profit: 0, ejaz: 0, shakeel: 0, mushtaq: 0 }; m.n++; ['profit', 'ejaz', 'shakeel', 'mushtaq'].forEach((f) => (m[f] += s[f])); months.set(k, m); });
+  const mk = [...months.keys()].sort();
+  $('mTbl').innerHTML = mk.map((k) => { const m = months.get(k); return `<tr><td>${esc(k.length === 7 ? monthLbl(k) : k)}</td><td>${m.n}</td><td class="${m.profit < 0 ? 'bad' : ''}">${esc(inr(m.profit))}</td><td>${esc(inr(m.ejaz))}</td><td>${esc(inr(m.shakeel))}</td><td>${esc(inr(m.mushtaq))}</td></tr>`; }).join('')
+    + `<tr class="tot"><td>Total</td><td>${sold.length}</td><td>${esc(inr(profit))}</td><td>${esc(inr(tot('ejaz')))}</td><td>${esc(inr(tot('shakeel')))}</td><td>${esc(inr(tot('mushtaq')))}</td></tr>`;
+  const grp = (name, arr) => { if (!arr.length) return `<tr><td>${name}</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>`; const p = arr.reduce((s, c) => s + profitOf(c), 0), cost = arr.reduce((s, c) => s + costOf(c), 0); return `<tr><td>${name}</td><td>${arr.length}</td><td>${(arr.reduce((s, c) => s + daysOf(c), 0) / arr.length).toFixed(1)}</td><td>${esc(inr(p / arr.length))}</td><td>${cost ? (p / cost * 100).toFixed(1) + '%' : '—'}</td></tr>`; };
+  const wd = sold.filter((c) => daysOf(c) != null);
+  $('fsTbl').innerHTML = grp('<span class="ok">Fast (≤15 days)</span>', wd.filter((c) => daysOf(c) <= 15)) + grp('<span class="bad">Slow (over 15)</span>', wd.filter((c) => daysOf(c) > 15));
+  $('carPl').innerHTML = sold.slice().sort((a, b) => profitOf(b) - profitOf(a)).map((c) => { const s = split(c); return `<tr><td>${esc(c.model)}</td><td>${daysOf(c) ?? '—'}</td><td class="${s.profit < 0 ? 'bad' : ''}">${esc(inr(s.profit))}</td><td>${esc(inr(s.ejaz))}</td><td>${esc(inr(s.shakeel))}</td><td>${esc(inr(s.mushtaq))}</td></tr>`; }).join('');
+  // Analytics
+  { const done = soldAll.filter((c) => !c.noPL);
+    const dd = done.map(daysOf).filter((x) => x != null), pT = done.reduce((s, c) => s + profitOf(c), 0), cT = done.reduce((s, c) => s + costOf(c), 0), dT = dd.reduce((s, x) => s + x, 0);
+    $('a-n').textContent = cars.length + ' cars'; $('a-sub').textContent = soldAll.length + ' sold' + (soldAll.length !== done.length ? ' (' + done.length + ' in profit report)' : '') + ' · ' + stock.length + ' in stock' + (held.length ? ' · ' + held.length + ' with others' : '');
+    $('a-days').textContent = dd.length ? (dT / dd.length).toFixed(1) : '—'; $('a-mar').textContent = cT ? (pT / cT * 100).toFixed(1) + '%' : '—'; $('a-ppd').textContent = done.length ? inr(pT / done.length) : '—';
+    const row = (c) => { const sold = c.status === 'sold', p = sold && !c.noPL ? profitOf(c) : null, cost = costOf(c), d = daysOf(c), sp = p != null ? split(c) : null;
+      return { c, sold, p, cost, d, m: p != null && cost ? p / cost * 100 : null, ppd: p != null && d ? p / d : null, sp }; };
+    let rows = cars.map(row).filter((r) => aFilter === 'all' || (aFilter === 'sold' ? r.sold : r.c.status === 'stock'));
+    const by = { sno: (a, b) => n0(a.c.sno) - n0(b.c.sno), profit: (a, b) => (b.p ?? -1e12) - (a.p ?? -1e12), margin: (a, b) => (b.m ?? -1e12) - (a.m ?? -1e12), ppd: (a, b) => (b.ppd ?? -1e12) - (a.ppd ?? -1e12), days: (a, b) => (a.d ?? 1e9) - (b.d ?? 1e9), cost: (a, b) => b.cost - a.cost, bought: (a, b) => (b.c.bought || '').localeCompare(a.c.bought || '') };
+    rows.sort(by[aSort] || by.sno);
+    const st = (c) => c.status === 'sold' ? '<span class="pill ok">Sold</span>' : c.status === 'held' ? '<span class="pill">With others</span>' : `<span class="pill ${daysOf(c) > LIMIT ? 'bad' : ''}">In stock</span>`;
+    const I = (v) => v == null ? '—' : esc(inr(v));
+    const sum = (f) => rows.reduce((s, r) => s + n0(f(r)), 0);
+    $('aTbl').innerHTML = rows.map((r) => { const c = r.c, nm = esc(c.model) + (c.year && !String(c.model).includes(String(c.year)) ? ' ' + esc(c.year) : ''), sub = [c.variant, c.color].filter(Boolean).map(esc).join(' · ');
+      return `<tr data-car="${esc(c.id)}" style="cursor:pointer"><td><b>${esc(c.sno ?? '')}.</b> ${nm}${sub ? `<div class="hint" style="margin:0">${sub}</div>` : ''}</td><td>${st(c)}</td><td>${esc(fmtD(c.bought))}</td><td>${r.sold ? esc(fmtD(c.soldOn)) : '—'}</td><td class="${!r.sold && r.d > LIMIT ? 'bad' : ''}">${r.d ?? '—'}</td><td>${I(r.cost)}</td><td>${r.sold ? I(n0(c.soldPrice)) : '—'}</td><td class="${r.p < 0 ? 'bad' : r.p > 0 ? 'ok' : ''}">${r.sold && c.noPL ? '<span class="hint">not counted</span>' : I(r.p)}</td><td>${r.m == null ? '—' : r.m.toFixed(1) + '%'}</td><td>${I(r.ppd == null ? null : Math.round(r.ppd))}</td><td>${I(ejazOf(c))}</td><td>${mushOf(c) ? I(mushOf(c)) : '—'}</td><td>${outOf(c) ? I(outOf(c)) : '—'}</td><td>${r.sp ? I(r.sp.ejaz) : '—'}</td><td>${r.sp ? I(r.sp.shakeel) : '—'}</td><td>${r.sp && r.sp.mushtaq ? I(r.sp.mushtaq) : '—'}</td></tr>`; }).join('')
+      + `<tr class="tot"><td>Total (${rows.length})</td><td></td><td></td><td></td><td></td><td>${I(sum((r) => r.cost))}</td><td>${I(sum((r) => r.sold ? r.c.soldPrice : 0))}</td><td>${I(sum((r) => r.p))}</td><td></td><td></td><td>${I(sum((r) => ejazOf(r.c)))}</td><td>${I(sum((r) => mushOf(r.c)))}</td><td>${I(sum((r) => outOf(r.c)))}</td><td>${I(sum((r) => r.sp && r.sp.ejaz))}</td><td>${I(sum((r) => r.sp && r.sp.shakeel))}</td><td>${I(sum((r) => r.sp && r.sp.mushtaq))}</td></tr>`;
+  }
+}
+
+function openSheet(html) { $('sheet').innerHTML = html; $('sheetBg').hidden = false; $('sheet').scrollTop = 0; }
+function closeSheet() { $('sheetBg').hidden = true; $('sheet').innerHTML = ''; }
+async function save(fn, after) {
+  if (!db) { alertMsg(isAdmin ? 'Not connected yet. Check your internet.' : 'Only Ejaz can make changes.'); return; }
+  try { await fn(); after && after(); } catch (e) { alertMsg('Could not save. Only partners with edit access can save.'); }
+}
+function alertMsg(t) { const e = $('sheet').querySelector('.err'); if (e) e.textContent = t; else $('sync').textContent = t; }
+const opts = (arr, sel) => arr.map(([v, l]) => `<option value="${esc(v)}"${v === sel ? ' selected' : ''}>${esc(l)}</option>`).join('');
+const val = (id) => $(id).value.trim();
+const numv = (id) => ($(id).value === '' ? 0 : +$(id).value);
+
+function carSheet(id) {
+  const c = cars.find((x) => x.id === id); if (!c) return closeSheet();
+  const s = split(c), d = daysOf(c), ex = expOf(c.id).sort((a, b) => (a.date || '').localeCompare(b.date || '')), rc = recOf(c.id);
+  const kv = (l, v, cls = '') => `<div><span>${esc(l)}</span><b class="num ${cls}">${esc(v)}</b></div>`;
+  let h = `<h3 id="sh-title">${esc(c.model)}</h3><div class="hint">${c.status === 'sold' ? 'Sold' : 'In stock'}${c.variant ? ' · ' + esc(c.variant) : ''}${c.color ? ' · ' + esc(c.color) : ''}${c.year ? ' · ' + esc(c.year) + ' passing' : ''}${c.owners ? ' · ' + esc(c.owners) + ' owner(s)' : ''}</div>`;
+  h += '<div class="kv">' + kv('Bought', fmtD(c.bought)) + kv(c.status === 'sold' ? 'Days to sell' : 'Days parked', d ?? '—', d > LIMIT && c.status !== 'sold' ? 'bad' : '') + kv('Total cost', inr(costOf(c))) + kv('Internal cut-off', cutOf(c) ? inr(cutOf(c)) : '—');
+  if (c.status === 'sold') h += kv('Sold on', fmtD(c.soldOn)) + kv('Sold for', inr(c.soldPrice)) + kv('Profit', inr(s.profit), s.profit < 0 ? 'bad' : 'ok') + kv('Still to receive', inr(pendingOf(c)), pendingOf(c) ? 'bad' : '');
+  h += '</div>';
+  if (c.notes) h += `<p class="hint" style="white-space:pre-line">${esc(c.notes)}</p>`;
+  if (c.status === 'stock') h += '<h4>Selling price plan</h4>' + priceLadder(c);
+  if (c.status === 'sold' && cutOf(c)) { const diff = n0(c.soldPrice) - cutOf(c); h += `<p class="hint">Sold <b class="${diff < 0 ? 'bad' : 'ok'}">${esc(inr(Math.abs(diff)))} ${diff < 0 ? 'below' : 'above'}</b> the internal cut-off of ${esc(inr(cutOf(c)))}.</p>`; }
+  h += '<h4>Cost</h4><div class="brk"><div><span>Purchase price</span><b class="num">' + esc(inr(c.buyPrice)) + '</b></div>'
+    + ex.map((e) => `<div><span>${esc(fmtD(e.date))} · ${esc(catName(e.cat))}${e.paidBy && e.paidBy !== 'Business' ? ' · paid by ' + esc(e.paidBy) : ''}${e.note ? `<small>${esc(e.note)}</small>` : ''}</span><span style="display:flex;align-items:center;gap:2px"><b class="num" style="color:var(--ink)">${esc(inr(e.amount))}</b><button class="xbtn" data-delexp="${esc(e.id)}" aria-label="Delete expense">✕</button></span></div>`).join('')
+    + `<div class="t"><span>Total cost</span><b class="num">${esc(inr(costOf(c)))}</b></div></div>`;
+  h += `<form class="f" id="expForm"><div class="three"><label class="fl">Date<input id="e-date" type="date" required value="${today()}"></label><label class="fl">Type<select id="e-cat">${opts(CATS, 'repair')}</select></label><label class="fl">Amount ₹<input id="e-amt" type="number" inputmode="numeric" min="1" required></label></div><div class="two"><label class="fl">Paid by<select id="e-by">${opts(PAYERS.map((p) => [p, p]), 'Business')}</select></label><label class="fl">Note<input id="e-note" placeholder="e.g. clutch plate"></label></div><button class="btn sec2" type="submit">+ Add expense</button></form>`;
+  h += '<h4>Who funded it</h4><div class="brk">' + `<div><span>Ejaz</span><b class="num">${esc(inr(ejazOf(c)))}</b></div><div><span>Mushtaq</span><b class="num">${esc(inr(mushOf(c)))}</b></div>` + (outOf(c) ? `<div><span>${esc(c.outsideName || 'Outside')}</span><b class="num">${esc(inr(outOf(c)))}</b></div>` : '') + '</div>';
+  h += '<h4>CC (documents)</h4><div class="brk">'
+    + `<div><span>Seller's CC money we kept${n0(c.ccBuyHold) ? `<small>${c.ccBuyDone ? 'Paid to seller on ' + esc(fmtD(c.ccBuyDone)) : 'Pay seller when their CC is done'}</small>` : '<small>None</small>'}</span><b class="num ${ccBuyOpen(c) ? 'bad' : ''}">${esc(inr(n0(c.ccBuyHold)))}</b></div>`
+    + (c.status === 'sold' ? `<div><span>Buyer's CC money held${n0(c.ccSellHold) ? `<small>${c.ccSellDone ? 'Received on ' + esc(fmtD(c.ccSellDone)) : 'We get it after finishing CC'}</small>` : '<small>None</small>'}</span><b class="num ${ccSellOpen(c) ? 'ok' : ''}">${esc(inr(n0(c.ccSellHold)))}</b></div>` : '')
+    + '</div>' + (ccBuyOpen(c) ? `<button class="btn sec2" id="ccBuyDoneBtn" style="width:100%;margin-bottom:8px">Seller's CC done – paid ${esc(inr(ccBuyOpen(c)))}</button>` : '')
+    + (ccSellOpen(c) ? `<button class="btn sec2" id="ccSellDoneBtn" style="width:100%;margin-bottom:8px">Our CC done – received ${esc(inr(ccSellOpen(c)))} from buyer</button>` : '');
+  if (c.status === 'sold') {
+    h += '<h4>Profit split</h4><div class="brk">' + `<div><span>Mushtaq${c.mushtaqShare != null && c.mushtaqShare !== '' ? ' (set by hand)' : ' (₹5,000 per lakh)'}</span><b class="num">${esc(inr(s.mushtaq))}</b></div>` + (s.outside ? `<div><span>${esc(c.outsideName || 'Outside')}</span><b class="num">${esc(inr(s.outside))}</b></div>` : '') + `<div><span>Ejaz (50%)</span><b class="num">${esc(inr(s.ejaz))}</b></div><div><span>Shakeel (50%)</span><b class="num">${esc(inr(s.shakeel))}</b></div></div>`;
+    h += c.profitPending ? `<p class="hint warn" style="font-weight:700">Profit not yet shared – pay partners when the buyer's money comes.</p><button class="btn sec2" id="profShared" style="width:100%">Profit shared with partners now</button>` : `<p class="hint">Profit shared with partners. <button class="xbtn" id="profUnshare" style="color:var(--mut)">Undo</button></p>`;
+    if (ccSellOpen(c) && !c.profitPending) h += `<p class="hint">Partners' profit is paid from Ejaz's money now. The buyer's CC hold of ${esc(inr(ccSellOpen(c)))} comes back to Ejaz when the CC is done.</p>`;
+    h += '<h4>Money received from buyer</h4><div class="brk">' + (rc.length ? rc.map((r) => `<div><span>${esc(fmtD(r.date))}${r.note ? ' · ' + esc(r.note) : ''}</span><span style="display:flex;align-items:center;gap:2px"><b class="num" style="color:var(--ink)">${esc(inr(r.amount))}</b><button class="xbtn" data-delrec="${esc(r.id)}" aria-label="Delete payment">✕</button></span></div>`).join('') : '<div><span>No payment yet</span></div>') + `<div class="t"><span>Still to receive</span><b class="num ${pendingOf(c) ? 'bad' : 'ok'}">${esc(inr(pendingOf(c)))}</b></div></div>`;
+    h += `<form class="f" id="recForm"><div class="three"><label class="fl">Date<input id="r-date" type="date" required value="${today()}"></label><label class="fl">Amount ₹<input id="r-amt" type="number" inputmode="numeric" min="1" required value="${pendingOf(c) || ''}"></label><label class="fl">Note<input id="r-note" placeholder="Cash / bank"></label></div><button class="btn sec2" type="submit">+ Add payment received</button></form>`;
+  } else {
+    h += `<h4>Mark as sold</h4><form class="f" id="sellForm"><div class="two"><label class="fl">Sold on<input id="s-date" type="date" required value="${today()}"></label><label class="fl">Sold for ₹<input id="s-price" type="number" inputmode="numeric" min="0" required></label></div><div class="two"><label class="fl">Customer name<input id="s-cust" value="${esc(c.customer || '')}"></label><label class="fl">Mobile<input id="s-mob" type="tel" inputmode="tel" value="${esc(c.mobile || '')}"></label></div><div class="two"><label class="fl">CC amount buyer is holding ₹<input id="s-cc" type="number" inputmode="numeric" min="0" placeholder="0"></label><label class="fl">Amount received now ₹<input id="s-got" type="number" inputmode="numeric" min="0" placeholder="Price − CC hold"></label></div><p class="hint">The CC hold shows under Pending until you finish the documents.</p><label style="display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px"><input id="s-shared" type="checkbox" style="width:22px;height:22px"> Profit already shared with partners</label><button class="btn" type="submit">Mark as sold</button></form>`;
+  }
+  h += `<div class="err" role="status"></div><div class="acts">${c.status === 'sold' ? '<button class="btn sec2" id="unsell">Move back to stock</button>' : ''}<button class="btn sec2" id="editCar">Edit car details</button><button class="btn danger" id="delCar">Delete car</button><button class="btn sec2" data-close>Close</button></div>`;
+  openSheet(h);
+  const sh = $('sheet');
+  $('expForm').onsubmit = (e) => { e.preventDefault(); save(() => db.doc('expenses/' + uid('e')).set({ carId: c.id, date: $('e-date').value, cat: $('e-cat').value, amount: numv('e-amt'), paidBy: $('e-by').value, note: val('e-note') }), () => setTimeout(() => carSheet(c.id), 300)); };
+  sh.querySelectorAll('[data-delexp]').forEach((b) => (b.onclick = () => save(() => db.doc('expenses/' + b.dataset.delexp).delete(), () => setTimeout(() => carSheet(c.id), 300))));
+  sh.querySelectorAll('[data-delrec]').forEach((b) => (b.onclick = () => save(() => db.doc('receipts/' + b.dataset.delrec).delete(), () => setTimeout(() => carSheet(c.id), 300))));
+  const rf = $('recForm'); if (rf) rf.onsubmit = (e) => { e.preventDefault(); save(() => db.doc('receipts/' + uid('r')).set({ carId: c.id, date: $('r-date').value, amount: numv('r-amt'), note: val('r-note') }), () => setTimeout(() => carSheet(c.id), 300)); };
+  const sf = $('sellForm'); if (sf) sf.onsubmit = async (e) => {
+    e.preventDefault();
+    const price = numv('s-price'), cc = numv('s-cc'), got = $('s-got').value === '' ? price - cc : numv('s-got'), date = $('s-date').value;
+    save(async () => { await db.doc('cars/' + c.id).update({ status: 'sold', soldOn: date, soldPrice: price, customer: val('s-cust'), mobile: val('s-mob'), ccSellHold: cc || null, ccSellDone: null, profitPending: !$('s-shared').checked }); if (got > 0) await db.doc('receipts/' + uid('r')).set({ carId: c.id, date, amount: got, note: 'At sale' }); }, () => setTimeout(() => carSheet(c.id), 300));
+  };
+  const cb = $('ccBuyDoneBtn'); if (cb) cb.onclick = () => save(() => db.doc('cars/' + c.id).update({ ccBuyDone: today() }), () => setTimeout(() => carSheet(c.id), 300));
+  const cs = $('ccSellDoneBtn'); if (cs) cs.onclick = () => save(async () => { await db.doc('receipts/' + uid('r')).set({ carId: c.id, date: today(), amount: ccSellOpen(c), note: 'CC hold released' }); await db.doc('cars/' + c.id).update({ ccSellDone: today() }); }, () => setTimeout(() => carSheet(c.id), 300));
+  const ps = $('profShared'); if (ps) ps.onclick = () => save(() => db.doc('cars/' + c.id).update({ profitPending: false, profitSharedOn: today() }), () => setTimeout(() => carSheet(c.id), 300));
+  const pu = $('profUnshare'); if (pu) pu.onclick = () => save(() => db.doc('cars/' + c.id).update({ profitPending: true, profitSharedOn: null }), () => setTimeout(() => carSheet(c.id), 300));
+  const us = $('unsell'); if (us) us.onclick = () => save(() => db.doc('cars/' + c.id).update({ status: 'stock', soldOn: null, soldPrice: null }), () => setTimeout(() => carSheet(c.id), 300));
+  $('editCar').onclick = () => carForm(c);
+  $('delCar').onclick = () => {
+    openSheet(`<h3 id="sh-title">Delete ${esc(c.model)}?</h3><p class="hint">This removes the car, its expenses and payments for all partners.</p><div class="err"></div><div class="acts"><button class="btn danger" id="yes">Yes, delete</button><button class="btn sec2" id="no">Keep it</button></div>`);
+    $('yes').onclick = () => save(async () => { for (const x of expOf(c.id)) await db.doc('expenses/' + x.id).delete(); for (const x of recOf(c.id)) await db.doc('receipts/' + x.id).delete(); await db.doc('cars/' + c.id).delete(); }, closeSheet);
+    $('no').onclick = () => carSheet(c.id);
+  };
+}
+
+function carForm(c) {
+  const isNew = !c; c = c || {};
+  let h = `<h3 id="sh-title">${isNew ? 'Add a car you bought' : 'Edit ' + esc(c.model)}</h3><form class="f" id="carF">
+    <label class="fl">Car name<input id="f-model" required value="${esc(c.model || '')}" placeholder="e.g. Swift 2018" autocomplete="off"></label>
+    <div class="two"><label class="fl">Variant<input id="f-variant" value="${esc(c.variant || '')}" placeholder="e.g. VXI, ZDI+" autocomplete="off"></label><label class="fl">Colour<input id="f-color" value="${esc(c.color || '')}" placeholder="e.g. Pearl white" autocomplete="off"></label></div>
+    <div class="three"><label class="fl">Passing year<input id="f-year" type="number" inputmode="numeric" value="${esc(c.year || '')}"></label><label class="fl">Owners<input id="f-owners" type="number" inputmode="numeric" min="1" value="${esc(c.owners || '')}"></label><label class="fl">Date bought<input id="f-bought" type="date" required value="${esc(c.bought || today())}"></label></div>
+    <div class="two"><label class="fl">Purchase price ₹<input id="f-buy" type="number" inputmode="numeric" min="0" required value="${esc(c.buyPrice ?? '')}"></label><label class="fl">CC money kept from seller ₹<input id="f-ccb" type="number" inputmode="numeric" min="0" value="${esc(c.ccBuyHold ?? '')}" placeholder="0"></label></div><p class="hint">Part of the purchase price you pay the seller only after their CC is done.</p>`;
+  if (isNew) h += `<div class="three"><label class="fl">Commission ₹<input id="f-com" class="fx" type="number" inputmode="numeric" min="0"></label><label class="fl">Repair ₹<input id="f-rep" class="fx" type="number" inputmode="numeric" min="0"></label><label class="fl">Fuel ₹<input id="f-fuel" class="fx" type="number" inputmode="numeric" min="0"></label><label class="fl">Recovery ₹<input id="f-rec" class="fx" type="number" inputmode="numeric" min="0"></label><label class="fl">Cleaning &amp; rubbing ₹<input id="f-cln" class="fx" type="number" inputmode="numeric" min="0"></label><label class="fl">Washing ₹<input id="f-wash" class="fx" type="number" inputmode="numeric" min="0"></label><label class="fl">Accessories ₹<input id="f-acc" class="fx" type="number" inputmode="numeric" min="0"></label><label class="fl">Travel ₹<input id="f-trv" class="fx" type="number" inputmode="numeric" min="0"></label><label class="fl">Other ₹<input id="f-oth" class="fx" type="number" inputmode="numeric" min="0"></label></div><div class="total">Total cost <b class="num" id="f-total">₹0</b></div><p class="hint">Later costs (repair, fuel…) are added with their own date from the car's page.</p>`;
+  h += `<h4>Who funded it</h4><p class="hint">Ejaz's money is worked out by itself: total cost − Mushtaq − outside money.</p>
+    <div class="two"><label class="fl">Mushtaq's money ₹<input id="f-mush" type="number" inputmode="numeric" min="0" value="${esc(c.mushtaqInv || '')}"></label><label class="fl">Outside money ₹<input id="f-out" type="number" inputmode="numeric" min="0" value="${esc(c.outsideInv || '')}"></label></div>
+    <div class="two"><label class="fl">Outside partner name<input id="f-oname" value="${esc(c.outsideName || '')}" placeholder="e.g. Patel"></label><span></span></div>
+    <h4>Selling price plan</h4><p class="hint">Bargain from the asking price down to the internal cut-off. Go down to the minimum only after ${LIMIT} days.</p>
+    <div class="two"><label class="fl">1. Asking price ₹<input id="f-ask" type="number" inputmode="numeric" min="0" value="${esc(c.askingPrice ?? '')}"></label><label class="fl">2. Final price ₹<input id="f-final" type="number" inputmode="numeric" min="0" value="${esc(c.finalPrice ?? '')}"></label>
+    <label class="fl">3. Internal cut-off ₹ (main target)<input id="f-cut" type="number" inputmode="numeric" min="0" value="${esc(cutOf(c) ?? '')}"></label><label class="fl">4. Minimum price ₹<input id="f-min" type="number" inputmode="numeric" min="0" value="${esc(c.minPrice ?? '')}"></label></div>
+    <button class="btn sec2" type="button" id="f-autofill">Fill asking, final &amp; minimum from cut-off</button><p class="hint">Fills asking = cut-off + 10%, final = cut-off + 5%, minimum = cut-off − 4%, rounded to ₹1,000. You can change any of them.</p>`;
+  if (!isNew && c.status === 'sold') h += `<h4>Sale</h4><div class="two"><label class="fl">Sold on<input id="f-soldOn" type="date" value="${esc(c.soldOn || '')}"></label><label class="fl">Sold for ₹<input id="f-soldPrice" type="number" inputmode="numeric" value="${esc(c.soldPrice ?? '')}"></label></div><div class="two"><label class="fl">Customer name<input id="f-cust" value="${esc(c.customer || '')}"></label><label class="fl">Mobile<input id="f-mob" type="tel" value="${esc(c.mobile || '')}"></label></div>
+    <label class="fl">CC amount buyer is holding ₹<input id="f-ccs" type="number" inputmode="numeric" min="0" value="${esc(c.ccSellHold ?? '')}" placeholder="0"></label>
+    <div class="two"><label class="fl">Mushtaq's share ₹ (by hand)<input id="f-mshare" type="number" inputmode="numeric" value="${esc(c.mushtaqShare ?? '')}" placeholder="Auto: ${esc(inr(split(c).mushtaqAuto))}"></label><label class="fl">Outside partner's share ₹<input id="f-oshare" type="number" inputmode="numeric" value="${esc(c.outsideShare ?? '')}"></label></div><p class="hint">Leave Mushtaq's share empty to use the rule (₹5,000 per lakh).</p>`;
+  h += `<label class="fl">Notes<textarea id="f-notes" rows="2">${esc(c.notes || '')}</textarea></label><div class="err" role="status"></div><button class="btn" type="submit">${isNew ? 'Save car' : 'Save changes'}</button><button class="btn sec2" type="button" data-close>Cancel</button></form>`;
+  openSheet(h);
+  const fx = () => { $('f-total').textContent = inr(numv('f-buy') + [...document.querySelectorAll('.fx')].reduce((s, i) => s + (+i.value || 0), 0)); };
+  if (isNew) { document.querySelectorAll('.fx,#f-buy').forEach((i) => i.addEventListener('input', fx)); fx(); }
+  $('f-autofill').onclick = () => { const cut = numv('f-cut'); if (!cut) { $('f-cut').focus(); return; } const r = (v) => Math.round(v / 1000) * 1000; $('f-ask').value = r(cut * 1.10); $('f-final').value = r(cut * 1.05); $('f-min').value = r(cut * 0.96); };
+  $('carF').onsubmit = (e) => {
+    e.preventDefault();
+    const data = { model: val('f-model'), variant: val('f-variant'), color: val('f-color'), year: $('f-year').value ? +$('f-year').value : null, owners: $('f-owners').value ? +$('f-owners').value : null, bought: $('f-bought').value, buyPrice: numv('f-buy'), mushtaqInv: numv('f-mush'), outsideInv: numv('f-out'), outsideName: val('f-oname'), ccBuyHold: pv($('f-ccb').value), askingPrice: pv($('f-ask').value), finalPrice: pv($('f-final').value), cutoff: pv($('f-cut').value), minPrice: pv($('f-min').value), notes: val('f-notes') };
+    if (!isNew && c.status === 'sold') Object.assign(data, { soldOn: $('f-soldOn').value, soldPrice: numv('f-soldPrice'), customer: val('f-cust'), mobile: val('f-mob'), ccSellHold: pv($('f-ccs').value), mushtaqShare: $('f-mshare').value === '' ? null : +$('f-mshare').value, outsideShare: $('f-oshare').value === '' ? null : +$('f-oshare').value });
+    if (isNew) {
+      const id = uid('c');
+      save(async () => {
+        await db.doc('cars/' + id).set({ ...data, status: 'stock', soldOn: null, soldPrice: null, customer: '', mobile: '', mushtaqShare: null, outsideShare: null, createdAt: new Date().toISOString() });
+        for (const [fid, cat] of [['f-com', 'commission'], ['f-rep', 'repair'], ['f-fuel', 'fuel'], ['f-rec', 'recovery'], ['f-cln', 'cleaning'], ['f-wash', 'washing'], ['f-acc', 'accessories'], ['f-trv', 'travel'], ['f-oth', 'other']]) { const a = numv(fid); if (a) await db.doc('expenses/' + uid('e')).set({ carId: id, date: data.bought, cat, amount: a, paidBy: 'Business', note: '' }); }
+      }, () => { closeSheet(); filter = 'stock'; show('cars'); });
+    } else save(() => db.doc('cars/' + c.id).update(data), () => setTimeout(() => carSheet(c.id), 300));
+  };
+}
+
+function capForm(k) {
+  const isNew = !k; k = k || {};
+  openSheet(`<h3 id="sh-title">${isNew ? 'Add capital entry' : 'Edit capital entry'}</h3><form class="f" id="capF">
+    <div class="two"><label class="fl">Investor<select id="k-inv">${opts([['Ejaz', 'Ejaz'], ['Mushtaq', 'Mushtaq']], k.investor || 'Ejaz')}</select></label><label class="fl">Type<select id="k-type">${opts([['topup', 'Top up (more money in)'], ['withdraw', 'Withdraw (money out)'], ['initial', 'Starting capital']], k.type || 'topup')}</select></label></div>
+    <div class="two"><label class="fl">Date<input id="k-date" type="date" required value="${esc(k.date || today())}"></label><label class="fl">Amount ₹<input id="k-amt" type="number" inputmode="numeric" min="1" required value="${esc(k.amount || '')}"></label></div>
+    <label class="fl">Note<input id="k-note" value="${esc(k.note || '')}"></label><div class="err" role="status"></div>
+    <button class="btn" type="submit">Save</button>${isNew ? '' : '<button class="btn danger" type="button" id="k-del">Delete entry</button>'}<button class="btn sec2" type="button" data-close>Cancel</button></form>`);
+  $('capF').onsubmit = (e) => { e.preventDefault(); const id = k.id || uid('k'); save(() => db.doc('capital/' + id).set({ investor: $('k-inv').value, type: $('k-type').value, date: $('k-date').value, amount: numv('k-amt'), note: val('k-note') }), closeSheet); };
+  const del = $('k-del'); if (del) del.onclick = () => save(() => db.doc('capital/' + k.id).delete(), closeSheet);
+}
+
+function dueForm(d) {
+  const isNew = !d; d = d || {};
+  openSheet(`<h3 id="sh-title">${isNew ? 'Add amount to recover' : esc(d.who)}</h3><form class="f" id="dueF">
+    <div class="two"><label class="fl">Who has to pay<input id="d-who" required value="${esc(d.who || '')}" placeholder="e.g. Patel"></label><label class="fl">Amount ₹<input id="d-amt" type="number" inputmode="numeric" min="1" required value="${esc(d.amount || '')}"></label></div>
+    <label class="fl">Date<input id="d-date" type="date" required value="${esc(d.date || today())}"></label>
+    <label class="fl">What for<input id="d-note" value="${esc(d.note || '')}" placeholder="e.g. loan, car balance"></label><div class="err" role="status"></div>
+    <button class="btn" type="submit">Save</button>${isNew ? '' : `<button class="btn sec2" type="button" id="d-settle">${d.settled ? 'Mark as not settled' : 'Mark as settled (received)'}</button><button class="btn danger" type="button" id="d-del">Delete</button>`}<button class="btn sec2" type="button" data-close>Cancel</button></form>`);
+  $('dueF').onsubmit = (e) => { e.preventDefault(); const id = d.id || uid('d'); save(() => db.doc('dues/' + id).set({ who: val('d-who'), amount: numv('d-amt'), date: $('d-date').value, note: val('d-note'), settled: !!d.settled, settledOn: d.settledOn || null }), closeSheet); };
+  const st = $('d-settle'); if (st) st.onclick = () => save(() => db.doc('dues/' + d.id).update({ settled: !d.settled, settledOn: d.settled ? null : today() }), closeSheet);
+  const del = $('d-del'); if (del) del.onclick = () => save(() => db.doc('dues/' + d.id).delete(), closeSheet);
+}
+
+document.querySelectorAll('nav.tabs button').forEach((b) => (b.onclick = () => show(b.dataset.v)));
+document.querySelectorAll('.seg button').forEach((b) => (b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); render(); }));
+$('q').addEventListener('input', render);
+$('addCarBtn').onclick = () => carForm();
+document.querySelectorAll('#aSeg button').forEach((b) => (b.onclick = () => { aFilter = b.dataset.af; document.querySelectorAll('#aSeg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); render(); }));
+$('aSort').onchange = (e) => { aSort = e.target.value; render(); };
+$('addCapBtn').onclick = () => capForm();
+$('addDueBtn').onclick = () => dueForm();
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-car],[data-cap],[data-due],[data-close]');
+  if (!t) return;
+  if (t.dataset.close !== undefined) return closeSheet();
+  if (t.dataset.car) carSheet(t.dataset.car);
+  else if (t.dataset.cap) capForm(caps.find((k) => k.id === t.dataset.cap));
+  else if (t.dataset.due) dueForm(dues.find((d) => d.id === t.dataset.due));
+});
+$('sheetBg').addEventListener('click', (e) => { if (e.target === $('sheetBg')) closeSheet(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('sheetBg').hidden) closeSheet(); });
+
+const h0 = location.hash.slice(1);
+show(['cars', 'invest', 'pending', 'pl', 'an'].includes(h0) ? h0 : 'cars');
+addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['cars', 'invest', 'pending', 'pl', 'an'].includes(v) && v !== view) show(v); });
+render();
+
+let isAdmin = false, unsubs = [];
+firebase.initializeApp(FIREBASE_CONFIG);
+const auth = firebase.auth(), fsdb = firebase.firestore();
+try { fsdb.settings({ ignoreUndefinedProperties: true, merge: true }); } catch (e) {}
+fsdb.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+$('loginForm').onsubmit = async (e) => {
+  e.preventDefault(); $('lg-err').textContent = '';
+  try { await auth.signInWithEmailAndPassword(val('lg-email'), $('lg-pass').value); }
+  catch (err) { $('lg-err').textContent = /password|credential|user-not-found/.test(err.code || '') ? 'Wrong email or password.' : 'Could not sign in: ' + (err.code || err.message); }
+};
+$('lg-reset').onclick = async () => {
+  const em = val('lg-email'); if (!em) { $('lg-err').textContent = 'Type your email first.'; return; }
+  try { await auth.sendPasswordResetEmail(em); $('lg-err').textContent = 'Password reset email sent.'; } catch (err) { $('lg-err').textContent = 'Could not send: ' + (err.code || err.message); }
+};
+$('logoutBtn').onclick = () => auth.signOut();
+auth.onAuthStateChanged((u) => {
+  unsubs.forEach((f) => f()); unsubs = []; db = null;
+  if (!u) { $('login').hidden = false; $('logoutBtn').hidden = true; $('sync').textContent = 'Signed out'; cars = []; exps = []; recs = []; dues = []; caps = []; render(); return; }
+  $('login').hidden = true; $('logoutBtn').hidden = false;
+  isAdmin = (u.email || '').toLowerCase() === String(ADMIN_EMAIL).toLowerCase();
+  document.documentElement.classList.toggle('ro', !isAdmin);
+  $('sync').textContent = 'Connecting…';
+  let loaded = 0;
+  const sub = (name, setter) => unsubs.push(fsdb.collection(name).onSnapshot((snap) => {
+    setter(snap.docs.map((d) => ({ id: d.id, ...d.data() })));
+    if (++loaded >= 5) $('sync').textContent = (snap.metadata.fromCache ? 'Offline · ' : 'Synced · ') + cars.length + ' cars';
+    render();
+  }, (err) => { $('sync').textContent = err.code === 'permission-denied' ? 'No access for ' + u.email + '. Ask Ejaz.' : 'Could not load ' + name; }));
+  db = isAdmin ? fsdb : null;
+  sub('cars', (v) => (cars = v)); sub('expenses', (v) => (exps = v)); sub('receipts', (v) => (recs = v)); sub('dues', (v) => (dues = v)); sub('capital', (v) => (caps = v));
+});
+if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
