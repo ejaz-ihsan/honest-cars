@@ -1,11 +1,11 @@
-// 1) Paste your Firebase web app config here (Firebase console > Project settings > Your apps > Web app).
+// Firebase settings for Honest Cars
 const FIREBASE_CONFIG = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_PROJECT_ID.appspot.com",
-  messagingSenderId: "PASTE_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyCfUdvnmu7__hWjDAw78__dBD95J1-Afe4",
+  authDomain: "honest-cars-7e31e.firebaseapp.com",
+  projectId: "honest-cars-7e31e",
+  storageBucket: "honest-cars-7e31e.firebasestorage.app",
+  messagingSenderId: "949061814541",
+  appId: "1:949061814541:web:3e385606405ef76c81c844"
 };
-// 2) The only email that can add, edit and delete. Everyone else allowed in firestore.rules can only view.
-const ADMIN_EMAIL = "PASTE_EJAZ_EMAIL";
+// The only email that can add, edit and delete. Others can only view.
+const ADMIN_EMAIL = "ejaz.peace@gmail.com";
