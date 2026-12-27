@@ -1,24 +1,13 @@
 {
-  "name": "Munajat",
-  "short_name": "Munajat",
-  "description": "Duas, Qur'an and hadith for every moment, in English, Hinglish and Urdu.",
+  "name": "Honest Cars",
+  "short_name": "Honest Cars",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1714",
-  "theme_color": "#0b1714",
+  "background_color": "#ffffff",
+  "theme_color": "#ffd84a",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ],
-  "orientation": "portrait"
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
 }
