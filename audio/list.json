@@ -1,0 +1,3320 @@
+[
+ {
+  "id": "w001",
+  "text": "اللَّهُمَّ",
+  "rate": 0.8,
+  "label": "Day 1 · Allahumma"
+ },
+ {
+  "id": "w002",
+  "text": "رَبِّ ، رَبَّنَا",
+  "rate": 0.8,
+  "label": "Day 1 · Rabbi · Rabbana"
+ },
+ {
+  "id": "w003",
+  "text": "أَنْتَ",
+  "rate": 0.8,
+  "label": "Day 1 · Anta"
+ },
+ {
+  "id": "w004",
+  "text": "أَعُوذُ",
+  "rate": 0.8,
+  "label": "Day 1 · a‘udhu"
+ },
+ {
+  "id": "w005",
+  "text": "يَا",
+  "rate": 0.8,
+  "label": "Day 1 · Ya"
+ },
+ {
+  "id": "w006",
+  "text": "وَآخِرَهُ",
+  "rate": 0.8,
+  "label": "Day 1 · wa akhirahu"
+ },
+ {
+  "id": "w007",
+  "text": "الشَّيْطَانِ",
+  "rate": 0.8,
+  "label": "Day 1 · ash-shaytan"
+ },
+ {
+  "id": "w008",
+  "text": "الرَّجِيمِ",
+  "rate": 0.8,
+  "label": "Day 1 · ar-rajim"
+ },
+ {
+  "id": "w009",
+  "text": "أَوَّلَهُ",
+  "rate": 0.8,
+  "label": "Day 1 · awwalahu"
+ },
+ {
+  "id": "m01_0",
+  "text": "بِسْمِ",
+  "rate": 0.8,
+  "label": "Day 1 · new word · bismi"
+ },
+ {
+  "id": "m01_1",
+  "text": "مِنَ",
+  "rate": 0.8,
+  "label": "Day 1 · new word · min"
+ },
+ {
+  "id": "d01_0",
+  "text": "بِسْمِ اللَّهِ",
+  "rate": 0.85,
+  "label": "Day 1 · Before eating"
+ },
+ {
+  "id": "d01_2",
+  "text": "بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ",
+  "rate": 0.85,
+  "label": "Day 1 · If you forgot Bismillah before eating"
+ },
+ {
+  "id": "c01_1_0",
+  "text": "بِسْمِ اللَّهِ",
+  "rate": 0.8,
+  "label": "Day 1 · If you forgot Bismillah before eating · piece 1 of 2"
+ },
+ {
+  "id": "c01_1_1",
+  "text": "أَوَّلَهُ وَآخِرَهُ",
+  "rate": 0.8,
+  "label": "Day 1 · If you forgot Bismillah before eating · piece 2 of 2"
+ },
+ {
+  "id": "d01_1",
+  "text": "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ",
+  "rate": 0.85,
+  "label": "Day 1 · Losing focus in studies or salah, waswasa"
+ },
+ {
+  "id": "c01_2_0",
+  "text": "أَعُوذُ بِاللَّهِ",
+  "rate": 0.8,
+  "label": "Day 1 · Losing focus in studies or salah, waswasa · piece 1 of 2"
+ },
+ {
+  "id": "c01_2_1",
+  "text": "مِنَ الشَّيْطَانِ الرَّجِيمِ",
+  "rate": 0.8,
+  "label": "Day 1 · Losing focus in studies or salah, waswasa · piece 2 of 2"
+ },
+ {
+  "id": "w010",
+  "text": "الْحَمْدُ",
+  "rate": 0.8,
+  "label": "Day 2 · al-hamd"
+ },
+ {
+  "id": "w011",
+  "text": "أَسْأَلُكَ",
+  "rate": 0.8,
+  "label": "Day 2 · As'aluka"
+ },
+ {
+  "id": "w012",
+  "text": "اغْفِرْ",
+  "rate": 0.8,
+  "label": "Day 2 · Ighfir"
+ },
+ {
+  "id": "w013",
+  "text": "هَبْ لِي",
+  "rate": 0.8,
+  "label": "Day 2 · Hab li"
+ },
+ {
+  "id": "w014",
+  "text": "اجْعَلْ",
+  "rate": 0.8,
+  "label": "Day 2 · Ij'al"
+ },
+ {
+  "id": "w015",
+  "text": "قُوَّةَ",
+  "rate": 0.8,
+  "label": "Day 2 · quwwata"
+ },
+ {
+  "id": "w016",
+  "text": "حَوْلَ",
+  "rate": 0.8,
+  "label": "Day 2 · hawla"
+ },
+ {
+  "id": "w017",
+  "text": "ارْحَمْ",
+  "rate": 0.8,
+  "label": "Day 2 · Irham"
+ },
+ {
+  "id": "w018",
+  "text": "تُبْ عَلَيَّ",
+  "rate": 0.8,
+  "label": "Day 2 · Tub 'alayya"
+ },
+ {
+  "id": "w019",
+  "text": "يَسِّرْ",
+  "rate": 0.8,
+  "label": "Day 2 · Yassir"
+ },
+ {
+  "id": "w020",
+  "text": "ارْزُقْنِي",
+  "rate": 0.8,
+  "label": "Day 2 · Urzuqni"
+ },
+ {
+  "id": "w021",
+  "text": "اهْدِنَا",
+  "rate": 0.8,
+  "label": "Day 2 · Ihdina"
+ },
+ {
+  "id": "m02_0",
+  "text": "الَّذِي",
+  "rate": 0.8,
+  "label": "Day 2 · new word · alladhi"
+ },
+ {
+  "id": "m02_1",
+  "text": "هَذَا",
+  "rate": 0.8,
+  "label": "Day 2 · new word · hadha"
+ },
+ {
+  "id": "m02_2",
+  "text": "وَرَزَقَنِيهِ",
+  "rate": 0.8,
+  "label": "Day 2 · new word · wa razaqanihi"
+ },
+ {
+  "id": "m02_3",
+  "text": "غَيْرِ",
+  "rate": 0.8,
+  "label": "Day 2 · new word · ghayri"
+ },
+ {
+  "id": "m02_4",
+  "text": "وَلَا",
+  "rate": 0.8,
+  "label": "Day 2 · new word · wa la"
+ },
+ {
+  "id": "d02_0",
+  "text": "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+  "rate": 0.85,
+  "label": "Day 2 · Happiness after a good meal"
+ },
+ {
+  "id": "c02_0_0",
+  "text": "الْحَمْدُ لِلَّهِ الَّذِي",
+  "rate": 0.8,
+  "label": "Day 2 · Happiness after a good meal · piece 1 of 4"
+ },
+ {
+  "id": "c02_0_1",
+  "text": "أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ",
+  "rate": 0.8,
+  "label": "Day 2 · Happiness after a good meal · piece 2 of 4"
+ },
+ {
+  "id": "c02_0_2",
+  "text": "مِنْ غَيْرِ حَوْلٍ مِنِّي",
+  "rate": 0.8,
+  "label": "Day 2 · Happiness after a good meal · piece 3 of 4"
+ },
+ {
+  "id": "c02_0_3",
+  "text": "وَلَا قُوَّةٍ",
+  "rate": 0.8,
+  "label": "Day 2 · Happiness after a good meal · piece 4 of 4"
+ },
+ {
+  "id": "w022",
+  "text": "شَرّ",
+  "rate": 0.8,
+  "label": "Day 3 · Sharr"
+ },
+ {
+  "id": "w023",
+  "text": "عَذَاب",
+  "rate": 0.8,
+  "label": "Day 3 · 'Adhab"
+ },
+ {
+  "id": "w024",
+  "text": "قِنَا",
+  "rate": 0.8,
+  "label": "Day 3 · Qina"
+ },
+ {
+  "id": "w025",
+  "text": "النُّشُورُ",
+  "rate": 0.8,
+  "label": "Day 3 · an-nushur"
+ },
+ {
+  "id": "w026",
+  "text": "أَحْيَانَا",
+  "rate": 0.8,
+  "label": "Day 3 · ahyana"
+ },
+ {
+  "id": "w027",
+  "text": "أَمَاتَنَا",
+  "rate": 0.8,
+  "label": "Day 3 · amatana"
+ },
+ {
+  "id": "m03_0",
+  "text": "بَعْدَ",
+  "rate": 0.8,
+  "label": "Day 3 · new word · ba'da"
+ },
+ {
+  "id": "m03_1",
+  "text": "مَا",
+  "rate": 0.8,
+  "label": "Day 3 · new word · ma"
+ },
+ {
+  "id": "m03_2",
+  "text": "وَإِلَيْهِ",
+  "rate": 0.8,
+  "label": "Day 3 · new word · wa ilayhi"
+ },
+ {
+  "id": "d03_0",
+  "text": "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+  "rate": 0.85,
+  "label": "Day 3 · On waking up"
+ },
+ {
+  "id": "c03_0_0",
+  "text": "الْحَمْدُ لِلَّهِ الَّذِي",
+  "rate": 0.8,
+  "label": "Day 3 · On waking up · piece 1 of 3"
+ },
+ {
+  "id": "c03_0_1",
+  "text": "أَحْيَانَا بَعْدَ مَا أَمَاتَنَا",
+  "rate": 0.8,
+  "label": "Day 3 · On waking up · piece 2 of 3"
+ },
+ {
+  "id": "c03_0_2",
+  "text": "وَإِلَيْهِ النُّشُورُ",
+  "rate": 0.8,
+  "label": "Day 3 · On waking up · piece 3 of 3"
+ },
+ {
+  "id": "w028",
+  "text": "نَفْسِي",
+  "rate": 0.8,
+  "label": "Day 4 · Nafsi"
+ },
+ {
+  "id": "w029",
+  "text": "عَفْو",
+  "rate": 0.8,
+  "label": "Day 4 · 'Afw"
+ },
+ {
+  "id": "w030",
+  "text": "تَوَكَّلْتُ",
+  "rate": 0.8,
+  "label": "Day 4 · tawakkaltu"
+ },
+ {
+  "id": "w031",
+  "text": "ذُنُوب",
+  "rate": 0.8,
+  "label": "Day 4 · Dhunub"
+ },
+ {
+  "id": "w032",
+  "text": "ظَلَمْتُ",
+  "rate": 0.8,
+  "label": "Day 4 · Zalamtu"
+ },
+ {
+  "id": "m04_0",
+  "text": "لَا",
+  "rate": 0.8,
+  "label": "Day 4 · new word · la"
+ },
+ {
+  "id": "m04_1",
+  "text": "إِلَّا",
+  "rate": 0.8,
+  "label": "Day 4 · new word · illa"
+ },
+ {
+  "id": "d04_0",
+  "text": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+  "rate": 0.85,
+  "label": "Day 4 · Leaving home for work every day"
+ },
+ {
+  "id": "c04_0_0",
+  "text": "بِسْمِ اللَّهِ",
+  "rate": 0.8,
+  "label": "Day 4 · Leaving home for work every day · piece 1 of 4"
+ },
+ {
+  "id": "c04_0_1",
+  "text": "تَوَكَّلْتُ عَلَى اللَّهِ",
+  "rate": 0.8,
+  "label": "Day 4 · Leaving home for work every day · piece 2 of 4"
+ },
+ {
+  "id": "c04_0_2",
+  "text": "لَا حَوْلَ وَلَا قُوَّةَ",
+  "rate": 0.8,
+  "label": "Day 4 · Leaving home for work every day · piece 3 of 4"
+ },
+ {
+  "id": "c04_0_3",
+  "text": "إِلَّا بِاللَّهِ",
+  "rate": 0.8,
+  "label": "Day 4 · Leaving home for work every day · piece 4 of 4"
+ },
+ {
+  "id": "w033",
+  "text": "لَا إِلَٰهَ إِلَّا",
+  "rate": 0.8,
+  "label": "Day 5 · La ilaha illa"
+ },
+ {
+  "id": "w034",
+  "text": "سُبْحَان",
+  "rate": 0.8,
+  "label": "Day 5 · Subhan"
+ },
+ {
+  "id": "w035",
+  "text": "أَكْبَر",
+  "rate": 0.8,
+  "label": "Day 5 · Akbar"
+ },
+ {
+  "id": "w036",
+  "text": "لَا حَوْلَ وَلَا قُوَّةَ",
+  "rate": 0.8,
+  "label": "Day 5 · La hawla wa la quwwata"
+ },
+ {
+  "id": "w037",
+  "text": "حَسْبُنَا",
+  "rate": 0.8,
+  "label": "Day 5 · Hasbuna"
+ },
+ {
+  "id": "w038",
+  "text": "الْخُبُثِ",
+  "rate": 0.8,
+  "label": "Day 5 · al-khubuth"
+ },
+ {
+  "id": "w039",
+  "text": "الْخَبَائِثِ",
+  "rate": 0.8,
+  "label": "Day 5 · al-khaba'ith"
+ },
+ {
+  "id": "m05_0",
+  "text": "إِنِّي",
+  "rate": 0.8,
+  "label": "Day 5 · new word · inni"
+ },
+ {
+  "id": "m05_1",
+  "text": "بِكَ",
+  "rate": 0.8,
+  "label": "Day 5 · new word · bika"
+ },
+ {
+  "id": "d05_0",
+  "text": "بِسْمِ اللَّهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+  "rate": 0.85,
+  "label": "Day 5 · Entering the toilet"
+ },
+ {
+  "id": "c05_0_0",
+  "text": "بِسْمِ اللَّهِ،",
+  "rate": 0.8,
+  "label": "Day 5 · Entering the toilet · piece 1 of 3"
+ },
+ {
+  "id": "c05_0_1",
+  "text": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ",
+  "rate": 0.8,
+  "label": "Day 5 · Entering the toilet · piece 2 of 3"
+ },
+ {
+  "id": "c05_0_2",
+  "text": "مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+  "rate": 0.8,
+  "label": "Day 5 · Entering the toilet · piece 3 of 3"
+ },
+ {
+  "id": "w040",
+  "text": "خَيْر",
+  "rate": 0.8,
+  "label": "Day 6 · Khayr"
+ },
+ {
+  "id": "w041",
+  "text": "الدُّنْيَا ، الْآخِرَة",
+  "rate": 0.8,
+  "label": "Day 6 · Ad-Dunya · Al-Akhirah"
+ },
+ {
+  "id": "w042",
+  "text": "أَمْرِي",
+  "rate": 0.8,
+  "label": "Day 6 · Amri"
+ },
+ {
+  "id": "w043",
+  "text": "الْجَنَّة",
+  "rate": 0.8,
+  "label": "Day 6 · Al-Jannah"
+ },
+ {
+  "id": "w044",
+  "text": "دِين",
+  "rate": 0.8,
+  "label": "Day 6 · Din"
+ },
+ {
+  "id": "w045",
+  "text": "عَافِيَة",
+  "rate": 0.8,
+  "label": "Day 6 · 'Afiyah"
+ },
+ {
+  "id": "w046",
+  "text": "بِاسْمِكَ",
+  "rate": 0.8,
+  "label": "Day 6 · bismika"
+ },
+ {
+  "id": "w047",
+  "text": "قَلْب",
+  "rate": 0.8,
+  "label": "Day 6 · Qalb"
+ },
+ {
+  "id": "w048",
+  "text": "أَمُوتُ",
+  "rate": 0.8,
+  "label": "Day 6 · amutu"
+ },
+ {
+  "id": "w049",
+  "text": "أَحْيَا",
+  "rate": 0.8,
+  "label": "Day 6 · ahya"
+ },
+ {
+  "id": "d06_0",
+  "text": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+  "rate": 0.85,
+  "label": "Day 6 · Closing the eyes"
+ },
+ {
+  "id": "c06_0_0",
+  "text": "بِاسْمِكَ اللَّهُمَّ",
+  "rate": 0.8,
+  "label": "Day 6 · Closing the eyes · piece 1 of 2"
+ },
+ {
+  "id": "c06_0_1",
+  "text": "أَمُوتُ وَأَحْيَا",
+  "rate": 0.8,
+  "label": "Day 6 · Closing the eyes · piece 2 of 2"
+ },
+ {
+  "id": "d06_1",
+  "text": "سُبْحَانَ اللَّهِ (٣٣)، الْحَمْدُ لِلَّهِ (٣٣)، اللَّهُ أَكْبَرُ (٣٤)",
+  "rate": 0.85,
+  "label": "Day 6 · After every salah: tasbih"
+ },
+ {
+  "id": "c06_1_0",
+  "text": "سُبْحَانَ اللَّهِ",
+  "rate": 0.8,
+  "label": "Day 6 · After every salah: tasbih · piece 1 of 3"
+ },
+ {
+  "id": "c06_1_1",
+  "text": "الْحَمْدُ لِلَّهِ",
+  "rate": 0.8,
+  "label": "Day 6 · After every salah: tasbih · piece 2 of 3"
+ },
+ {
+  "id": "c06_1_2",
+  "text": "اللَّهُ أَكْبَرُ",
+  "rate": 0.8,
+  "label": "Day 6 · After every salah: tasbih · piece 3 of 3"
+ },
+ {
+  "id": "w050",
+  "text": "مِنْ",
+  "rate": 0.8,
+  "label": "Day 7 · Min"
+ },
+ {
+  "id": "w051",
+  "text": "لِي ، لَنَا",
+  "rate": 0.8,
+  "label": "Day 7 · Li · Lana"
+ },
+ {
+  "id": "w052",
+  "text": "عَلَى",
+  "rate": 0.8,
+  "label": "Day 7 · 'Ala"
+ },
+ {
+  "id": "w053",
+  "text": "بِكَ",
+  "rate": 0.8,
+  "label": "Day 7 · Bika"
+ },
+ {
+  "id": "w054",
+  "text": "إِلَّا",
+  "rate": 0.8,
+  "label": "Day 7 · Illa"
+ },
+ {
+  "id": "w055",
+  "text": "إِنِّي",
+  "rate": 0.8,
+  "label": "Day 7 · Inni"
+ },
+ {
+  "id": "w056",
+  "text": "نَافِعًا",
+  "rate": 0.8,
+  "label": "Day 7 · nafi‘a"
+ },
+ {
+  "id": "w057",
+  "text": "طَيِّبًا",
+  "rate": 0.8,
+  "label": "Day 7 · tayyiba"
+ },
+ {
+  "id": "w058",
+  "text": "رِزْقًا",
+  "rate": 0.8,
+  "label": "Day 7 · rizqan"
+ },
+ {
+  "id": "w059",
+  "text": "مُتَقَبَّلًا",
+  "rate": 0.8,
+  "label": "Day 7 · mutaqabbala"
+ },
+ {
+  "id": "d07_0",
+  "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا ، وَرِزْقًا طَيِّبًا ، وَعَمَلًا مُتَقَبَّلًا",
+  "rate": 0.85,
+  "label": "Day 7 · Working hard but not seeing results"
+ },
+ {
+  "id": "c07_0_0",
+  "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ",
+  "rate": 0.8,
+  "label": "Day 7 · Working hard but not seeing results · piece 1 of 4"
+ },
+ {
+  "id": "c07_0_1",
+  "text": "عِلْمًا نَافِعًا",
+  "rate": 0.8,
+  "label": "Day 7 · Working hard but not seeing results · piece 2 of 4"
+ },
+ {
+  "id": "c07_0_2",
+  "text": "وَرِزْقًا طَيِّبًا",
+  "rate": 0.8,
+  "label": "Day 7 · Working hard but not seeing results · piece 3 of 4"
+ },
+ {
+  "id": "c07_0_3",
+  "text": "وَعَمَلًا مُتَقَبَّلًا",
+  "rate": 0.8,
+  "label": "Day 7 · Working hard but not seeing results · piece 4 of 4"
+ },
+ {
+  "id": "w060",
+  "text": "أَسْتَغْفِرُ",
+  "rate": 0.8,
+  "label": "Day 8 · astaghfiru"
+ },
+ {
+  "id": "w061",
+  "text": "أَتُوبُ",
+  "rate": 0.8,
+  "label": "Day 8 · atubu"
+ },
+ {
+  "id": "w062",
+  "text": "وَبِحَمْدِهِ",
+  "rate": 0.8,
+  "label": "Day 8 · wa bihamdihi"
+ },
+ {
+  "id": "d08_0",
+  "text": "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ",
+  "rate": 0.85,
+  "label": "Day 8 · Astaghfirullaha wa atubu ilayh."
+ },
+ {
+  "id": "c08_0_0",
+  "text": "أَسْتَغْفِرُ اللَّهَ",
+  "rate": 0.8,
+  "label": "Day 8 · Astaghfirullaha wa atubu ilayh. · piece 1 of 2"
+ },
+ {
+  "id": "c08_0_1",
+  "text": "وَأَتُوبُ إِلَيْهِ",
+  "rate": 0.8,
+  "label": "Day 8 · Astaghfirullaha wa atubu ilayh. · piece 2 of 2"
+ },
+ {
+  "id": "d08_1",
+  "text": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+  "rate": 0.85,
+  "label": "Day 8 · Morning and evening: tasbih (100 times)"
+ },
+ {
+  "id": "w063",
+  "text": "نِعْمَ",
+  "rate": 0.8,
+  "label": "Day 9 · ni‘ma"
+ },
+ {
+  "id": "w064",
+  "text": "الْوَكِيلُ",
+  "rate": 0.8,
+  "label": "Day 9 · al-Wakil"
+ },
+ {
+  "id": "d09_0",
+  "text": "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+  "rate": 0.85,
+  "label": "Day 9 · La hawla wa la quwwata illa…"
+ },
+ {
+  "id": "c09_0_0",
+  "text": "لَا حَوْلَ وَلَا قُوَّةَ",
+  "rate": 0.8,
+  "label": "Day 9 · La hawla wa la quwwata illa… · piece 1 of 2"
+ },
+ {
+  "id": "c09_0_1",
+  "text": "إِلَّا بِاللَّهِ",
+  "rate": 0.8,
+  "label": "Day 9 · La hawla wa la quwwata illa… · piece 2 of 2"
+ },
+ {
+  "id": "d09_1",
+  "text": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+  "rate": 0.85,
+  "label": "Day 9 · Stress about results, fear of the future"
+ },
+ {
+  "id": "c09_1_0",
+  "text": "حَسْبُنَا اللَّهُ",
+  "rate": 0.8,
+  "label": "Day 9 · Stress about results, fear of the future · piece 1 of 2"
+ },
+ {
+  "id": "c09_1_1",
+  "text": "وَنِعْمَ الْوَكِيلُ",
+  "rate": 0.8,
+  "label": "Day 9 · Stress about results, fear of the future · piece 2 of 2"
+ },
+ {
+  "id": "w065",
+  "text": "التَّامَّاتِ",
+  "rate": 0.8,
+  "label": "Day 10 · at-tammat"
+ },
+ {
+  "id": "w066",
+  "text": "كَلِمَاتِ",
+  "rate": 0.8,
+  "label": "Day 10 · kalimati"
+ },
+ {
+  "id": "m10_0",
+  "text": "خَلَقَ",
+  "rate": 0.8,
+  "label": "Day 10 · new word · khalaqa"
+ },
+ {
+  "id": "d10_0",
+  "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+  "rate": 0.85,
+  "label": "Day 10 · New home: protection on moving in"
+ },
+ {
+  "id": "c10_0_0",
+  "text": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ",
+  "rate": 0.8,
+  "label": "Day 10 · New home: protection on moving in · piece 1 of 2"
+ },
+ {
+  "id": "c10_0_1",
+  "text": "مِنْ شَرِّ مَا خَلَقَ",
+  "rate": 0.8,
+  "label": "Day 10 · New home: protection on moving in · piece 2 of 2"
+ },
+ {
+  "id": "w067",
+  "text": "حَسَنَةً",
+  "rate": 0.8,
+  "label": "Day 11 · hasanatan"
+ },
+ {
+  "id": "w068",
+  "text": "آتِنَا",
+  "rate": 0.8,
+  "label": "Day 11 · atina"
+ },
+ {
+  "id": "m11_0",
+  "text": "فِي",
+  "rate": 0.8,
+  "label": "Day 11 · new word · fi"
+ },
+ {
+  "id": "d11_0",
+  "text": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+  "rate": 0.85,
+  "label": "Day 11 · Good in this world and the next"
+ },
+ {
+  "id": "c11_0_0",
+  "text": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً",
+  "rate": 0.8,
+  "label": "Day 11 · Good in this world and the next · piece 1 of 3"
+ },
+ {
+  "id": "c11_0_1",
+  "text": "وَفِي الْآخِرَةِ حَسَنَةً",
+  "rate": 0.8,
+  "label": "Day 11 · Good in this world and the next · piece 2 of 3"
+ },
+ {
+  "id": "c11_0_2",
+  "text": "وَقِنَا عَذَابَ النَّارِ",
+  "rate": 0.8,
+  "label": "Day 11 · Good in this world and the next · piece 3 of 3"
+ },
+ {
+  "id": "w069",
+  "text": "الدُّنْيَا",
+  "rate": 0.8,
+  "label": "Day 12 · ad-dunya"
+ },
+ {
+  "id": "d12_0",
+  "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+  "rate": 0.85,
+  "label": "Day 12 · Overall wellbeing ('afiyah)"
+ },
+ {
+  "id": "c12_0_0",
+  "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ",
+  "rate": 0.8,
+  "label": "Day 12 · Overall wellbeing ('afiyah) · piece 1 of 3"
+ },
+ {
+  "id": "c12_0_1",
+  "text": "الْعَفْوَ وَالْعَافِيَةَ",
+  "rate": 0.8,
+  "label": "Day 12 · Overall wellbeing ('afiyah) · piece 2 of 3"
+ },
+ {
+  "id": "c12_0_2",
+  "text": "فِي الدُّنْيَا وَالْآخِرَةِ",
+  "rate": 0.8,
+  "label": "Day 12 · Overall wellbeing ('afiyah) · piece 3 of 3"
+ },
+ {
+  "id": "w070",
+  "text": "الْقُلُوبِ",
+  "rate": 0.8,
+  "label": "Day 13 · al-qulub"
+ },
+ {
+  "id": "w071",
+  "text": "ثَبِّتْ",
+  "rate": 0.8,
+  "label": "Day 13 · thabbit"
+ },
+ {
+  "id": "w072",
+  "text": "مُقَلِّبَ",
+  "rate": 0.8,
+  "label": "Day 13 · Muqallib"
+ },
+ {
+  "id": "w073",
+  "text": "دِينِكَ",
+  "rate": 0.8,
+  "label": "Day 13 · dinika"
+ },
+ {
+  "id": "w074",
+  "text": "مُصَرِّفَ",
+  "rate": 0.8,
+  "label": "Day 13 · musarrifa"
+ },
+ {
+  "id": "w075",
+  "text": "طَاعَتِكَ",
+  "rate": 0.8,
+  "label": "Day 13 · ta'atika"
+ },
+ {
+  "id": "m13_0",
+  "text": "قُلُوبَنَا",
+  "rate": 0.8,
+  "label": "Day 13 · new word · qulubana"
+ },
+ {
+  "id": "d13_0",
+  "text": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+  "rate": 0.85,
+  "label": "Day 13 · Doubts and a wavering heart"
+ },
+ {
+  "id": "c13_0_0",
+  "text": "يَا مُقَلِّبَ الْقُلُوبِ",
+  "rate": 0.8,
+  "label": "Day 13 · Doubts and a wavering heart · piece 1 of 2"
+ },
+ {
+  "id": "c13_0_1",
+  "text": "ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+  "rate": 0.8,
+  "label": "Day 13 · Doubts and a wavering heart · piece 2 of 2"
+ },
+ {
+  "id": "d13_1",
+  "text": "اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",
+  "rate": 0.85,
+  "label": "Day 13 · Firmness in faith"
+ },
+ {
+  "id": "c13_1_0",
+  "text": "اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ",
+  "rate": 0.8,
+  "label": "Day 13 · Firmness in faith · piece 1 of 2"
+ },
+ {
+  "id": "c13_1_1",
+  "text": "صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ",
+  "rate": 0.8,
+  "label": "Day 13 · Firmness in faith · piece 2 of 2"
+ },
+ {
+  "id": "w076",
+  "text": "تُبْ",
+  "rate": 0.8,
+  "label": "Day 14 · tub"
+ },
+ {
+  "id": "w077",
+  "text": "التَّوَّابُ",
+  "rate": 0.8,
+  "label": "Day 14 · at-Tawwab"
+ },
+ {
+  "id": "m14_0",
+  "text": "إِنَّكَ",
+  "rate": 0.8,
+  "label": "Day 14 · new word · innaka"
+ },
+ {
+  "id": "m14_1",
+  "text": "الرَّحِيمُ",
+  "rate": 0.8,
+  "label": "Day 14 · new word · ar-Rahim"
+ },
+ {
+  "id": "d14_0",
+  "text": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ ، إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+  "rate": 0.85,
+  "label": "Day 14 · Istighfar (a practice that brings wealth)"
+ },
+ {
+  "id": "c14_0_0",
+  "text": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ",
+  "rate": 0.8,
+  "label": "Day 14 · Istighfar (a practice that brings wealth) · piece 1 of 2"
+ },
+ {
+  "id": "c14_0_1",
+  "text": "إِنَّكَ أَنْتَ التَّوَّابُ الرَّحِيمُ",
+  "rate": 0.8,
+  "label": "Day 14 · Istighfar (a practice that brings wealth) · piece 2 of 2"
+ },
+ {
+  "id": "w078",
+  "text": "الْخَاسِرِينَ",
+  "rate": 0.8,
+  "label": "Day 15 · al-khasirin"
+ },
+ {
+  "id": "w079",
+  "text": "ظَلَمْنَا",
+  "rate": 0.8,
+  "label": "Day 15 · zalamna"
+ },
+ {
+  "id": "w080",
+  "text": "أَنفُسَنَا",
+  "rate": 0.8,
+  "label": "Day 15 · anfusana"
+ },
+ {
+  "id": "w081",
+  "text": "تَرْحَمْنَا",
+  "rate": 0.8,
+  "label": "Day 15 · tarhamna"
+ },
+ {
+  "id": "m15_0",
+  "text": "وَإِن",
+  "rate": 0.8,
+  "label": "Day 15 · new word · wa in"
+ },
+ {
+  "id": "m15_1",
+  "text": "لَّمْ",
+  "rate": 0.8,
+  "label": "Day 15 · new word · lam"
+ },
+ {
+  "id": "m15_2",
+  "text": "لَنَكُونَنَّ",
+  "rate": 0.8,
+  "label": "Day 15 · new word · lanakunanna"
+ },
+ {
+  "id": "d15_0",
+  "text": "رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+  "rate": 0.85,
+  "label": "Day 15 · After a sin, regret and repentance"
+ },
+ {
+  "id": "c15_0_0",
+  "text": "رَبَّنَا ظَلَمْنَا أَنفُسَنَا",
+  "rate": 0.8,
+  "label": "Day 15 · After a sin, regret and repentance · piece 1 of 3"
+ },
+ {
+  "id": "c15_0_1",
+  "text": "وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا",
+  "rate": 0.8,
+  "label": "Day 15 · After a sin, regret and repentance · piece 2 of 3"
+ },
+ {
+  "id": "c15_0_2",
+  "text": "لَنَكُونَنَّ مِنَ الْخَاسِرِينَ",
+  "rate": 0.8,
+  "label": "Day 15 · After a sin, regret and repentance · piece 3 of 3"
+ },
+ {
+  "id": "w082",
+  "text": "الظَّالِمِينَ",
+  "rate": 0.8,
+  "label": "Day 16 · az-zalimin"
+ },
+ {
+  "id": "w083",
+  "text": "سُبْحَانَكَ",
+  "rate": 0.8,
+  "label": "Day 16 · subhanaka"
+ },
+ {
+  "id": "m16_0",
+  "text": "كُنتُ",
+  "rate": 0.8,
+  "label": "Day 16 · new word · kuntu"
+ },
+ {
+  "id": "d16_0",
+  "text": "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+  "rate": 0.85,
+  "label": "Day 16 · Rejection after rejection, feeling stuck"
+ },
+ {
+  "id": "c16_0_0",
+  "text": "لَا إِلَٰهَ إِلَّا أَنتَ",
+  "rate": 0.8,
+  "label": "Day 16 · Rejection after rejection, feeling stuck · piece 1 of 3"
+ },
+ {
+  "id": "c16_0_1",
+  "text": "سُبْحَانَكَ",
+  "rate": 0.8,
+  "label": "Day 16 · Rejection after rejection, feeling stuck · piece 2 of 3"
+ },
+ {
+  "id": "c16_0_2",
+  "text": "إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+  "rate": 0.8,
+  "label": "Day 16 · Rejection after rejection, feeling stuck · piece 3 of 3"
+ },
+ {
+  "id": "w084",
+  "text": "أَنزَلْتَ",
+  "rate": 0.8,
+  "label": "Day 17 · anzalta"
+ },
+ {
+  "id": "w085",
+  "text": "فَقِيرٌ",
+  "rate": 0.8,
+  "label": "Day 17 · faqir"
+ },
+ {
+  "id": "d17_0",
+  "text": "رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+  "rate": 0.85,
+  "label": "Day 17 · Can't find a job"
+ },
+ {
+  "id": "c17_0_0",
+  "text": "رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ",
+  "rate": 0.8,
+  "label": "Day 17 · Can't find a job · piece 1 of 2"
+ },
+ {
+  "id": "c17_0_1",
+  "text": "مِنْ خَيْرٍ فَقِيرٌ",
+  "rate": 0.8,
+  "label": "Day 17 · Can't find a job · piece 2 of 2"
+ },
+ {
+  "id": "w086",
+  "text": "صَدْرِي",
+  "rate": 0.8,
+  "label": "Day 18 · sadri"
+ },
+ {
+  "id": "w087",
+  "text": "اشْرَحْ",
+  "rate": 0.8,
+  "label": "Day 18 · ishrah"
+ },
+ {
+  "id": "w088",
+  "text": "عُقْدَةً",
+  "rate": 0.8,
+  "label": "Day 18 · ‘uqdatan"
+ },
+ {
+  "id": "m18_0",
+  "text": "وَاحْلُلْ",
+  "rate": 0.8,
+  "label": "Day 18 · new word · wahlul"
+ },
+ {
+  "id": "m18_1",
+  "text": "يَفْقَهُوا",
+  "rate": 0.8,
+  "label": "Day 18 · new word · yafqahu"
+ },
+ {
+  "id": "d18_0",
+  "text": "رَبِّ اشْرَحْ لِي صَدْرِي ، وَيَسِّرْ لِي أَمْرِي ، وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ، يَفْقَهُوا قَوْلِي",
+  "rate": 0.85,
+  "label": "Day 18 · Nervousness or stammering in exam, viva or presentation"
+ },
+ {
+  "id": "c18_0_0",
+  "text": "رَبِّ اشْرَحْ لِي صَدْرِي",
+  "rate": 0.8,
+  "label": "Day 18 · Nervousness or stammering in exam, viva or presentation · piece 1 of 4"
+ },
+ {
+  "id": "c18_0_1",
+  "text": "وَيَسِّرْ لِي أَمْرِي",
+  "rate": 0.8,
+  "label": "Day 18 · Nervousness or stammering in exam, viva or presentation · piece 2 of 4"
+ },
+ {
+  "id": "c18_0_2",
+  "text": "وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي",
+  "rate": 0.8,
+  "label": "Day 18 · Nervousness or stammering in exam, viva or presentation · piece 3 of 4"
+ },
+ {
+  "id": "c18_0_3",
+  "text": "يَفْقَهُوا قَوْلِي",
+  "rate": 0.8,
+  "label": "Day 18 · Nervousness or stammering in exam, viva or presentation · piece 4 of 4"
+ },
+ {
+  "id": "w089",
+  "text": "تَقَبَّلْ",
+  "rate": 0.8,
+  "label": "Day 19 · taqabbal"
+ },
+ {
+  "id": "w090",
+  "text": "ذُرِّيَّتِي",
+  "rate": 0.8,
+  "label": "Day 19 · dhurriyyati"
+ },
+ {
+  "id": "m19_0",
+  "text": "مُقِيمَ",
+  "rate": 0.8,
+  "label": "Day 19 · new word · muqima"
+ },
+ {
+  "id": "m19_1",
+  "text": "دُعَاءِ",
+  "rate": 0.8,
+  "label": "Day 19 · new word · du'a"
+ },
+ {
+  "id": "d19_0",
+  "text": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+  "rate": 0.85,
+  "label": "Day 19 · Children who pray"
+ },
+ {
+  "id": "c19_0_0",
+  "text": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ",
+  "rate": 0.8,
+  "label": "Day 19 · Children who pray · piece 1 of 3"
+ },
+ {
+  "id": "c19_0_1",
+  "text": "وَمِن ذُرِّيَّتِي",
+  "rate": 0.8,
+  "label": "Day 19 · Children who pray · piece 2 of 3"
+ },
+ {
+  "id": "c19_0_2",
+  "text": "رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+  "rate": 0.8,
+  "label": "Day 19 · Children who pray · piece 3 of 3"
+ },
+ {
+  "id": "w091",
+  "text": "هَبْ",
+  "rate": 0.8,
+  "label": "Day 20 · hab"
+ },
+ {
+  "id": "w092",
+  "text": "لَّدُنكَ",
+  "rate": 0.8,
+  "label": "Day 20 · ladunka"
+ },
+ {
+  "id": "w093",
+  "text": "الدُّعَاءِ",
+  "rate": 0.8,
+  "label": "Day 20 · ad-du‘a’"
+ },
+ {
+  "id": "w094",
+  "text": "طَيِّبَةً",
+  "rate": 0.8,
+  "label": "Day 20 · tayyibah"
+ },
+ {
+  "id": "m20_0",
+  "text": "ذُرِّيَّةً",
+  "rate": 0.8,
+  "label": "Day 20 · new word · dhurriyyah"
+ },
+ {
+  "id": "m20_1",
+  "text": "سَمِيعُ",
+  "rate": 0.8,
+  "label": "Day 20 · new word · sami'"
+ },
+ {
+  "id": "d20_0",
+  "text": "رَبِّ هَبْ لِي مِن لَّدُنكَ ذُرِّيَّةً طَيِّبَةً ۖ إِنَّكَ سَمِيعُ الدُّعَاءِ",
+  "rate": 0.85,
+  "label": "Day 20 · Good offspring"
+ },
+ {
+  "id": "c20_0_0",
+  "text": "رَبِّ هَبْ لِي مِن لَّدُنكَ",
+  "rate": 0.8,
+  "label": "Day 20 · Good offspring · piece 1 of 3"
+ },
+ {
+  "id": "c20_0_1",
+  "text": "ذُرِّيَّةً طَيِّبَةً",
+  "rate": 0.8,
+  "label": "Day 20 · Good offspring · piece 2 of 3"
+ },
+ {
+  "id": "c20_0_2",
+  "text": "إِنَّكَ سَمِيعُ الدُّعَاءِ",
+  "rate": 0.8,
+  "label": "Day 20 · Good offspring · piece 3 of 3"
+ },
+ {
+  "id": "w095",
+  "text": "أَرْحَمُ الرَّاحِمِينَ",
+  "rate": 0.8,
+  "label": "Day 21 · arhamur-rahimin"
+ },
+ {
+  "id": "w096",
+  "text": "مَسَّنِيَ",
+  "rate": 0.8,
+  "label": "Day 21 · massaniya"
+ },
+ {
+  "id": "w097",
+  "text": "الضُّرُّ",
+  "rate": 0.8,
+  "label": "Day 21 · ad-durr"
+ },
+ {
+  "id": "w098",
+  "text": "فَصَبْرٌ",
+  "rate": 0.8,
+  "label": "Day 21 · fasabrun"
+ },
+ {
+  "id": "w099",
+  "text": "جَمِيلٌ",
+  "rate": 0.8,
+  "label": "Day 21 · jamil"
+ },
+ {
+  "id": "w100",
+  "text": "الْمُسْتَعَانُ",
+  "rate": 0.8,
+  "label": "Day 21 · al-musta'an"
+ },
+ {
+  "id": "m21_0",
+  "text": "تَصِفُونَ",
+  "rate": 0.8,
+  "label": "Day 21 · new word · tasifun"
+ },
+ {
+  "id": "d21_0",
+  "text": "أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ",
+  "rate": 0.85,
+  "label": "Day 21 · Pain, illness and long suffering"
+ },
+ {
+  "id": "c21_0_0",
+  "text": "أَنِّي مَسَّنِيَ الضُّرُّ",
+  "rate": 0.8,
+  "label": "Day 21 · Pain, illness and long suffering · piece 1 of 2"
+ },
+ {
+  "id": "c21_0_1",
+  "text": "وَأَنتَ أَرْحَمُ الرَّاحِمِينَ",
+  "rate": 0.8,
+  "label": "Day 21 · Pain, illness and long suffering · piece 2 of 2"
+ },
+ {
+  "id": "d21_1",
+  "text": "فَصَبْرٌ جَمِيلٌ وَاللَّهُ الْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ",
+  "rate": 0.85,
+  "label": "Day 21 · Falsely accused or slandered"
+ },
+ {
+  "id": "c21_1_0",
+  "text": "فَصَبْرٌ جَمِيلٌ",
+  "rate": 0.8,
+  "label": "Day 21 · Falsely accused or slandered · piece 1 of 3"
+ },
+ {
+  "id": "c21_1_1",
+  "text": "وَاللَّهُ الْمُسْتَعَانُ",
+  "rate": 0.8,
+  "label": "Day 21 · Falsely accused or slandered · piece 2 of 3"
+ },
+ {
+  "id": "c21_1_2",
+  "text": "عَلَىٰ مَا تَصِفُونَ",
+  "rate": 0.8,
+  "label": "Day 21 · Falsely accused or slandered · piece 3 of 3"
+ },
+ {
+  "id": "w101",
+  "text": "عِلْمًا",
+  "rate": 0.8,
+  "label": "Day 22 · ‘ilma"
+ },
+ {
+  "id": "w102",
+  "text": "زِدْنِي",
+  "rate": 0.8,
+  "label": "Day 22 · zidni"
+ },
+ {
+  "id": "w103",
+  "text": "وَاذْكُر",
+  "rate": 0.8,
+  "label": "Day 22 · wadhkur"
+ },
+ {
+  "id": "w104",
+  "text": "نَسِيتَ",
+  "rate": 0.8,
+  "label": "Day 22 · nasita"
+ },
+ {
+  "id": "m22_0",
+  "text": "إِذَا",
+  "rate": 0.8,
+  "label": "Day 22 · new word · idha"
+ },
+ {
+  "id": "d22_0",
+  "text": "رَبِّ زِدْنِي عِلْمًا",
+  "rate": 0.85,
+  "label": "Day 22 · Can't remember what I studied"
+ },
+ {
+  "id": "d22_1",
+  "text": "وَاذْكُر رَّبَّكَ إِذَا نَسِيتَ",
+  "rate": 0.85,
+  "label": "Day 22 · Forgetting answers in the exam"
+ },
+ {
+  "id": "c22_1_0",
+  "text": "وَاذْكُر رَّبَّكَ",
+  "rate": 0.8,
+  "label": "Day 22 · Forgetting answers in the exam · piece 1 of 2"
+ },
+ {
+  "id": "c22_1_1",
+  "text": "إِذَا نَسِيتَ",
+  "rate": 0.8,
+  "label": "Day 22 · Forgetting answers in the exam · piece 2 of 2"
+ },
+ {
+  "id": "w105",
+  "text": "اكْفِنِي",
+  "rate": 0.8,
+  "label": "Day 23 · ikfini"
+ },
+ {
+  "id": "w106",
+  "text": "حَلَالِكَ",
+  "rate": 0.8,
+  "label": "Day 23 · halalika"
+ },
+ {
+  "id": "w107",
+  "text": "أَغْنِنِي",
+  "rate": 0.8,
+  "label": "Day 23 · aghnini"
+ },
+ {
+  "id": "w108",
+  "text": "فَضْلِكَ",
+  "rate": 0.8,
+  "label": "Day 23 · fadlika"
+ },
+ {
+  "id": "m23_0",
+  "text": "عَنْ",
+  "rate": 0.8,
+  "label": "Day 23 · new word · 'an"
+ },
+ {
+  "id": "m23_1",
+  "text": "حَرَامِكَ",
+  "rate": 0.8,
+  "label": "Day 23 · new word · haramik"
+ },
+ {
+  "id": "m23_2",
+  "text": "سِوَاكَ",
+  "rate": 0.8,
+  "label": "Day 23 · new word · siwak"
+ },
+ {
+  "id": "d23_0",
+  "text": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ ، وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",
+  "rate": 0.85,
+  "label": "Day 23 · Salary isn't enough, debts piling up"
+ },
+ {
+  "id": "c23_0_0",
+  "text": "اللَّهُمَّ اكْفِنِي بِحَلَالِكَ",
+  "rate": 0.8,
+  "label": "Day 23 · Salary isn't enough, debts piling up · piece 1 of 4"
+ },
+ {
+  "id": "c23_0_1",
+  "text": "عَنْ حَرَامِكَ",
+  "rate": 0.8,
+  "label": "Day 23 · Salary isn't enough, debts piling up · piece 2 of 4"
+ },
+ {
+  "id": "c23_0_2",
+  "text": "وَأَغْنِنِي بِفَضْلِكَ",
+  "rate": 0.8,
+  "label": "Day 23 · Salary isn't enough, debts piling up · piece 3 of 4"
+ },
+ {
+  "id": "c23_0_3",
+  "text": "عَمَّنْ سِوَاكَ",
+  "rate": 0.8,
+  "label": "Day 23 · Salary isn't enough, debts piling up · piece 4 of 4"
+ },
+ {
+  "id": "w109",
+  "text": "أَزْوَاجِنَا",
+  "rate": 0.8,
+  "label": "Day 24 · azwajina"
+ },
+ {
+  "id": "w110",
+  "text": "ذُرِّيَّاتِنَا",
+  "rate": 0.8,
+  "label": "Day 24 · dhurriyyatina"
+ },
+ {
+  "id": "w111",
+  "text": "قُرَّةَ أَعْيُنٍ",
+  "rate": 0.8,
+  "label": "Day 24 · qurrata a‘yun"
+ },
+ {
+  "id": "w112",
+  "text": "إِمَامًا",
+  "rate": 0.8,
+  "label": "Day 24 · imama"
+ },
+ {
+  "id": "d24_0",
+  "text": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+  "rate": 0.85,
+  "label": "Day 24 · A righteous spouse"
+ },
+ {
+  "id": "c24_0_0",
+  "text": "رَبَّنَا هَبْ لَنَا",
+  "rate": 0.8,
+  "label": "Day 24 · A righteous spouse · piece 1 of 4"
+ },
+ {
+  "id": "c24_0_1",
+  "text": "مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا",
+  "rate": 0.8,
+  "label": "Day 24 · A righteous spouse · piece 2 of 4"
+ },
+ {
+  "id": "c24_0_2",
+  "text": "قُرَّةَ أَعْيُنٍ",
+  "rate": 0.8,
+  "label": "Day 24 · A righteous spouse · piece 3 of 4"
+ },
+ {
+  "id": "c24_0_3",
+  "text": "وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+  "rate": 0.8,
+  "label": "Day 24 · A righteous spouse · piece 4 of 4"
+ },
+ {
+  "id": "w113",
+  "text": "حُزْنِي",
+  "rate": 0.8,
+  "label": "Day 25 · huzni"
+ },
+ {
+  "id": "w114",
+  "text": "أَشْكُو",
+  "rate": 0.8,
+  "label": "Day 25 · ashku"
+ },
+ {
+  "id": "w115",
+  "text": "بَثِّي",
+  "rate": 0.8,
+  "label": "Day 25 · baththi"
+ },
+ {
+  "id": "w116",
+  "text": "تَذَرْنِي",
+  "rate": 0.8,
+  "label": "Day 25 · tadharni"
+ },
+ {
+  "id": "w117",
+  "text": "فَرْدًا",
+  "rate": 0.8,
+  "label": "Day 25 · farda"
+ },
+ {
+  "id": "w118",
+  "text": "الْوَارِثِينَ",
+  "rate": 0.8,
+  "label": "Day 25 · al-warithin"
+ },
+ {
+  "id": "d25_0",
+  "text": "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ",
+  "rate": 0.85,
+  "label": "Day 25 · Loneliness, feeling no one understands you"
+ },
+ {
+  "id": "c25_0_0",
+  "text": "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي",
+  "rate": 0.8,
+  "label": "Day 25 · Loneliness, feeling no one understands you · piece 1 of 2"
+ },
+ {
+  "id": "c25_0_1",
+  "text": "إِلَى اللَّهِ",
+  "rate": 0.8,
+  "label": "Day 25 · Loneliness, feeling no one understands you · piece 2 of 2"
+ },
+ {
+  "id": "d25_1",
+  "text": "رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنتَ خَيْرُ الْوَارِثِينَ",
+  "rate": 0.85,
+  "label": "Day 25 · Not being left alone"
+ },
+ {
+  "id": "c25_1_0",
+  "text": "رَبِّ لَا تَذَرْنِي فَرْدًا",
+  "rate": 0.8,
+  "label": "Day 25 · Not being left alone · piece 1 of 2"
+ },
+ {
+  "id": "c25_1_1",
+  "text": "وَأَنتَ خَيْرُ الْوَارِثِينَ",
+  "rate": 0.8,
+  "label": "Day 25 · Not being left alone · piece 2 of 2"
+ },
+ {
+  "id": "w119",
+  "text": "الْعَرْشِ الْعَظِيمِ",
+  "rate": 0.8,
+  "label": "Day 26 · al-‘arshil-‘azim"
+ },
+ {
+  "id": "w120",
+  "text": "حَسْبِيَ",
+  "rate": 0.8,
+  "label": "Day 26 · hasbiya"
+ },
+ {
+  "id": "m26_0",
+  "text": "هُوَ",
+  "rate": 0.8,
+  "label": "Day 26 · new word · huwa"
+ },
+ {
+  "id": "d26_0",
+  "text": "حَسْبِيَ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+  "rate": 0.85,
+  "label": "Day 26 · Trusting Allah fully"
+ },
+ {
+  "id": "c26_0_0",
+  "text": "حَسْبِيَ اللَّهُ",
+  "rate": 0.8,
+  "label": "Day 26 · Trusting Allah fully · piece 1 of 4"
+ },
+ {
+  "id": "c26_0_1",
+  "text": "لَا إِلَٰهَ إِلَّا هُوَ",
+  "rate": 0.8,
+  "label": "Day 26 · Trusting Allah fully · piece 2 of 4"
+ },
+ {
+  "id": "c26_0_2",
+  "text": "عَلَيْهِ تَوَكَّلْتُ",
+  "rate": 0.8,
+  "label": "Day 26 · Trusting Allah fully · piece 3 of 4"
+ },
+ {
+  "id": "c26_0_3",
+  "text": "وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+  "rate": 0.8,
+  "label": "Day 26 · Trusting Allah fully · piece 4 of 4"
+ },
+ {
+  "id": "w121",
+  "text": "النَّارِ",
+  "rate": 0.8,
+  "label": "Day 27 · an-nar"
+ },
+ {
+  "id": "w122",
+  "text": "فَاعْفُ",
+  "rate": 0.8,
+  "label": "Day 27 · fa‘fu"
+ },
+ {
+  "id": "w123",
+  "text": "تُحِبُّ",
+  "rate": 0.8,
+  "label": "Day 27 · tuhibbu"
+ },
+ {
+  "id": "d27_0",
+  "text": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+  "rate": 0.85,
+  "label": "Day 27 · Longing for Jannah and forgiveness"
+ },
+ {
+  "id": "c27_0_0",
+  "text": "اللَّهُمَّ إِنَّكَ عَفُوٌّ",
+  "rate": 0.8,
+  "label": "Day 27 · Longing for Jannah and forgiveness · piece 1 of 3"
+ },
+ {
+  "id": "c27_0_1",
+  "text": "تُحِبُّ الْعَفْوَ",
+  "rate": 0.8,
+  "label": "Day 27 · Longing for Jannah and forgiveness · piece 2 of 3"
+ },
+ {
+  "id": "c27_0_2",
+  "text": "فَاعْفُ عَنِّي",
+  "rate": 0.8,
+  "label": "Day 27 · Longing for Jannah and forgiveness · piece 3 of 3"
+ },
+ {
+  "id": "d27_1",
+  "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ",
+  "rate": 0.85,
+  "label": "Day 27 · Longing for Jannah and forgiveness"
+ },
+ {
+  "id": "c27_1_0",
+  "text": "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ",
+  "rate": 0.8,
+  "label": "Day 27 · Longing for Jannah and forgiveness · piece 1 of 2"
+ },
+ {
+  "id": "c27_1_1",
+  "text": "وَأَعُوذُ بِكَ مِنَ النَّارِ",
+  "rate": 0.8,
+  "label": "Day 27 · Longing for Jannah and forgiveness · piece 2 of 2"
+ },
+ {
+  "id": "w124",
+  "text": "ارْحَمْهُمَا",
+  "rate": 0.8,
+  "label": "Day 28 · irhamhuma"
+ },
+ {
+  "id": "w125",
+  "text": "رَبَّيَانِي",
+  "rate": 0.8,
+  "label": "Day 28 · rabbayani"
+ },
+ {
+  "id": "w126",
+  "text": "صَغِيرًا",
+  "rate": 0.8,
+  "label": "Day 28 · saghira"
+ },
+ {
+  "id": "w127",
+  "text": "وَلِوَالِدَيَّ",
+  "rate": 0.8,
+  "label": "Day 28 · wa li walidayya"
+ },
+ {
+  "id": "w128",
+  "text": "الْحِسَابُ",
+  "rate": 0.8,
+  "label": "Day 28 · al-hisab"
+ },
+ {
+  "id": "w129",
+  "text": "يَقُومُ",
+  "rate": 0.8,
+  "label": "Day 28 · yaqumu"
+ },
+ {
+  "id": "m28_0",
+  "text": "يَوْمَ",
+  "rate": 0.8,
+  "label": "Day 28 · new word · yawma"
+ },
+ {
+  "id": "d28_0",
+  "text": "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+  "rate": 0.85,
+  "label": "Day 28 · Children → parents"
+ },
+ {
+  "id": "c28_0_0",
+  "text": "رَّبِّ ارْحَمْهُمَا",
+  "rate": 0.8,
+  "label": "Day 28 · Children → parents · piece 1 of 2"
+ },
+ {
+  "id": "c28_0_1",
+  "text": "كَمَا رَبَّيَانِي صَغِيرًا",
+  "rate": 0.8,
+  "label": "Day 28 · Children → parents · piece 2 of 2"
+ },
+ {
+  "id": "d28_1",
+  "text": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+  "rate": 0.85,
+  "label": "Day 28 · Forgiveness for parents and believers"
+ },
+ {
+  "id": "c28_1_0",
+  "text": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ",
+  "rate": 0.8,
+  "label": "Day 28 · Forgiveness for parents and believers · piece 1 of 3"
+ },
+ {
+  "id": "c28_1_1",
+  "text": "وَلِلْمُؤْمِنِينَ",
+  "rate": 0.8,
+  "label": "Day 28 · Forgiveness for parents and believers · piece 2 of 3"
+ },
+ {
+  "id": "c28_1_2",
+  "text": "يَوْمَ يَقُومُ الْحِسَابُ",
+  "rate": 0.8,
+  "label": "Day 28 · Forgiveness for parents and believers · piece 3 of 3"
+ },
+ {
+  "id": "w130",
+  "text": "رَبِّي",
+  "rate": 0.8,
+  "label": "Day 29 · Rabbi"
+ },
+ {
+  "id": "w131",
+  "text": "عَبْدُكَ",
+  "rate": 0.8,
+  "label": "Day 29 · ‘abduka"
+ },
+ {
+  "id": "w132",
+  "text": "أَبُوءُ",
+  "rate": 0.8,
+  "label": "Day 29 · abu’u"
+ },
+ {
+  "id": "w133",
+  "text": "عَهْدِكَ",
+  "rate": 0.8,
+  "label": "Day 29 · ‘ahdika"
+ },
+ {
+  "id": "m29_0",
+  "text": "وَوَعْدِكَ",
+  "rate": 0.8,
+  "label": "Day 29 · new word · wa wa'dika"
+ },
+ {
+  "id": "m29_1",
+  "text": "اسْتَطَعْتُ",
+  "rate": 0.8,
+  "label": "Day 29 · new word · istata'tu"
+ },
+ {
+  "id": "m29_2",
+  "text": "صَنَعْتُ",
+  "rate": 0.8,
+  "label": "Day 29 · new word · sana'tu"
+ },
+ {
+  "id": "m29_3",
+  "text": "لَكَ",
+  "rate": 0.8,
+  "label": "Day 29 · new word · laka"
+ },
+ {
+  "id": "m29_4",
+  "text": "بِذَنْبِي",
+  "rate": 0.8,
+  "label": "Day 29 · new word · bidhanbi"
+ },
+ {
+  "id": "m29_5",
+  "text": "فَإِنَّهُ",
+  "rate": 0.8,
+  "label": "Day 29 · new word · fa innahu"
+ },
+ {
+  "id": "m29_6",
+  "text": "يَغْفِرُ",
+  "rate": 0.8,
+  "label": "Day 29 · new word · yaghfiru"
+ },
+ {
+  "id": "d29_0",
+  "text": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ ، خَلَقْتَنِي وَأَنَا عَبْدُكَ ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي ، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+  "rate": 0.85,
+  "label": "Day 29 · Guilt and regret after a sin"
+ },
+ {
+  "id": "c29_0_0",
+  "text": "اللَّهُمَّ أَنْتَ رَبِّي",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 1 of 12"
+ },
+ {
+  "id": "c29_0_1",
+  "text": "لَا إِلَهَ إِلَّا أَنْتَ",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 2 of 12"
+ },
+ {
+  "id": "c29_0_2",
+  "text": "خَلَقْتَنِي وَأَنَا عَبْدُكَ",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 3 of 12"
+ },
+ {
+  "id": "c29_0_3",
+  "text": "وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 4 of 12"
+ },
+ {
+  "id": "c29_0_4",
+  "text": "مَا اسْتَطَعْتُ",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 5 of 12"
+ },
+ {
+  "id": "c29_0_5",
+  "text": "أَعُوذُ بِكَ مِنْ",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 6 of 12"
+ },
+ {
+  "id": "c29_0_6",
+  "text": "شَرِّ مَا صَنَعْتُ",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 7 of 12"
+ },
+ {
+  "id": "c29_0_7",
+  "text": "أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 8 of 12"
+ },
+ {
+  "id": "c29_0_8",
+  "text": "وَأَبُوءُ لَكَ بِذَنْبِي",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 9 of 12"
+ },
+ {
+  "id": "c29_0_9",
+  "text": "فَاغْفِرْ لِي",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 10 of 12"
+ },
+ {
+  "id": "c29_0_10",
+  "text": "فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 11 of 12"
+ },
+ {
+  "id": "c29_0_11",
+  "text": "إِلَّا أَنْتَ",
+  "rate": 0.8,
+  "label": "Day 29 · Guilt and regret after a sin · piece 12 of 12"
+ },
+ {
+  "id": "vfba15f",
+  "text": "اللَّهُ ، لِلَّهِ",
+  "rate": 0.8,
+  "label": "Word 2 · Allahu · lillahi"
+ },
+ {
+  "id": "v5fc770",
+  "text": "الْمُلْك",
+  "rate": 0.8,
+  "label": "Word 6 · al-mulk"
+ },
+ {
+  "id": "vf23387",
+  "text": "شَرِيك",
+  "rate": 0.8,
+  "label": "Word 7 · sharik"
+ },
+ {
+  "id": "vabb475",
+  "text": "وَحْدَهُ",
+  "rate": 0.8,
+  "label": "Word 11 · wahdahu"
+ },
+ {
+  "id": "v9ea5c3",
+  "text": "الرَّحِيمِ",
+  "rate": 0.8,
+  "label": "Word 14 · ar-Raheem"
+ },
+ {
+  "id": "v552898",
+  "text": "السَّمِيعُ ، الْعَلِيمُ",
+  "rate": 0.8,
+  "label": "Word 15 · as-Samee' · al-'Aleem"
+ },
+ {
+  "id": "v8fb827",
+  "text": "قَدِير",
+  "rate": 0.8,
+  "label": "Word 17 · qadir"
+ },
+ {
+  "id": "v4d8657",
+  "text": "الرَّحْمَٰن",
+  "rate": 0.8,
+  "label": "Word 19 · ar-Rahman"
+ },
+ {
+  "id": "v59efb5",
+  "text": "أَعْلَمُ",
+  "rate": 0.8,
+  "label": "Word 20 · a'lamu"
+ },
+ {
+  "id": "v8f82e2",
+  "text": "بِرَبِّ ، رَبَّكَ",
+  "rate": 0.8,
+  "label": "Word 21 · bi-Rabbi · Rabbaka"
+ },
+ {
+  "id": "vf77961",
+  "text": "يَعْلَمُ ، تَعْلَمُ ، عَلِمْتُ",
+  "rate": 0.8,
+  "label": "Word 22 · ya'lamu · ta'lamu · 'alimtu"
+ },
+ {
+  "id": "vca7935",
+  "text": "يَلِدْ ، يُولَدْ",
+  "rate": 0.8,
+  "label": "Word 23 · yalid · yoolad"
+ },
+ {
+  "id": "v8f81ec",
+  "text": "حَيّ",
+  "rate": 0.8,
+  "label": "Word 24 · Hayy"
+ },
+ {
+  "id": "vdd0ba8",
+  "text": "قَيُّوم",
+  "rate": 0.8,
+  "label": "Word 26 · Qayyum"
+ },
+ {
+  "id": "v22144f",
+  "text": "الْغُيُوبِ ، الْغَيْبِ",
+  "rate": 0.8,
+  "label": "Word 27 · al-ghuyoob · al-ghayb"
+ },
+ {
+  "id": "v037410",
+  "text": "حَمِيدٌ مَجِيدٌ",
+  "rate": 0.8,
+  "label": "Word 28 · Hameedun Majeed"
+ },
+ {
+  "id": "va9631d",
+  "text": "ذَا",
+  "rate": 0.8,
+  "label": "Word 29 · dha"
+ },
+ {
+  "id": "v1ed83b",
+  "text": "الْجَلَال",
+  "rate": 0.8,
+  "label": "Word 30 · al-jalal"
+ },
+ {
+  "id": "v3ee010",
+  "text": "الْإِكْرَام",
+  "rate": 0.8,
+  "label": "Word 31 · al-ikram"
+ },
+ {
+  "id": "v5c2acf",
+  "text": "الصَّمَدُ",
+  "rate": 0.8,
+  "label": "Word 32 · as-Samad"
+ },
+ {
+  "id": "v6ddf1a",
+  "text": "كُفُوًا",
+  "rate": 0.8,
+  "label": "Word 33 · kufuwan"
+ },
+ {
+  "id": "vb55419",
+  "text": "وَحْدَكَ",
+  "rate": 0.8,
+  "label": "Word 34 · wahdaka"
+ },
+ {
+  "id": "v22d087",
+  "text": "التَّامَّة",
+  "rate": 0.8,
+  "label": "Word 41 · at-tammah"
+ },
+ {
+  "id": "v0aab49",
+  "text": "شِئْتَ",
+  "rate": 0.8,
+  "label": "Word 42 · shi'ta"
+ },
+ {
+  "id": "vfbcd04",
+  "text": "شَاءَ",
+  "rate": 0.8,
+  "label": "Word 43 · sha'a"
+ },
+ {
+  "id": "v60eef0",
+  "text": "الْوَهَّابُ",
+  "rate": 0.8,
+  "label": "Word 44 · al-Wahhab"
+ },
+ {
+  "id": "v520a7c",
+  "text": "مَوْلَانَا",
+  "rate": 0.8,
+  "label": "Word 45 · mawlana"
+ },
+ {
+  "id": "v7de035",
+  "text": "فَاطِرَ",
+  "rate": 0.8,
+  "label": "Word 46 · faatira"
+ },
+ {
+  "id": "v431a51",
+  "text": "الْعَالَمِينَ",
+  "rate": 0.8,
+  "label": "Word 47 · al-'aalameen"
+ },
+ {
+  "id": "v1caffc",
+  "text": "الشَّافِي",
+  "rate": 0.8,
+  "label": "Word 50 · ash-Shafi"
+ },
+ {
+  "id": "vca8c3d",
+  "text": "بِسْمِ",
+  "rate": 0.8,
+  "label": "Word 51 · bismi"
+ },
+ {
+  "id": "v3a1c77",
+  "text": "قُلْ",
+  "rate": 0.8,
+  "label": "Word 52 · qul"
+ },
+ {
+  "id": "v4504a3",
+  "text": "أَشْهَدُ",
+  "rate": 0.8,
+  "label": "Word 53 · ash-hadu"
+ },
+ {
+  "id": "v91acc9",
+  "text": "أَعْبُدُ ، عَابِدُونَ",
+  "rate": 0.8,
+  "label": "Word 54 · a'budu · 'aabidoon"
+ },
+ {
+  "id": "v748afb",
+  "text": "الصَّلَاةِ ، صَلِّ",
+  "rate": 0.8,
+  "label": "Word 55 · as-salaah · salli"
+ },
+ {
+  "id": "vf27a5d",
+  "text": "رَسُولُ ، رُسُلِهِ",
+  "rate": 0.8,
+  "label": "Word 56 · rasoolu · rusulihi"
+ },
+ {
+  "id": "v50e0a3",
+  "text": "كَلِمَةِ ، بِكَلِمَاتِ",
+  "rate": 0.8,
+  "label": "Word 57 · kalimati · bi-kalimaati"
+ },
+ {
+  "id": "v50498c",
+  "text": "مُسْلِمًا ، حَنِيفًا",
+  "rate": 0.8,
+  "label": "Word 58 · musliman · haneefan"
+ },
+ {
+  "id": "v31a1f6",
+  "text": "آمَنَ ، بِالْإِيمَانِ",
+  "rate": 0.8,
+  "label": "Word 60 · aamana · bil-eemaan"
+ },
+ {
+  "id": "ve499ba",
+  "text": "فِطْرَةِ ، مِلَّةِ",
+  "rate": 0.8,
+  "label": "Word 61 · fitrati · millati"
+ },
+ {
+  "id": "ve53b33",
+  "text": "دِينِي",
+  "rate": 0.8,
+  "label": "Word 62 · deeni"
+ },
+ {
+  "id": "v14f619",
+  "text": "أَسْلَمْتُ",
+  "rate": 0.8,
+  "label": "Word 63 · aslamtu"
+ },
+ {
+  "id": "v84b9a1",
+  "text": "رَحْمَتِكَ",
+  "rate": 0.8,
+  "label": "Word 67 · rahmatika"
+ },
+ {
+  "id": "v373a78",
+  "text": "لَبَّيْكَ",
+  "rate": 0.8,
+  "label": "Word 68 · labbayk"
+ },
+ {
+  "id": "v8e7b3b",
+  "text": "الْكَسَل",
+  "rate": 0.8,
+  "label": "Word 72 · al-kasal"
+ },
+ {
+  "id": "v4e3350",
+  "text": "الْعَجْز",
+  "rate": 0.8,
+  "label": "Word 73 · al-'ajz"
+ },
+ {
+  "id": "v1b0809",
+  "text": "الْجُبْن",
+  "rate": 0.8,
+  "label": "Word 74 · al-jubn"
+ },
+ {
+  "id": "vb08a08",
+  "text": "نَجِّنِي",
+  "rate": 0.8,
+  "label": "Word 79 · najjini"
+ },
+ {
+  "id": "veefa59",
+  "text": "أَسْتَغْفِرُكَ ، غُفْرَانَكَ",
+  "rate": 0.8,
+  "label": "Word 80 · astaghfiruka · ghufraanaka"
+ },
+ {
+  "id": "vc39279",
+  "text": "الرِّضَا ، تَرْضَاهُ",
+  "rate": 0.8,
+  "label": "Word 81 · ar-ridaa · tardaahu"
+ },
+ {
+  "id": "v6ebeaa",
+  "text": "الْحَزَن",
+  "rate": 0.8,
+  "label": "Word 82 · al-hazan"
+ },
+ {
+  "id": "vdc5c3e",
+  "text": "غَلَبَة",
+  "rate": 0.8,
+  "label": "Word 83 · ghalabah"
+ },
+ {
+  "id": "ve5f34c",
+  "text": "السَّلَام",
+  "rate": 0.8,
+  "label": "Word 87 · as-salam"
+ },
+ {
+  "id": "v6a0014",
+  "text": "أَنْعَمْتَ",
+  "rate": 0.8,
+  "label": "Word 88 · an'amta"
+ },
+ {
+  "id": "vf40dae",
+  "text": "الْبُخْل",
+  "rate": 0.8,
+  "label": "Word 89 · al-bukhl"
+ },
+ {
+  "id": "v4efd25",
+  "text": "تَكِلْنِي",
+  "rate": 0.8,
+  "label": "Word 92 · takilni"
+ },
+ {
+  "id": "v597ef5",
+  "text": "أَشْكُرَ",
+  "rate": 0.8,
+  "label": "Word 97 · ashkura"
+ },
+ {
+  "id": "vc97636",
+  "text": "هَمَزَات",
+  "rate": 0.8,
+  "label": "Word 98 · hamazat"
+ },
+ {
+  "id": "vc64e46",
+  "text": "صَبْرًا",
+  "rate": 0.8,
+  "label": "Word 100 · sabran"
+ },
+ {
+  "id": "v6b62bb",
+  "text": "مُصِيبَتِي",
+  "rate": 0.8,
+  "label": "Word 104 · musibati"
+ },
+ {
+  "id": "vc8e946",
+  "text": "الْهَمّ",
+  "rate": 0.8,
+  "label": "Word 106 · al-hamm"
+ },
+ {
+  "id": "v200ab2",
+  "text": "مَغْلُوبٌ",
+  "rate": 0.8,
+  "label": "Word 107 · maghlub"
+ },
+ {
+  "id": "v4f24b7",
+  "text": "أَسْتَغِيثُ",
+  "rate": 0.8,
+  "label": "Word 108 · astaghith"
+ },
+ {
+  "id": "vb91ae2",
+  "text": "أُنِيبُ",
+  "rate": 0.8,
+  "label": "Word 111 · unibu"
+ },
+ {
+  "id": "v394686",
+  "text": "تَوَكَّلْنَا",
+  "rate": 0.8,
+  "label": "Word 112 · tawakkalna"
+ },
+ {
+  "id": "v6c6c42",
+  "text": "رَضِيتُ",
+  "rate": 0.8,
+  "label": "Word 116 · raditu"
+ },
+ {
+  "id": "vad23f3",
+  "text": "عَسَىٰ",
+  "rate": 0.8,
+  "label": "Word 121 · 'asa"
+ },
+ {
+  "id": "vf8a750",
+  "text": "النَّاس",
+  "rate": 0.8,
+  "label": "Word 122 · an-nas"
+ },
+ {
+  "id": "v9aab3e",
+  "text": "مُحَمَّد",
+  "rate": 0.8,
+  "label": "Word 123 · Muhammad"
+ },
+ {
+  "id": "vc4b9d4",
+  "text": "الْقَوْم",
+  "rate": 0.8,
+  "label": "Word 124 · al-qawm"
+ },
+ {
+  "id": "v6bd3ee",
+  "text": "آلِ ، نَبِيِّنَا",
+  "rate": 0.8,
+  "label": "Word 127 · aali · nabiyyina"
+ },
+ {
+  "id": "v76f39b",
+  "text": "الصَّالِحِين",
+  "rate": 0.8,
+  "label": "Word 128 · as-salihin"
+ },
+ {
+  "id": "vbb1e54",
+  "text": "إِبْرَاهِيم",
+  "rate": 0.8,
+  "label": "Word 129 · Ibrahim"
+ },
+ {
+  "id": "vdc27e7",
+  "text": "الْأَمْر",
+  "rate": 0.8,
+  "label": "Word 130 · al-amr"
+ },
+ {
+  "id": "vd91ec0",
+  "text": "الْمُسْلِمِين",
+  "rate": 0.8,
+  "label": "Word 131 · al-muslimin"
+ },
+ {
+  "id": "v67e975",
+  "text": "أَهْلِي ، مَالِي",
+  "rate": 0.8,
+  "label": "Word 132 · ahli · maali"
+ },
+ {
+  "id": "vd4115a",
+  "text": "لِلْمُؤْمِنِينَ ، بِالْمُؤْمِنِينَ",
+  "rate": 0.8,
+  "label": "Word 133 · lil-mu'mineen · bil-mu'mineen"
+ },
+ {
+  "id": "ve4fd90",
+  "text": "ابْنُ",
+  "rate": 0.8,
+  "label": "Word 134 · ibnu"
+ },
+ {
+  "id": "v4bb0e5",
+  "text": "عِبَادِكَ",
+  "rate": 0.8,
+  "label": "Word 135 · 'ibadika"
+ },
+ {
+  "id": "vbbdda4",
+  "text": "مُحَمَّدًا",
+  "rate": 0.8,
+  "label": "Word 137 · Muhammadan"
+ },
+ {
+  "id": "v1e46f4",
+  "text": "أَخِي ، أُمَّتِي",
+  "rate": 0.8,
+  "label": "Word 138 · akhi · ummati"
+ },
+ {
+  "id": "v6bd3b3",
+  "text": "ذُرِّيَّةً ، ذُرِّيَّتِنَا",
+  "rate": 0.8,
+  "label": "Word 139 · dhurriyyatan · dhurriyyatina"
+ },
+ {
+  "id": "v666ba9",
+  "text": "عَبْدُهُ",
+  "rate": 0.8,
+  "label": "Word 140 · 'abduhu"
+ },
+ {
+  "id": "v7ee2b4",
+  "text": "أَمْرِنَا",
+  "rate": 0.8,
+  "label": "Word 145 · amrina"
+ },
+ {
+  "id": "v308337",
+  "text": "رَسُولُهُ",
+  "rate": 0.8,
+  "label": "Word 146 · rasuluhu"
+ },
+ {
+  "id": "v02353a",
+  "text": "شَأْنِي",
+  "rate": 0.8,
+  "label": "Word 147 · sha'ni"
+ },
+ {
+  "id": "vfd1129",
+  "text": "نُورًا",
+  "rate": 0.8,
+  "label": "Word 153 · nuran"
+ },
+ {
+  "id": "v084711",
+  "text": "نِعْمَتَكَ ، نِعْمَةٍ",
+  "rate": 0.8,
+  "label": "Word 154 · ni'mataka · ni'matin"
+ },
+ {
+  "id": "v3bbf2d",
+  "text": "خَيْرَهَا ، شَرِّهَا",
+  "rate": 0.8,
+  "label": "Word 156 · khayraha · sharriha"
+ },
+ {
+  "id": "v32e86a",
+  "text": "رَحْمَةً",
+  "rate": 0.8,
+  "label": "Word 157 · rahmah"
+ },
+ {
+  "id": "vcfa4c5",
+  "text": "مُّبَارَكًا",
+  "rate": 0.8,
+  "label": "Word 158 · mubaraka"
+ },
+ {
+  "id": "v59b6c5",
+  "text": "الْإِسْلَام",
+  "rate": 0.8,
+  "label": "Word 159 · al-islam"
+ },
+ {
+  "id": "v7286eb",
+  "text": "صِدْق",
+  "rate": 0.8,
+  "label": "Word 160 · sidq"
+ },
+ {
+  "id": "v5f0312",
+  "text": "خَيْرًا",
+  "rate": 0.8,
+  "label": "Word 161 · khayran"
+ },
+ {
+  "id": "v0b6136",
+  "text": "الْأَخْلَاق",
+  "rate": 0.8,
+  "label": "Word 162 · al-akhlaq"
+ },
+ {
+  "id": "v35d7be",
+  "text": "صَالِحًا",
+  "rate": 0.8,
+  "label": "Word 163 · saalihan"
+ },
+ {
+  "id": "va27107",
+  "text": "شِفَاء",
+  "rate": 0.8,
+  "label": "Word 168 · shifa'"
+ },
+ {
+  "id": "v56012c",
+  "text": "نُور",
+  "rate": 0.8,
+  "label": "Word 169 · nur"
+ },
+ {
+  "id": "v4d8f07",
+  "text": "أَحْسَن",
+  "rate": 0.8,
+  "label": "Word 170 · ahsan"
+ },
+ {
+  "id": "v5c5efb",
+  "text": "سَهْلًا",
+  "rate": 0.8,
+  "label": "Word 171 · sahlan"
+ },
+ {
+  "id": "vcc3af8",
+  "text": "آمِنًا",
+  "rate": 0.8,
+  "label": "Word 172 · aaminan"
+ },
+ {
+  "id": "va563cc",
+  "text": "الْحَقِّ",
+  "rate": 0.8,
+  "label": "Word 173 · al-haqq"
+ },
+ {
+  "id": "v5b210c",
+  "text": "أَبْوَابَ",
+  "rate": 0.8,
+  "label": "Word 174 · abwaaba"
+ },
+ {
+  "id": "v73476f",
+  "text": "الْهُدَى",
+  "rate": 0.8,
+  "label": "Word 176 · al-huda"
+ },
+ {
+  "id": "v15ea04",
+  "text": "التُّقَى",
+  "rate": 0.8,
+  "label": "Word 177 · at-tuqa"
+ },
+ {
+  "id": "vf9e2b8",
+  "text": "الْعَفَاف",
+  "rate": 0.8,
+  "label": "Word 178 · al-'afaf"
+ },
+ {
+  "id": "v50eac8",
+  "text": "الْغِنَى",
+  "rate": 0.8,
+  "label": "Word 179 · al-ghina"
+ },
+ {
+  "id": "vb17b95",
+  "text": "تَوْفِيقِي",
+  "rate": 0.8,
+  "label": "Word 180 · tawfiqi"
+ },
+ {
+  "id": "v607892",
+  "text": "شَيْء",
+  "rate": 0.8,
+  "label": "Word 181 · shay'"
+ },
+ {
+  "id": "vc9e137",
+  "text": "الْأَرْض",
+  "rate": 0.8,
+  "label": "Word 182 · al-ard"
+ },
+ {
+  "id": "ve7fb05",
+  "text": "قَلْبِي ، قُلُوبِنَا",
+  "rate": 0.8,
+  "label": "Word 183 · qalbi · quloobina"
+ },
+ {
+  "id": "v877412",
+  "text": "السَّمَاوَات",
+  "rate": 0.8,
+  "label": "Word 184 · as-samawat"
+ },
+ {
+  "id": "v3d2dcd",
+  "text": "خَلَقَ ، خَلْقِكَ ، خَلْقِي",
+  "rate": 0.8,
+  "label": "Word 185 · khalaqa · khalqika · khalqi"
+ },
+ {
+  "id": "v88d7b6",
+  "text": "سَمْعِي",
+  "rate": 0.8,
+  "label": "Word 186 · sam'i"
+ },
+ {
+  "id": "v22df64",
+  "text": "بَصَرِي",
+  "rate": 0.8,
+  "label": "Word 187 · basari"
+ },
+ {
+  "id": "v039bf6",
+  "text": "لِسَانِي",
+  "rate": 0.8,
+  "label": "Word 188 · lisaani"
+ },
+ {
+  "id": "v51b350",
+  "text": "طَرْفَةَ",
+  "rate": 0.8,
+  "label": "Word 189 · tarfata"
+ },
+ {
+  "id": "v69a796",
+  "text": "بَدَنِي",
+  "rate": 0.8,
+  "label": "Word 190 · badani"
+ },
+ {
+  "id": "vec4f14",
+  "text": "وَجْهِيَ",
+  "rate": 0.8,
+  "label": "Word 191 · wajhiya"
+ },
+ {
+  "id": "v3299b2",
+  "text": "صُدُورِ",
+  "rate": 0.8,
+  "label": "Word 192 · sudoori"
+ },
+ {
+  "id": "vac94ef",
+  "text": "أَقْدَامَنَا",
+  "rate": 0.8,
+  "label": "Word 193 · aqdaamana"
+ },
+ {
+  "id": "v3fe65b",
+  "text": "السَّمَاءِ",
+  "rate": 0.8,
+  "label": "Word 194 · as-samaa"
+ },
+ {
+  "id": "v6fe631",
+  "text": "بَارِكْ",
+  "rate": 0.8,
+  "label": "Word 198 · barik"
+ },
+ {
+  "id": "v5fe7b9",
+  "text": "اجْعَلْنِي ، اجْعَلْنَا",
+  "rate": 0.8,
+  "label": "Word 201 · ij'alni · ij'alna"
+ },
+ {
+  "id": "v68ebd2",
+  "text": "عَافِنِي",
+  "rate": 0.8,
+  "label": "Word 202 · 'afini"
+ },
+ {
+  "id": "v47b083",
+  "text": "تَغْفِرْ ، يَغْفِرُ",
+  "rate": 0.8,
+  "label": "Word 203 · taghfir · yaghfiru"
+ },
+ {
+  "id": "v0e7a4b",
+  "text": "ارْحَمْنَا ، ارْحَمْنِي",
+  "rate": 0.8,
+  "label": "Word 204 · irhamna · irhamni"
+ },
+ {
+  "id": "vb40e0c",
+  "text": "تَوَفَّنِي ، أَلْحِقْنِي",
+  "rate": 0.8,
+  "label": "Word 205 · tawaffani · alhiqni"
+ },
+ {
+  "id": "v00e592",
+  "text": "أَضِلَّ ، أَزِلَّ ، أَظْلِمَ",
+  "rate": 0.8,
+  "label": "Word 206 · adilla · azilla · azlima"
+ },
+ {
+  "id": "vb49c2a",
+  "text": "تَجْعَلْ ، تَجْعَلْنَا",
+  "rate": 0.8,
+  "label": "Word 207 · taj'al · taj'alna"
+ },
+ {
+  "id": "v4d80d9",
+  "text": "أَصْلِحْ",
+  "rate": 0.8,
+  "label": "Word 208 · aslih"
+ },
+ {
+  "id": "vc0c328",
+  "text": "انْصُرْنَا",
+  "rate": 0.8,
+  "label": "Word 209 · unsurna"
+ },
+ {
+  "id": "v2a83bd",
+  "text": "آتِ ، أَنْزِلْ",
+  "rate": 0.8,
+  "label": "Word 210 · aati · anzil"
+ },
+ {
+  "id": "vc47ccb",
+  "text": "تُؤَاخِذْنَا ، تُحَمِّلْنَا",
+  "rate": 0.8,
+  "label": "Word 211 · tu'aakhidhna · tuhammilna"
+ },
+ {
+  "id": "v6c8d88",
+  "text": "نَسِينَا ، أَخْطَأْنَا",
+  "rate": 0.8,
+  "label": "Word 212 · naseena · akhta'na"
+ },
+ {
+  "id": "vba85ce",
+  "text": "اهْدِنِي",
+  "rate": 0.8,
+  "label": "Word 215 · ihdini"
+ },
+ {
+  "id": "v4ddbcd",
+  "text": "افْتَحْ",
+  "rate": 0.8,
+  "label": "Word 216 · iftah"
+ },
+ {
+  "id": "vcfb1e5",
+  "text": "أَعْمَلَ",
+  "rate": 0.8,
+  "label": "Word 217 · a'mala"
+ },
+ {
+  "id": "v07dd1e",
+  "text": "أَذْهِبْ",
+  "rate": 0.8,
+  "label": "Word 221 · adh-hib"
+ },
+ {
+  "id": "v31f8c9",
+  "text": "اصْرِفْ",
+  "rate": 0.8,
+  "label": "Word 222 · isrif"
+ },
+ {
+  "id": "vb1fb2b",
+  "text": "أَدْخِلْنِي",
+  "rate": 0.8,
+  "label": "Word 223 · adkhilni"
+ },
+ {
+  "id": "v068b20",
+  "text": "أَوْزِعْنِي",
+  "rate": 0.8,
+  "label": "Word 224 · awzi'ni"
+ },
+ {
+  "id": "v04696c",
+  "text": "أَكْثِرْ",
+  "rate": 0.8,
+  "label": "Word 225 · aksir"
+ },
+ {
+  "id": "v696ce3",
+  "text": "أَفْرِغْ",
+  "rate": 0.8,
+  "label": "Word 226 · afrigh"
+ },
+ {
+  "id": "v659e60",
+  "text": "اشْفِ",
+  "rate": 0.8,
+  "label": "Word 229 · ishfi"
+ },
+ {
+  "id": "vb652fa",
+  "text": "فِتْنَة",
+  "rate": 0.8,
+  "label": "Word 234 · fitnah"
+ },
+ {
+  "id": "vc9cb37",
+  "text": "الْقَبْر",
+  "rate": 0.8,
+  "label": "Word 235 · al-qabr"
+ },
+ {
+  "id": "v2a4e18",
+  "text": "الْكُفْرِ ، الْمُشْرِكِينَ",
+  "rate": 0.8,
+  "label": "Word 236 · al-kufr · al-mushrikeen"
+ },
+ {
+  "id": "v168a50",
+  "text": "الذَّنْبِ ، ذَنْبِي",
+  "rate": 0.8,
+  "label": "Word 237 · adh-dhanbi · dhanbi"
+ },
+ {
+  "id": "v979148",
+  "text": "الْكَافِرِين",
+  "rate": 0.8,
+  "label": "Word 239 · al-kafirin"
+ },
+ {
+  "id": "vd047a5",
+  "text": "الْكِبَرِ ، الْفَقْرِ",
+  "rate": 0.8,
+  "label": "Word 240 · al-kibar · al-faqr"
+ },
+ {
+  "id": "v7bc95b",
+  "text": "حَاسِدٍ ، حَسَدَ",
+  "rate": 0.8,
+  "label": "Word 241 · haasidin · hasada"
+ },
+ {
+  "id": "v095cd9",
+  "text": "الْوَسْوَاسِ ، يُوَسْوِسُ",
+  "rate": 0.8,
+  "label": "Word 242 · al-waswaas · yuwaswisu"
+ },
+ {
+  "id": "vd4045f",
+  "text": "الْفَلَقِ ، غَاسِقٍ",
+  "rate": 0.8,
+  "label": "Word 243 · al-falaq · ghaasiq"
+ },
+ {
+  "id": "v7f65e9",
+  "text": "النَّفَّاثَاتِ ، الْعُقَدِ",
+  "rate": 0.8,
+  "label": "Word 244 · an-naffaathaat · al-'uqad"
+ },
+ {
+  "id": "vaafd36",
+  "text": "عَيْن",
+  "rate": 0.8,
+  "label": "Word 245 · 'ayn"
+ },
+ {
+  "id": "v2af1e6",
+  "text": "لَامَّة",
+  "rate": 0.8,
+  "label": "Word 246 · lammah"
+ },
+ {
+  "id": "v3150dd",
+  "text": "مُنْكَرَاتِ",
+  "rate": 0.8,
+  "label": "Word 247 · munkaraati"
+ },
+ {
+  "id": "v19dda0",
+  "text": "الشَّيَاطِين",
+  "rate": 0.8,
+  "label": "Word 249 · ash-shayatin"
+ },
+ {
+  "id": "vbc7178",
+  "text": "يَحْضُرُونِ",
+  "rate": 0.8,
+  "label": "Word 250 · yahdurun"
+ },
+ {
+  "id": "vdf3362",
+  "text": "سَيِّئَهَا",
+  "rate": 0.8,
+  "label": "Word 251 · sayyi'aha"
+ },
+ {
+  "id": "v08b770",
+  "text": "جَهَنَّمَ",
+  "rate": 0.8,
+  "label": "Word 252 · jahannama"
+ },
+ {
+  "id": "v81b3ed",
+  "text": "سُوءِ",
+  "rate": 0.8,
+  "label": "Word 253 · soo'i"
+ },
+ {
+  "id": "v9b66fe",
+  "text": "الْخَنَّاسِ",
+  "rate": 0.8,
+  "label": "Word 254 · al-khannaas"
+ },
+ {
+  "id": "v109546",
+  "text": "يَوْمَ",
+  "rate": 0.8,
+  "label": "Word 258 · yawma"
+ },
+ {
+  "id": "v72d21d",
+  "text": "بَعْدَهُ",
+  "rate": 0.8,
+  "label": "Word 259 · ba'dahu"
+ },
+ {
+  "id": "veea587",
+  "text": "بَعْدَ ، بَعْدَهَا",
+  "rate": 0.8,
+  "label": "Word 260 · ba'da · ba'daha"
+ },
+ {
+  "id": "v82ef7c",
+  "text": "أَصْبَحْنَا",
+  "rate": 0.8,
+  "label": "Word 263 · asbahna"
+ },
+ {
+  "id": "vc22722",
+  "text": "أَصْبَحَ ، أَمْسَى",
+  "rate": 0.8,
+  "label": "Word 264 · asbaha · amsaa"
+ },
+ {
+  "id": "vca5a88",
+  "text": "أَمْسَيْنَا",
+  "rate": 0.8,
+  "label": "Word 265 · amsayna"
+ },
+ {
+  "id": "v43a032",
+  "text": "اللَّيْلَة",
+  "rate": 0.8,
+  "label": "Word 266 · al-laylah"
+ },
+ {
+  "id": "v5bbda8",
+  "text": "الْمَحْيَا ، الْمَمَاتِ",
+  "rate": 0.8,
+  "label": "Word 267 · al-mahyaa · al-mamaat"
+ },
+ {
+  "id": "v0533ce",
+  "text": "عَاجِلِهِ ، آجِلِهِ",
+  "rate": 0.8,
+  "label": "Word 268 · 'aajilihi · aajilihi"
+ },
+ {
+  "id": "vefd0f3",
+  "text": "الْمَصِير",
+  "rate": 0.8,
+  "label": "Word 269 · al-masir"
+ },
+ {
+  "id": "vc0fcee",
+  "text": "الْمَوْت",
+  "rate": 0.8,
+  "label": "Word 270 · al-mawt"
+ },
+ {
+  "id": "v51c7b7",
+  "text": "أَبَدًا",
+  "rate": 0.8,
+  "label": "Word 271 · abadan"
+ },
+ {
+  "id": "vfb176f",
+  "text": "نَحْيَا",
+  "rate": 0.8,
+  "label": "Word 274 · nahya"
+ },
+ {
+  "id": "vdf3fa6",
+  "text": "نَمُوتُ",
+  "rate": 0.8,
+  "label": "Word 275 · namutu"
+ },
+ {
+  "id": "v3ab5ed",
+  "text": "يُبْعَثُونَ",
+  "rate": 0.8,
+  "label": "Word 276 · yub'athoon"
+ },
+ {
+  "id": "v41f266",
+  "text": "قَبْلِنَا",
+  "rate": 0.8,
+  "label": "Word 277 · qablina"
+ },
+ {
+  "id": "v692544",
+  "text": "سَفَرِنَا",
+  "rate": 0.8,
+  "label": "Word 278 · safarina"
+ },
+ {
+  "id": "v435cf7",
+  "text": "فِي ، فِيهَا ، فِيمَا",
+  "rate": 0.8,
+  "label": "Word 285 · fi · feeha · feema"
+ },
+ {
+  "id": "ve06e2f",
+  "text": "مَا ، مِمَّا ، لِمَا",
+  "rate": 0.8,
+  "label": "Word 286 · maa · mimmaa · limaa"
+ },
+ {
+  "id": "vaeddd3",
+  "text": "أَنْ ، بِأَنَّ",
+  "rate": 0.8,
+  "label": "Word 292 · an · bi-anna"
+ },
+ {
+  "id": "v15ebf8",
+  "text": "لَكَ ، لَهَا",
+  "rate": 0.8,
+  "label": "Word 293 · laka · lahaa"
+ },
+ {
+  "id": "v5ed662",
+  "text": "الَّذِي ، الَّتِي",
+  "rate": 0.8,
+  "label": "Word 294 · alladhi · allati"
+ },
+ {
+  "id": "vf8a271",
+  "text": "هُوَ",
+  "rate": 0.8,
+  "label": "Word 295 · huwa"
+ },
+ {
+  "id": "v3f0dfd",
+  "text": "إِنَّكَ",
+  "rate": 0.8,
+  "label": "Word 296 · innaka"
+ },
+ {
+  "id": "vcd7413",
+  "text": "هَذَا",
+  "rate": 0.8,
+  "label": "Word 297 · haadha"
+ },
+ {
+  "id": "v2679b7",
+  "text": "أَوْ",
+  "rate": 0.8,
+  "label": "Word 298 · aw"
+ },
+ {
+  "id": "v781095",
+  "text": "بِهِ",
+  "rate": 0.8,
+  "label": "Word 299 · bihi"
+ },
+ {
+  "id": "ve8dbe3",
+  "text": "لَمْ",
+  "rate": 0.8,
+  "label": "Word 300 · lam"
+ },
+ {
+  "id": "v2623c2",
+  "text": "إِلَيْهِ ، إِلَيْنَا",
+  "rate": 0.8,
+  "label": "Word 301 · ilayhi · ilayna"
+ },
+ {
+  "id": "v08c36c",
+  "text": "إِلَيْكَ",
+  "rate": 0.8,
+  "label": "Word 302 · ilayka"
+ },
+ {
+  "id": "v406790",
+  "text": "كُلّ",
+  "rate": 0.8,
+  "label": "Word 303 · kull"
+ },
+ {
+  "id": "vd9bdba",
+  "text": "أَنَا",
+  "rate": 0.8,
+  "label": "Word 304 · ana"
+ },
+ {
+  "id": "vc8e91f",
+  "text": "أَحَد",
+  "rate": 0.8,
+  "label": "Word 305 · ahad"
+ },
+ {
+  "id": "vdac9c1",
+  "text": "إِلَى",
+  "rate": 0.8,
+  "label": "Word 306 · ilaa"
+ },
+ {
+  "id": "vbc2013",
+  "text": "عَنِّي ، مِنِّي",
+  "rate": 0.8,
+  "label": "Word 307 · 'anni · minni"
+ },
+ {
+  "id": "v49a193",
+  "text": "كُنْتَ ، كُنَّا ، أَكُنْ",
+  "rate": 0.8,
+  "label": "Word 308 · kunta · kunnaa · akun"
+ },
+ {
+  "id": "v9c70c8",
+  "text": "إِذَا",
+  "rate": 0.8,
+  "label": "Word 309 · idhaa"
+ },
+ {
+  "id": "va05e0a",
+  "text": "عَلَيْنَا",
+  "rate": 0.8,
+  "label": "Word 310 · 'alayna"
+ },
+ {
+  "id": "vdc6b4c",
+  "text": "كَمَا",
+  "rate": 0.8,
+  "label": "Word 311 · kamaa"
+ },
+ {
+  "id": "v1793cb",
+  "text": "هَٰذِهِ",
+  "rate": 0.8,
+  "label": "Word 312 · hadhihi"
+ },
+ {
+  "id": "ve02b5d",
+  "text": "بِمَا",
+  "rate": 0.8,
+  "label": "Word 313 · bima"
+ },
+ {
+  "id": "v46c1b6",
+  "text": "عَلَيْهِ",
+  "rate": 0.8,
+  "label": "Word 314 · 'alayhi"
+ },
+ {
+  "id": "v7e971a",
+  "text": "كَانَ",
+  "rate": 0.8,
+  "label": "Word 315 · kana"
+ },
+ {
+  "id": "v4936fc",
+  "text": "بَيْنَ",
+  "rate": 0.8,
+  "label": "Word 316 · bayna"
+ },
+ {
+  "id": "v7f7e1e",
+  "text": "عَنَّا",
+  "rate": 0.8,
+  "label": "Word 317 · 'anna"
+ },
+ {
+  "id": "vb98798",
+  "text": "مِنْكَ",
+  "rate": 0.8,
+  "label": "Word 318 · minka"
+ },
+ {
+  "id": "vafb8ed",
+  "text": "عَنْ ، عَنْهُ",
+  "rate": 0.8,
+  "label": "Word 319 · 'an · 'anhu"
+ },
+ {
+  "id": "v34104b",
+  "text": "كُلَّهُ",
+  "rate": 0.8,
+  "label": "Word 320 · kullahu"
+ },
+ {
+  "id": "vb0f9c2",
+  "text": "الَّذِينَ",
+  "rate": 0.8,
+  "label": "Word 321 · alladhina"
+ },
+ {
+  "id": "vad08f4",
+  "text": "مِنْهُ ، مِنَّا",
+  "rate": 0.8,
+  "label": "Word 322 · minhu · minnaa"
+ },
+ {
+  "id": "v0c9476",
+  "text": "عِنْدَكَ",
+  "rate": 0.8,
+  "label": "Word 323 · 'indaka"
+ },
+ {
+  "id": "v2e8096",
+  "text": "عَلَيْكَ",
+  "rate": 0.8,
+  "label": "Word 324 · 'alayka"
+ },
+ {
+  "id": "v8becc8",
+  "text": "غَيْرِ",
+  "rate": 0.8,
+  "label": "Word 325 · ghayri"
+ },
+ {
+  "id": "v88266b",
+  "text": "شَيْئًا",
+  "rate": 0.8,
+  "label": "Word 326 · shay'an"
+ },
+ {
+  "id": "v89b536",
+  "text": "يَكُنْ",
+  "rate": 0.8,
+  "label": "Word 327 · yakun"
+ },
+ {
+  "id": "v276874",
+  "text": "فِيهِنَّ",
+  "rate": 0.8,
+  "label": "Word 328 · feehinna"
+ },
+ {
+  "id": "vc9699e",
+  "text": "ثُمَّ",
+  "rate": 0.8,
+  "label": "Word 329 · thumma"
+ },
+ {
+  "id": "v191b2b",
+  "text": "بَيْنِنَا",
+  "rate": 0.8,
+  "label": "Word 330 · baynina"
+ },
+ {
+  "id": "vd15ac5",
+  "text": "لَكُمْ",
+  "rate": 0.8,
+  "label": "Word 331 · lakum"
+ },
+ {
+  "id": "v3e083a",
+  "text": "مَعَ",
+  "rate": 0.8,
+  "label": "Word 332 · ma'a"
+ },
+ {
+  "id": "v271169",
+  "text": "عِنْدَ",
+  "rate": 0.8,
+  "label": "Word 333 · 'inda"
+ },
+ {
+  "id": "v17162f",
+  "text": "كَثِيرًا",
+  "rate": 0.8,
+  "label": "Word 334 · kaseeran"
+ },
+ {
+  "id": "va13e68",
+  "text": "أَنْتُمْ",
+  "rate": 0.8,
+  "label": "Word 335 · antum"
+ }
+]
