@@ -111,6 +111,26 @@ nav.tabs button:nth-child(5)[aria-current=page]{color:var(--c5)}
 #v-an .tbl th{background:color-mix(in srgb,var(--c5) 14%,transparent)}
 .an .tbl th:first-child{background:light-dark(#ece9fb,#25223f)}
 </style>
+<style id="robotcss">
+.botfab{position:fixed;right:14px;bottom:150px;z-index:7;width:62px;height:62px;border-radius:50%;border:0;background:light-dark(#fff,#1b2229);box-shadow:0 6px 18px rgba(0,0,0,.22);display:grid;place-items:center;cursor:pointer;padding:0;animation:botbob 3s ease-in-out infinite}
+.botfab .lbl{position:absolute;right:68px;top:50%;transform:translateY(-50%);background:#2f7fd8;color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;white-space:nowrap;pointer-events:none;animation:lblfade 5s forwards}
+@keyframes lblfade{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
+@keyframes botbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes botblink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes botant{0%,100%{opacity:1}50%{opacity:.3}}
+.bot-svg .bot-eyes{transform-origin:32px 28px;animation:botblink 4s infinite}
+.bot-svg .bot-ant{animation:botant 1.4s ease-in-out infinite}
+.bot-head{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.bot-form{display:block!important}
+.botgo{width:100%;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:800;background:#2f7fd8;color:#fff;cursor:pointer;margin-top:6px;display:block!important}
+.bot-msg{display:flex;gap:10px;align-items:flex-start;background:light-dark(#e6f1fb,#14283d);border-radius:14px;padding:10px 12px;margin:14px 0 10px;font-size:15px}
+.bot-msg svg{flex:none}
+.bot-ladder{display:grid;gap:8px;margin:8px 0 12px}
+.bot-ladder div{border-radius:14px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;align-items:center}
+.bot-ladder span{font-weight:700;font-size:14px}.bot-ladder b{font-size:20px;font-weight:800;grid-row:span 2}.bot-ladder small{font-size:12px;opacity:.75}
+.bot-tips{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){.botfab,.bot-svg *{animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -182,6 +202,7 @@ nav.tabs button:nth-child(5)[aria-current=page]{color:var(--c5)}
   <input class="search" id="q" type="search" placeholder="Search car or customer" aria-label="Search car or customer">
   <div id="carList" class="list"></div>
   <button class="fab" id="addCarBtn">+ Add car</button>
+  
 </section>
 
 <section id="v-invest" class="view" hidden>
@@ -306,6 +327,7 @@ label.fl input,label.fl textarea,label.fl select{padding:11px 13px;border:1px so
 .err{color:var(--bad);font-weight:700;min-height:1.2em}
 .xbtn{border:0;background:none;color:var(--bad);font-weight:700;cursor:pointer;padding:4px 8px;min-height:36px}
 </style>
+<button class="botfab" id="botBtn" aria-label="Price robot: estimate what to pay for a car"><span class="lbl">Price robot</span><svg width="44" height="44" viewBox="0 0 64 64" class="bot-svg" aria-hidden="true"><line x1="32" y1="4" x2="32" y2="12" stroke="#2f7fd8" stroke-width="3"/><circle class="bot-ant" cx="32" cy="5" r="4" fill="#ffd23f"/><rect x="10" y="12" width="44" height="34" rx="12" fill="#2f7fd8"/><rect x="16" y="19" width="32" height="18" rx="8" fill="#e6f1fb"/><g class="bot-eyes"><circle cx="25" cy="28" r="4" fill="#0c2a52"/><circle cx="39" cy="28" r="4" fill="#0c2a52"/></g><rect x="20" y="48" width="24" height="12" rx="5" fill="#1d5fb0"/><text x="32" y="57.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffd23f" font-family="system-ui">₹</text></svg></button>
 <nav class="tabs" aria-label="Main"><div>
   <button data-v="cars" aria-current="page"><b>🚗</b>Cars log</button>
   <button data-v="invest"><b>₹</b>Investment</button>
@@ -592,6 +614,96 @@ function render() {
   }
 }
 
+// ---------- Price robot ----------
+const COND = { Excellent: 0.05, Good: 0, Average: -0.06, 'Needs work': -0.13 };
+const baseWord = (m) => { const w = String(m || '').toLowerCase().replace(/maruti|suzuki|toyota|hyundai|tata|ford|volkswagen|honda|mahindra/g, ' ').trim().split(/\s+/)[0] || ''; return w === 'eeco' ? 'eco' : w === 'wagon' ? 'wagonr' : w; };
+const roundK = (n, k = 1000) => Math.round(n / k) * k;
+const median = (a) => { const s = a.slice().sort((x, y) => x - y); if (!s.length) return null; const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+function soldDeals() { return cars.filter((c) => c.status === 'sold' && n0(c.soldPrice) > 0 && !c.noPL && profitOf(c) != null); }
+function robotEstimate(q) {
+  const deals = soldDeals(), key = baseWord(q.model), brand = brandOf({ model: q.model }).name;
+  let comps = key ? deals.filter((c) => baseWord(c.model) === key) : [];
+  let compKind = 'same model';
+  if (!comps.length) { comps = deals.filter((c) => brandOf(c).name === brand && brand !== 'Other'); compKind = comps.length ? 'same brand' : ''; }
+  const allMargin = (() => { const p = deals.reduce((t, c) => t + profitOf(c), 0), k = deals.reduce((t, c) => t + costOf(c), 0); return k ? p / k : 0.12; })();
+  const allExtra = median(deals.map((c) => costOf(c) - n0(c.buyPrice)).filter((x) => x >= 0)) || 0;
+  const cf = COND[q.cond] ?? 0, yr = +q.year || null, own = Math.max(1, +q.owners || 1), km = +q.km || 0;
+  let resale = null, how = [];
+  if (comps.length && compKind === 'same model') {
+    const adj = comps.map((c) => {
+      let p = n0(c.soldPrice); const cy = +c.year || yr, co = +c.owners || own;
+      if (yr && cy) p *= Math.pow(1.08, Math.max(-6, Math.min(6, yr - cy)));
+      p *= 1 - 0.03 * (own - co);
+      return p;
+    });
+    resale = median(adj) * (1 + cf);
+    how.push(`Based on ${comps.length} ${esc(key)} you sold, adjusted for year, owners and condition`);
+  }
+  if (q.market > 0) {
+    const m = q.market * 0.93 * (1 + cf);
+    resale = resale ? (resale + m) / 2 : m;
+    how.push('Market listing price counted at 93% (buyers bargain ~7%)');
+  }
+  if (km > 120000 && resale) { resale *= 0.95; how.push('High km (over 1.2 lakh): −5%'); }
+  if (!resale) return { need: true, comps, compKind, key };
+  const extra = (comps.length ? median(comps.map((c) => costOf(c) - n0(c.buyPrice)).filter((x) => x >= 0)) : null) ?? allExtra;
+  const costs = extra + n0(q.repair);
+  const tm = Math.max(0.08, comps.length ? (() => { const p = comps.reduce((t, c) => t + profitOf(c), 0), k = comps.reduce((t, c) => t + costOf(c), 0); return k ? p / k : allMargin; })() : allMargin);
+  const target = roundK(resale / (1 + tm) - costs, 5000), maxBuy = roundK(resale / 1.06 - costs, 5000), open = roundK(target * 0.92, 5000);
+  const days = median(comps.map(daysOf).filter((x) => x != null)) ?? median(deals.map(daysOf).filter((x) => x != null));
+  const ppd = comps.length ? comps.reduce((t, c) => t + profitOf(c), 0) / Math.max(1, comps.reduce((t, c) => t + (daysOf(c) || 1), 0)) : null;
+  const tips = [];
+  if (days != null) tips.push(days <= 15 ? `Fast mover: your ${esc(q.model)} deals sold in about ${Math.round(days)} days. Buy confidently.` : days <= 30 ? `Average speed: about ${Math.round(days)} days to sell. Keep to the target price.` : `Slow mover: about ${Math.round(days)} days to sell. Only buy at or below the opening offer.`);
+  if (own >= 3) tips.push('3+ owners: buyers ask for big discounts. Offer lower.');
+  if (cf < 0) tips.push('Condition not good: get a repair estimate before agreeing the price.');
+  if (yr && new Date().getFullYear() - yr > 12) tips.push('Older than 12 years: check RC validity, loan and insurance status.');
+  if (q.fuel === 'Diesel' && yr && new Date().getFullYear() - yr > 9) tips.push('Older diesel: check the city 10-year rules before buying.');
+  if (!comps.length) tips.push('You have no past deals for this model: the estimate leans on the market price you entered.');
+  tips.push('Always check service record, accident history and pending challans before paying.');
+  return { resale: roundK(resale), costs: roundK(costs, 500), tm, target, maxBuy, open, profit: roundK(resale - target - costs), days, ppd, comps, compKind, key, how, tips };
+}
+function robotSheet(prev) {
+  const p = prev || {}, models = [...new Set(cars.map((c) => c.model))].sort();
+  const o = (arr, v) => arr.map((x) => `<option${String(x) === String(v) ? ' selected' : ''}>${esc(x)}</option>`).join('');
+  let h = `<div class="bot-head">${robotSvg(56)}<div><h3 id="sh-title" style="margin:0">Price robot</h3><div class="hint" style="margin:0">Tell me about the car. I'll use your past deals to suggest what to pay.</div></div></div>
+  <div class="bot-form">
+    <label class="fl">Car model<input id="r-model" list="r-models" placeholder="e.g. Swift, Innova, Baleno" value="${esc(p.model || '')}" autocomplete="off"><datalist id="r-models">${models.map((m) => `<option value="${esc(m)}">`).join('')}</datalist></label>
+    <div class="two"><label class="fl">Year<input id="r-year" type="number" inputmode="numeric" min="1995" max="2030" placeholder="2017" value="${esc(p.year || '')}"></label><label class="fl">Owners<select id="r-own">${o([1, 2, 3, 4], p.owners || 1)}</select></label></div>
+    <div class="two"><label class="fl">Km driven<input id="r-km" type="number" inputmode="numeric" placeholder="80000" value="${esc(p.km || '')}"></label><label class="fl">Fuel<select id="r-fuel">${o(['Petrol', 'Diesel', 'CNG', 'Petrol + CNG'], p.fuel || 'Petrol')}</select></label></div>
+    <label class="fl">Condition<select id="r-cond">${o(Object.keys(COND), p.cond || 'Good')}</select></label>
+    <div class="two"><label class="fl">Repair needed ₹ <span class="hint">(optional)</span><input id="r-rep" type="number" inputmode="numeric" placeholder="0" value="${esc(p.repair || '')}"></label><label class="fl">Market price seen ₹ <span class="hint">(OLX / CarDekho)</span><input id="r-mkt" type="number" inputmode="numeric" placeholder="optional" value="${esc(p.market || '')}"></label></div>
+    <div class="err" id="r-err" role="status"></div>
+    <button type="button" class="botgo" id="r-go">🤖 Estimate price</button>
+  </div><div id="r-out" aria-live="polite"></div>`;
+  openSheet(h);
+  $('r-go').onclick = () => {
+    const q = { model: val('r-model'), year: val('r-year'), owners: $('r-own').value, km: val('r-km'), fuel: $('r-fuel').value, cond: $('r-cond').value, repair: +val('r-rep') || 0, market: +val('r-mkt') || 0 };
+    if (!q.model) { $('r-err').textContent = 'Type the car model first.'; return; }
+    $('r-err').textContent = '';
+    const r = robotEstimate(q);
+    if (r.need) { $('r-out').innerHTML = `<div class="bot-msg">${robotSvg(34)}<div>I have <b>no past deals</b> for "${esc(q.model)}"${r.compKind === 'same brand' ? ' (only other models of this brand)' : ''}. Enter the <b>Market price seen</b> (what similar cars are listed for on OLX or CarDekho) and tap Estimate again.</div></div>`; return; }
+    const pct = (x) => (x * 100).toFixed(1) + '%';
+    $('r-out').innerHTML = `
+      <div class="bot-msg">${robotSvg(34)}<div>A ${esc(q.year || '')} ${esc(q.model)}, ${esc(q.owners)} owner${q.owners > 1 ? 's' : ''}, should <b>sell for about ${esc(lakh(r.resale))}</b>.</div></div>
+      <div class="bot-ladder">
+        <div style="background:light-dark(#e1f5ee,#12342b)"><span>1. Opening offer</span><b>${esc(inr(r.open))}</b><small>Start here</small></div>
+        <div style="background:light-dark(#e6f1fb,#14283d)"><span>2. Target buy price</span><b>${esc(inr(r.target))}</b><small>Aim to close here (${esc(pct(r.tm))} margin)</small></div>
+        <div style="background:light-dark(#fdecea,#3a1b1a)"><span>3. Walk-away max</span><b>${esc(inr(r.maxBuy))}</b><small>Never pay above this</small></div>
+      </div>
+      <div class="kv">
+        <div><span>Expected resale</span><b class="num">${esc(inr(r.resale))}</b></div>
+        <div><span>Repair + other costs</span><b class="num">${esc(inr(r.costs))}</b></div>
+        <div><span>Profit at target</span><b class="num ok">${esc(inr(r.profit))}</b></div>
+        <div><span>Expected days to sell</span><b class="num">${r.days != null ? Math.round(r.days) + ' days' : '—'}</b></div>
+      </div>
+      <h4 style="margin:14px 0 6px">Dealer tips</h4><ul class="bot-tips">${r.tips.map((t) => `<li>${t}</li>`).join('')}</ul>
+      ${r.comps.length ? `<h4 style="margin:14px 0 6px">Your past deals used (${esc(r.compKind)})</h4><div class="scroll"><table class="tbl"><thead><tr><th>Car</th><th>Year</th><th>Bought</th><th>Sold</th><th>Profit</th><th>Days</th></tr></thead><tbody>${r.comps.map((c) => `<tr><td>${esc(c.model)}</td><td>${esc(c.year || '—')}</td><td>${esc(inr(c.buyPrice))}</td><td>${esc(inr(c.soldPrice))}</td><td class="${profitOf(c) < 0 ? 'bad' : 'ok'}">${esc(inr(profitOf(c)))}</td><td>${esc(daysOf(c) ?? '—')}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <p class="hint" style="margin-top:10px">How I worked it out: ${r.how.join('; ')}. Margin target is your own past margin (at least 8%); walk-away keeps at least 6%. This is a guide from your own numbers, not a guarantee: check the car in person.</p>`;
+    $('r-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+}
+function robotSvg(s) { return `<svg class="bot-svg" width="${s}" height="${s}" viewBox="0 0 64 64" aria-hidden="true"><line x1="32" y1="4" x2="32" y2="12" stroke="#2f7fd8" stroke-width="3"/><circle class="bot-ant" cx="32" cy="5" r="4" fill="#ffd23f"/><rect x="10" y="12" width="44" height="34" rx="12" fill="#2f7fd8"/><rect x="16" y="19" width="32" height="18" rx="8" fill="#e6f1fb"/><g class="bot-eyes"><circle cx="25" cy="28" r="4" fill="#0c2a52"/><circle cx="39" cy="28" r="4" fill="#0c2a52"/></g><rect x="5" y="24" width="5" height="12" rx="2.5" fill="#1d5fb0"/><rect x="54" y="24" width="5" height="12" rx="2.5" fill="#1d5fb0"/><rect x="20" y="48" width="24" height="12" rx="5" fill="#1d5fb0"/><text x="32" y="57.5" text-anchor="middle" font-size="9" font-weight="800" fill="#ffd23f" font-family="system-ui">₹</text></svg>`; }
+
 function openSheet(html) { $('sheet').innerHTML = html; $('sheetBg').hidden = false; $('sheet').scrollTop = 0; }
 function closeSheet() { $('sheetBg').hidden = true; $('sheet').innerHTML = ''; }
 async function save(fn, after) {
@@ -723,6 +835,7 @@ document.querySelectorAll('nav.tabs button').forEach((b) => (b.onclick = () => s
 document.querySelectorAll('.seg button').forEach((b) => (b.onclick = () => { filter = b.dataset.f; document.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); render(); }));
 $('q').addEventListener('input', render);
 $('addCarBtn').onclick = () => carForm();
+$('botBtn').onclick = () => robotSheet();
 document.querySelectorAll('#aSeg button').forEach((b) => (b.onclick = () => { aFilter = b.dataset.af; document.querySelectorAll('#aSeg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); render(); }));
 $('aSort').onchange = (e) => { aSort = e.target.value; render(); };
 $('addCapBtn').onclick = () => capForm();
