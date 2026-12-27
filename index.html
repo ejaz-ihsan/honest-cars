@@ -1086,12 +1086,12 @@ account(){const sw=(k)=>`<button class="switch ${S[k]?"on":""}" data-switch="${k
 function catBtn(c){return `<button class="cat" data-cat="${c.id}">${lockMark(c.id)}<div class="ic" style="background:color-mix(in srgb,${c.color} 16%,var(--surface));color:${c.color}">${ic(c.icon)}</div><span>${esc(c.name)}</span>${ic("chevron-right","class='chev'")}</button>`}
 const PAGES = {
  help:["Help & Support",`<h3>Dashboard</h3><p>Shows your Safar progress (how much of the dua words you now understand, XP, streak, word cards and manzilein completed), the next prayer, <b>Describe it</b> to find duas for your situation, and your tools: Salah, Qur'an, Qibla, Tasbih, 99 Names, Zakat, Calendar, Challenges and Favorites.</p><h3>Library</h3><p>Pick a topic. Each topic has three tabs: <b>Allah's Names</b> to call on first, the <b>Duas</b> grouped by situation, and <b>Motivation</b> with ayahs and hadith. You can also search for any situation.</p><h3>Describe it</h3><p>On the Dashboard, write how you feel in your own words, in English or Hinglish, and Munajat finds the duas for it.</p><h3>Favorites</h3><p>Tap the heart on any dua to keep it in Favorites.</p><h3>Contact us</h3><p>Found a mistake in a dua, have an idea, or something isn't working? Send us a message below. We read every one and reply here in the app.</p>`],
- privacy:["Privacy Policy",`<p><b>Effective date:</b> 4 December 2026</p>
+ privacy:["Privacy Policy",`<p><b>Effective date:</b> 27 December 2026</p>
 <p>This Privacy Policy explains how Ejaz Ahamed, trading as <b>Islamic Ways / Munajat</b>, India (“<b>we</b>”, “<b>us</b>”, “<b>our</b>”), acting as the Data Fiduciary, collects, uses, stores, shares and protects personal data when you use the Munajat web application and its related pages (the “<b>App</b>”). It is issued in accordance with the Digital Personal Data Protection Act, 2023 (“<b>DPDP Act</b>”), the Information Technology Act, 2000 and the rules made under them. By using the App, you consent to the processing of your personal data as described here.</p>
 
 <h3>1. Personal data we collect</h3>
 <p><b>1.1 Account data.</b> Your email address and a password, which is handled by Google Firebase Authentication. We never see or store your password in readable form.</p>
-<p><b>1.2 Purchase data.</b> The email address you used to buy access, which we add to our list of authorised users. Your payment is processed by TagMango and its payment partners; we do not receive card, UPI or bank details.</p>
+<p><b>1.2 WhatsApp number and sign-up details.</b> Your WhatsApp mobile number with country code, which you enter when you create an account or later in the App, and whether you ticked the box agreeing to receive Arabic lessons and Munajat updates from us on WhatsApp. We also keep the Arabic learning commitment level (0 to 5) you choose at sign-up and how many Safar manzilein you have completed, so that we can support your learning.</p>
 <p><b>1.3 App data you create.</b> Your name (as you enter it), settings and preferences, saved and read duas, intentions, checklist ticks, Arabic words learnt, game progress, tasbih counts, Qur'an bookmarks and last-read position, and challenge records (daily ticks, points and streaks). If you join the Rijal al-Fajr family challenge, the first name, age and gender of each child you choose to add (up to eight), and which days each of them prayed Fajr.</p>
 <p><b>1.4 Leaderboard data.</b> If you join a challenge: your first name (unless you hide it), points, streaks and the time of the last update.</p>
 <p><b>1.5 Messages.</b> When you send us feedback, a correction or a personal problem: the message, the category you chose, your name and email address, and our replies.</p>
@@ -1100,23 +1100,23 @@ const PAGES = {
 <p><b>1.8 Data that stays on your device.</b> Text you write in “Describe it” is processed on your device and is not sent to us unless you choose to send it as a message. Wallpapers are generated on your device and are not uploaded. Reminders are scheduled locally on your device.</p>
 
 <h3>2. Purposes and legal basis</h3>
-<p>We process personal data, on the basis of your consent and for the legitimate uses permitted by the DPDP Act, only to: (a) verify that you have purchased access and let you sign in; (b) save and sync your progress across your devices; (c) show prayer times, Qibla and nearby masjids; (d) run challenges and the leaderboard you choose to join; (e) reply to your messages and improve the App's content; (f) keep the App secure and prevent misuse; and (g) comply with legal obligations.</p>
-<p>We do <b>not</b> sell your personal data, show advertising, or use your data for profiling, tracking or marketing by third parties.</p>
+<p>We process personal data, on the basis of your consent and for the legitimate uses permitted by the DPDP Act, only to: (a) create your account and let you sign in; (b) save and sync your progress across your devices; (c) show prayer times, Qibla and nearby masjids; (d) run challenges and the leaderboard you choose to join; (e) reply to your messages and improve the App's content; (f) keep the App secure and prevent misuse; (g) send you Arabic lessons, reminders and Munajat updates on WhatsApp or by email, only where you have agreed to receive them; and (h) comply with legal obligations. You may withdraw your consent to WhatsApp messages at any time by replying STOP or writing to us, and we will stop sending them.</p>
+<p>We do <b>not</b> sell your personal data, show advertising, share your WhatsApp number with other users, or use your data for profiling, tracking or marketing by third parties.</p>
 
 <h3>3. Sharing with service providers</h3>
 <p>We share personal data only with the following processors, to the extent necessary for the purposes above:</p>
-<p>• <b>Google Firebase</b> (Google LLC) — sign-in and secure cloud storage of your account and app data;<br>• <b>TagMango</b> — sales and payment processing;<br>• <b>FormSubmit</b> — delivering your Help &amp; Support message to us by email, only if the App cannot save it in Google Firebase;<br>• <b>GitHub Pages</b> (GitHub, Inc.) — hosting of the App;<br>• <b>Islamic Network / EveryAyah</b> — streaming of Qur'an audio;<br>• <b>OpenStreetMap</b> (Overpass and Nominatim services) — nearby masjid search using your coordinates;<br>• <b>Google Fonts</b> and public content delivery networks — fonts and code libraries.</p>
+<p>• <b>Google Firebase</b> (Google LLC) — sign-in and secure cloud storage of your account and app data;<br>• <b>WhatsApp</b> (Meta Platforms) — sending you messages you agreed to receive, and our WhatsApp channel, which you may choose to follow;<br>• <b>FormSubmit</b> — delivering your Help &amp; Support message to us by email, only if the App cannot save it in Google Firebase;<br>• <b>GitHub Pages</b> (GitHub, Inc.) — hosting of the App;<br>• <b>Islamic Network / EveryAyah</b> — streaming of Qur'an audio;<br>• <b>OpenStreetMap</b> (Overpass and Nominatim services) — nearby masjid search using your coordinates;<br>• <b>Google Fonts</b> and public content delivery networks — fonts and code libraries.</p>
 <p>Some of these providers process data outside India. Such transfers are made in accordance with the DPDP Act and any restrictions notified by the Government of India. We may also disclose personal data where required by law, court order or a lawful request of a government authority.</p>
 
 <h3>4. Storage and retention</h3>
-<p>4.1 Account and app data are stored in Google Firebase for as long as your account exists. Leaderboard entries are kept while you take part in a challenge. Messages are kept for up to twenty-four (24) months after the last reply, unless you ask us to delete them sooner.</p>
+<p>4.1 Account and app data are stored in Google Firebase for as long as your account exists. Leaderboard entries are kept while you take part in a challenge. Messages are kept for up to twenty-four (24) months after the last reply, unless you ask us to delete them sooner. Your WhatsApp number is kept while your account exists, or until you ask us to remove it.</p>
 <p>4.2 When you ask us to delete your account, we will erase your personal data within thirty (30) days, except where we must retain it to comply with law or to resolve a dispute. Data held only on your device (for example, location and reminders) can be removed by using “Reset All Data” in the App or clearing your browser data.</p>
 
 <h3>5. Security</h3>
 <p>We use reasonable security safeguards, including encrypted connections (HTTPS), Google Firebase authentication and database rules that allow each user to access only their own data. No method of transmission or storage is completely secure; we cannot guarantee absolute security. If a personal data breach occurs that affects you, we will notify you and the Data Protection Board of India as required by law.</p>
 
 <h3>6. Your rights</h3>
-<p>Subject to the DPDP Act, you have the right to: (a) obtain a summary of your personal data and how it is processed; (b) correct, complete or update your personal data; (c) erase your personal data and withdraw consent (this will end your use of features that need it, such as syncing); (d) have a grievance redressed; and (e) nominate another person to exercise your rights in the event of your death or incapacity. To exercise any right, write to the Grievance contact below from your registered email address.</p>
+<p>Subject to the DPDP Act, you have the right to: (a) obtain a summary of your personal data and how it is processed; (b) correct, complete or update your personal data; (c) erase your personal data and withdraw consent, including consent to WhatsApp messages (withdrawing consent may end your use of features that need it, such as syncing); (d) have a grievance redressed; and (e) nominate another person to exercise your rights in the event of your death or incapacity. To exercise any right, write to the Grievance contact below from your registered email address.</p>
 
 <h3>7. Children</h3>
 <p>The App is not intended for use by children under 18 without the involvement of a parent or lawful guardian. Where a child uses the App, the parent or guardian holds the account and gives consent on the child's behalf. We do not knowingly track, profile or direct advertising at children. Details of children that a parent adds to the Rijal al-Fajr challenge are entered by the parent, are visible only in that parent's account, are never shown on the leaderboard or shared with other users, and can be edited or removed by the parent at any time from the challenge card.</p>
@@ -1130,27 +1130,27 @@ const PAGES = {
 <h3>10. Grievance Officer and contact</h3>
 <p><b>Grievance Officer:</b> Ejaz Ahamed, Munajat<br>Email: <a href="mailto:ejaz.peace@gmail.com">ejaz.peace@gmail.com</a><br>We will acknowledge your request within 48 hours and resolve it within 30 days. If you are not satisfied with our response, you may approach the Data Protection Board of India in accordance with the DPDP Act.</p>
 `],
- terms:["Terms of Use",`<p><b>Effective date:</b> 4 December 2026</p>
-<p>These Terms of Use (“<b>Terms</b>”) form a legally binding agreement between you (“<b>you</b>”, “<b>User</b>”) and Ejaz Ahamed, trading as <b>Islamic Ways / Munajat</b>, India (“<b>we</b>”, “<b>us</b>”, “<b>our</b>”), governing your access to and use of the Munajat web application, its related pages (including the Qur'an reader pages) and all content, features and services offered through it (together, the “<b>App</b>”). By creating an account, purchasing access, or using the App, you confirm that you have read, understood and agree to be bound by these Terms and by our Privacy Policy, which forms part of these Terms. If you do not agree, you must not use the App.</p>
+ terms:["Terms of Use",`<p><b>Effective date:</b> 27 December 2026</p>
+<p>These Terms of Use (“<b>Terms</b>”) form a legally binding agreement between you (“<b>you</b>”, “<b>User</b>”) and Ejaz Ahamed, trading as <b>Islamic Ways / Munajat</b>, India (“<b>we</b>”, “<b>us</b>”, “<b>our</b>”), governing your access to and use of the Munajat web application, its related pages (including the Qur'an reader pages) and all content, features and services offered through it (together, the “<b>App</b>”). By creating an account or using the App, you confirm that you have read, understood and agree to be bound by these Terms and by our Privacy Policy, which forms part of these Terms. If you do not agree, you must not use the App.</p>
 
 <h3>1. Eligibility</h3>
-<p>1.1 You must be at least 18 years of age, or the age of majority in your place of residence, to purchase access or create an account. A person under 18 may use the App only through an account held by, and under the supervision of, a parent or lawful guardian who accepts these Terms on their behalf.</p>
+<p>1.1 You must be at least 18 years of age, or the age of majority in your place of residence, to create an account. A person under 18 may use the App only through an account held by, and under the supervision of, a parent or lawful guardian who accepts these Terms on their behalf.</p>
 <p>1.2 By using the App you represent that you have the legal capacity to enter into this agreement and that your use complies with all laws applicable to you.</p>
 
 <h3>2. Account and access</h3>
-<p>2.1 Access to the App is limited to persons who have purchased access through our authorised sales channel (currently TagMango) and whose email address has been added to our list of authorised users. You must sign in using the same email address used for purchase.</p>
-<p>2.2 Your access is personal, non-exclusive, non-transferable and non-sublicensable. You must not share your login credentials, allow any other person to use your account, or resell, rent or otherwise make the App available to any third party.</p>
+<p>2.1 The App is free to use. To use it you need an account created with a valid email address, a password and your WhatsApp mobile number, and you must confirm your email address.</p>
+<p>2.2 Your account is personal, non-exclusive, non-transferable and non-sublicensable. You must not share your login credentials, allow any other person to use your account, or resell, rent or otherwise make the App available to any third party.</p>
 <p>2.3 You are responsible for keeping your password confidential and for all activity that occurs under your account. Notify us immediately at the contact address below if you suspect unauthorised use.</p>
-<p>2.4 We may suspend or terminate access, without refund, where we reasonably believe that an account has been shared, used fraudulently, or used in breach of these Terms.</p>
+<p>2.4 We may suspend or terminate access where we reasonably believe that an account has been shared, used fraudulently, or used in breach of these Terms.</p>
 
-<h3>3. Purchase, price, access period and refunds</h3>
-<p>3.1 The price, the access period (for example, lifetime access or a fixed period) and any courses or features included are as stated on the sales page at the time of your purchase. That description forms part of your contract with us.</p>
-<p>3.2 Payments are collected and processed by TagMango and its payment partners. We do not receive or store your card, UPI or bank details. Payment disputes relating to the transaction itself are also subject to the terms of the payment platform.</p>
-<p>3.3 Because the App is digital content made available immediately after purchase, refunds are provided only as stated on the sales page at the time of purchase, or where required by applicable law, including the Consumer Protection Act, 2019. Requests should be sent to the contact address below with your order details.</p>
-<p>3.4 We may change prices for future purchases at any time. Any change will not affect the price or access period you have already paid for.</p>
+<h3>3. Price</h3>
+<p>3.1 The App is currently offered free of charge.</p>
+<p>3.2 We may in future offer paid courses or features. If we do, the price and what is included will be shown clearly before you pay, payments will be processed by a third-party payment provider, and refunds will follow what is stated at the time of purchase and applicable law, including the Consumer Protection Act, 2019. Features you already use for free will not be withdrawn without reasonable notice.</p>
+
+
 
 <h3>4. Licence to use the App</h3>
-<p>4.1 Subject to these Terms and to payment, we grant you a limited, revocable licence to access and use the App for your personal, non-commercial, devotional and educational use.</p>
+<p>4.1 Subject to these Terms, we grant you a limited, revocable licence to access and use the App for your personal, non-commercial, devotional and educational use.</p>
 <p>4.2 You may create wallpapers and share them for personal and non-commercial purposes, including on social media, provided that the Munajat name, logo and watermark are not removed or altered.</p>
 <p>4.3 You must not: (a) copy, scrape, download in bulk, reproduce, translate, adapt or redistribute the App's content, design, compilation, translations, explanations or code, except as expressly permitted; (b) reverse-engineer, decompile or attempt to extract the source code, except as permitted by law; (c) use the App to build a competing product; (d) interfere with the security or operation of the App, its servers or the services it relies on; (e) use automated means to access the App; or (f) use the App for any unlawful, abusive, defamatory or hateful purpose.</p>
 
@@ -1174,18 +1174,18 @@ const PAGES = {
 <p>8.2 If you join a challenge, your first name (unless you choose to hide it), points and streaks will be visible to other users on the leaderboard. We may reset, correct or remove points or ranks at our discretion, including where we suspect misuse.</p>
 
 <h3>9. Third-party services</h3>
-<p>The App relies on third-party services such as Google Firebase (sign-in and data storage), GitHub Pages (hosting), TagMango (sales and payments), Islamic Network / EveryAyah (Qur'an audio), OpenStreetMap (masjid data) and Google Maps (directions links). Your use of those services may be subject to their own terms and privacy policies. We are not responsible for their availability, content or practices.</p>
+<p>The App relies on third-party services such as Google Firebase (sign-in and data storage), GitHub Pages (hosting), WhatsApp (messages and our channel), Islamic Network / EveryAyah (Qur'an audio), OpenStreetMap (masjid data) and Google Maps (directions links). Your use of those services may be subject to their own terms and privacy policies. We are not responsible for their availability, content or practices.</p>
 
 <h3>10. Availability and changes</h3>
 <p>10.1 We aim to keep the App available but do not guarantee uninterrupted or error-free operation. Features that depend on internet connectivity or third-party services may be unavailable at times.</p>
-<p>10.2 We may add, change or remove content and features, including to correct errors, improve accuracy or comply with law. We will not materially reduce the core features you paid for during your access period without reasonable notice.</p>
+<p>10.2 We may add, change or remove content and features, including to correct errors, improve accuracy or comply with law. We will give reasonable notice before materially reducing the core features of the App.</p>
 
 <h3>11. Disclaimer of warranties</h3>
 <p>To the fullest extent permitted by law, the App is provided “as is” and “as available”, without warranties of any kind, whether express or implied, including warranties of merchantability, fitness for a particular purpose, accuracy, and non-infringement. Nothing in these Terms excludes any right you have as a consumer that cannot lawfully be excluded.</p>
 
 <h3>12. Limitation of liability</h3>
 <p>12.1 To the fullest extent permitted by law, we shall not be liable for any indirect, incidental, special, consequential or punitive loss or damage, or for any loss of data, goodwill or opportunity, arising out of or in connection with the App.</p>
-<p>12.2 Our total aggregate liability to you for all claims arising out of or relating to the App or these Terms shall not exceed the amount you paid us for access to the App in the twelve (12) months preceding the event giving rise to the claim.</p>
+<p>12.2 Our total aggregate liability to you for all claims arising out of or relating to the App or these Terms shall not exceed the amount, if any, that you paid us in the twelve (12) months preceding the event giving rise to the claim.</p>
 <p>12.3 Nothing in these Terms limits liability for fraud, or for any liability that cannot be limited under applicable law.</p>
 
 <h3>13. Indemnity</h3>
