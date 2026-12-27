@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honest Cars</title>
-<meta name="theme-color" content="#ffd84a">
+<meta name="theme-color" content="#ffd23f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -42,6 +42,74 @@ h1,h2,h3{margin:0;line-height:1.15}.num{font-variant-numeric:tabular-nums}
 .linkbtn{border:0;background:none;color:var(--mut);text-decoration:underline;cursor:pointer;padding:8px;font-size:14px}
 .ro .fab,.ro #addCapBtn,.ro #addDueBtn,.ro #sheet form,.ro #sheet .btn:not([data-close]),.ro #sheet .xbtn,.ro #sheet .acts,.ro .xbtn{display:none!important}
 .rotag{display:none;font-size:11px;font-weight:700;background:var(--panel);border-radius:8px;padding:2px 8px;margin-left:6px}.ro .rotag{display:inline-block}
+</style>
+<style id="anim">
+.al{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;margin-bottom:10px;overflow:hidden}
+.al.carp{background:light-dark(#fdecea,#3a1b1a);color:light-dark(#8a1c14,#ffb3ab)}
+.al.cashp{background:light-dark(#fff4d1,#3a3014);color:light-dark(#7a4f00,#f5cf6b)}
+.al svg{flex:none;width:92px;height:72px}
+.al .tx{flex:1;min-width:0}
+.al .big{font-size:22px;font-weight:800;line-height:1.1}
+.al .msg{font-size:13.5px;font-weight:600;margin-top:2px}
+.al .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.al .chips span{background:rgba(255,255,255,.65);border-radius:99px;padding:2px 8px;font-size:12px;font-weight:700}
+@media (prefers-color-scheme:dark){.al .chips span{background:rgba(0,0,0,.25)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@keyframes flip{0%,70%{transform:scaleY(1)}85%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(10px,-26px) scale(1.1)}}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
+@keyframes tick{to{transform:rotate(360deg)}}
+@keyframes shake{0%,92%,100%{transform:translateX(0)}94%{transform:translateX(-1.5px)}96%{transform:translateX(1.5px)}98%{transform:translateX(-1px)}}
+.al .haz{animation:blink 1s steps(1) infinite}
+.al .page{transform-origin:50% 0;animation:flip 2.4s ease-in-out infinite}
+.al .z{animation:zz 2.6s ease-out infinite;transform-box:fill-box}
+.al .z2{animation-delay:.9s}.al .z3{animation-delay:1.8s}
+.al .stack{animation:breathe 2.6s ease-in-out infinite}
+.al .hand{transform-origin:72px 22px;animation:tick 4s linear infinite}
+.al .carbody{animation:shake 4s ease-in-out infinite}
+</style>
+<style id="brandcss">.bb.img{background:#fff!important;padding:3px;box-shadow:inset 0 0 0 1px rgba(16,20,24,.12)}.bb.img img{width:100%;height:100%;object-fit:contain;display:block}.logo-row{display:flex;gap:8px;margin:6px 0 2px;flex-wrap:wrap}.logo-btn{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}.ro .logo-btn{display:none!important}.bb{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;font-weight:800;font-size:13px;letter-spacing:.02em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}.bb.big{width:46px;height:46px;font-size:15px;border-radius:13px}.tbl .bb{width:28px;height:28px;font-size:11px;border-radius:8px}</style>
+<style id="pastel">
+:root{--yel:#ffd23f;--c1:#ffd23f;--c2:#1d8a6a;--c3:#d85a30;--c4:#2f7fd8;--c5:#6d63d6;--line:light-dark(rgba(16,20,24,.1),#2c333a)}
+body{background:light-dark(#faf8f4,#101418)}
+#v-cars .hero{background:var(--c1);color:#16181b}
+#v-invest .hero{background:var(--c2);color:#fff}
+#v-pending .hero{background:var(--c3);color:#fff}
+#v-pl .hero{background:var(--c4);color:#fff}
+#v-an .hero{background:var(--c5);color:#fff}
+#v-invest .hero .hsplit>div+div,#v-pending .hero .hsplit>div+div,#v-pl .hero .hsplit>div+div,#v-an .hero .hsplit>div+div{border-left-color:rgba(255,255,255,.3)}
+#v-invest .hero .bar{background:rgba(255,255,255,.25)!important}#v-invest .hero .bar i{background:#fff!important}
+.item,.tile,.inv,.kv>div,.brk,.empty{background:light-dark(#fff,#171d23)!important;border:1px solid var(--line)}
+.item{border-left:5px solid var(--acc,#c9ced4);border-radius:6px 14px 14px 6px}
+#v-cars .item{--acc:var(--c1)}#v-invest .item{--acc:var(--c2)}#v-pending .item{--acc:var(--c3)}#v-pl .item{--acc:var(--c4)}#v-an .item{--acc:var(--c5)}
+.item:has(.pill.ok){--acc:#1d9e75}.item:has(.pill.warn){--acc:#e0a100}.item:has(.pill.bad){--acc:#d0342c}
+#v-invest .inv{border-top:4px solid var(--c2)}#v-pl .tile{border-top:4px solid var(--c4)}#v-pending .tile{border-top:4px solid var(--c3)}#v-cars .tile{border-top:4px solid var(--c1)}
+.seg{background:light-dark(#efece6,#1d2329)}
+#v-cars .seg button[aria-pressed=true]{background:var(--c1);color:#16181b}
+#v-an .seg button[aria-pressed=true]{background:var(--c5);color:#fff}
+.seg button[aria-pressed=true]{box-shadow:none}
+.fab{background:var(--c1);color:#16181b}
+nav.tabs{background:light-dark(#fff,#101418)}
+nav.tabs button b{display:grid;place-items:center;width:34px;height:26px;border-radius:9px;font-size:16px}
+nav.tabs button:nth-child(1) b{background:color-mix(in srgb,var(--c1) 30%,transparent)}
+nav.tabs button:nth-child(2) b{background:color-mix(in srgb,var(--c2) 22%,transparent)}
+nav.tabs button:nth-child(3) b{background:color-mix(in srgb,var(--c3) 22%,transparent)}
+nav.tabs button:nth-child(4) b{background:color-mix(in srgb,var(--c4) 22%,transparent)}
+nav.tabs button:nth-child(5) b{background:color-mix(in srgb,var(--c5) 22%,transparent)}
+nav.tabs button[aria-current=page]{background:none}
+nav.tabs button:nth-child(1)[aria-current=page] b{background:var(--c1)}
+nav.tabs button:nth-child(2)[aria-current=page] b{background:var(--c2)}
+nav.tabs button:nth-child(3)[aria-current=page] b{background:var(--c3)}
+nav.tabs button:nth-child(4)[aria-current=page] b{background:var(--c4)}
+nav.tabs button:nth-child(5)[aria-current=page] b{background:var(--c5)}
+nav.tabs button[aria-current=page] b{color:#fff}nav.tabs button:nth-child(1)[aria-current=page] b{color:#16181b}nav.tabs button[aria-current=page]{background:none!important}nav.tabs button:nth-child(1)[aria-current=page]{color:#8a6400}
+nav.tabs button:nth-child(2)[aria-current=page]{color:var(--c2)}
+nav.tabs button:nth-child(3)[aria-current=page]{color:var(--c3)}
+nav.tabs button:nth-child(4)[aria-current=page]{color:var(--c4)}
+nav.tabs button:nth-child(5)[aria-current=page]{color:var(--c5)}
+.tbl th{background:light-dark(#f1eee8,#1d2329)}
+#v-an .tbl th{background:color-mix(in srgb,var(--c5) 14%,transparent)}
+.an .tbl th:first-child{background:light-dark(#ece9fb,#25223f)}
 </style>
 </head>
 <body>
@@ -107,7 +175,7 @@ h1,h2,h3{margin:0;line-height:1.15}.num{font-variant-numeric:tabular-nums}
       <div><div class="who">Mushtaq</div><div class="v num" id="c-mhold">—</div>
         <div class="sub">In stock cars <b class="num" id="c-m1">—</b></div><div class="sub">Buyers owe <b class="num" id="c-m2">—</b></div></div>
     </div>
-    <div class="row" style="margin-top:6px;font-weight:500"><span><b id="c-stockn">0</b> cars in stock, total cost <b class="num" id="c-stockval">—</b></span><span>Sold: <b id="c-soldn">0</b></span><span>Profit: <b class="num" id="c-profit">—</b></span></div>
+    <div class="row" style="margin-top:6px;font-weight:500"><span><b id="c-stockn">0</b> cars in stock, total cost <b class="num" id="c-stockval">—</b></span><span>Sold: <b id="c-soldn">0</b></span><span>Profit: <b class="num" id="c-profit">—</b></span><span>Total turnover: <b class="num" id="c-turn">—</b></span></div>
   </div>
   <div id="alerts"></div>
   <div class="seg" role="group" aria-label="Show"><button data-f="stock" aria-pressed="true">In stock</button><button data-f="sold" aria-pressed="false">Sold</button><button data-f="all" aria-pressed="false">All</button></div>
@@ -278,7 +346,7 @@ const CATS = [['commission', 'Commission'], ['repair', 'Repair'], ['fuel', 'Fuel
 const catName = (k) => (CATS.find((c) => c[0] === k) || [, k])[1];
 const PAYERS = ['Business', 'Ejaz', 'Shakeel', 'Mushtaq'];
 
-let db = null, cars = [], exps = [], recs = [], dues = [], caps = [];
+let db = null, cars = [], exps = [], recs = [], dues = [], caps = [], logos = {};
 let view = 'cars', filter = 'stock', aFilter = 'all', aSort = 'sno';
 
 const expOf = (id) => exps.filter((e) => e.carId === id);
@@ -339,7 +407,36 @@ function carItem(c) {
   if (c.noPL) pill += ' <span class="pill warn">Not in profit report</span>';
   if (ccBuyOpen(c) || ccSellOpen(c)) pill += ' <span class="pill warn">CC pending</span>';
   if (c.status === 'sold' && c.profitPending) pill += ' <span class="pill warn">Profit not shared</span>';
-  return `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}${c.year && !String(c.model).includes(String(c.year)) ? ' · ' + esc(c.year) : ''}</div><div class="d">${[c.variant, c.color].filter(Boolean).map(esc).join(' · ')}${c.variant || c.color ? ' · ' : ''}Bought ${esc(fmtD(c.bought))}${c.customer ? ' · ' + esc(c.customer) : ''}</div>${pill}</div>${right}</button>`;
+  return `<button class="item" data-car="${esc(c.id)}">${badge(c)}<div class="m"><div class="n">${esc(c.model)}${c.year && !String(c.model).includes(String(c.year)) ? ' · ' + esc(c.year) : ''}</div><div class="d">${[c.variant, c.color].filter(Boolean).map(esc).join(' · ')}${c.variant || c.color ? ' · ' : ''}Bought ${esc(fmtD(c.bought))}${c.customer ? ' · ' + esc(c.customer) : ''}</div>${pill}</div>${right}</button>`;
+}
+
+const BRANDS = [
+  [/ford|ecosport|figo|aspire/i, 'Ford', 'FD', '#1c3f94'],
+  [/hyundai|verna|xcent|i10|i20|creta|venue|santro|aura/i, 'Hyundai', 'HY', '#0a3d7a'],
+  [/innova|etios|fortuner|glanza|toyota|corolla|crysta/i, 'Toyota', 'TY', '#d0342c'],
+  [/polo|vento|virtus|taigun|volkswagen|\bvw\b/i, 'Volkswagen', 'VW', '#2c6db5'],
+  [/tata|sumo|winger|indica|vista|bolt|nexon|tiago|tigor|safari|harrier|zest/i, 'Tata', 'TA', '#1d4e89'],
+  [/mahindra|bolero|scorpio|xuv|thar|marazzo/i, 'Mahindra', 'MH', '#b3261e'],
+  [/honda|city|amaze|jazz|brio|wr-?v/i, 'Honda', 'HO', '#c62828'],
+  [/kia|seltos|sonet|carens/i, 'Kia', 'KI', '#222222'],
+  [/renault|kwid|duster|triber/i, 'Renault', 'RN', '#e0a800'],
+  [/maruti|suzuki|baleno|swift|dzire|ertiga|alto|wagon|eeco|\beco\b|omni|celerio|brezza|ciaz|ritz|s-?presso|ignis|xl6|vitara/i, 'Maruti Suzuki', 'MS', '#1f5fa8'],
+];
+function brandOf(c) { const m = String(c.brand || c.model || ''); for (const [re, name, code, col] of BRANDS) if (re.test(m)) return { name, code, col }; return { name: 'Other', code: (String(c.model || '?').trim()[0] || '?').toUpperCase(), col: '#6b7480' }; }
+const brandKey = (b) => b.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const logoOf = (b) => { const u = logos[brandKey(b)]; return typeof u === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(u) ? u : null; };
+const badge = (c, big) => { const b = brandOf(c), u = logoOf(b); return u ? `<span class="bb img${big ? ' big' : ''}" title="${esc(b.name)}"><img src="${u}" alt="${esc(b.name)}"></span>` : `<span class="bb${big ? ' big' : ''}" style="background:${b.col}" title="${esc(b.name)}" aria-label="${esc(b.name)}">${esc(b.code)}</span>`; };
+function pickLogo(c) {
+  const b = brandOf(c), inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = () => { const file = inp.files && inp.files[0]; if (!file) return;
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => { const S = 96, cv = document.createElement('canvas'); cv.width = cv.height = S; const g = cv.getContext('2d');
+      const k = Math.min(S / img.width, S / img.height), w = img.width * k, h = img.height * k; g.drawImage(img, (S - w) / 2, (S - h) / 2, w, h); URL.revokeObjectURL(url);
+      const data = cv.toDataURL('image/png');
+      save(() => db.doc('brands/' + brandKey(b)).set({ name: b.name, img: data }), () => setTimeout(() => carSheet(c.id), 300)); };
+    img.onerror = () => alertMsg('Could not read that picture. Try a PNG or JPG.');
+    img.src = url; };
+  inp.click();
 }
 
 function render() {
@@ -356,12 +453,32 @@ function render() {
     $('c-hold').textContent = inr(h1 + h2 + h3); $('c-h1').textContent = inr(h1); $('c-h2').textContent = inr(h2); $('c-h3').textContent = inr(h3);
     const m1 = stock.reduce((s, c) => s + mushOf(c), 0), m2 = soldAll.reduce((s, c) => s + pendSplit(c).mushtaq, 0);
     $('c-mhold').textContent = inr(m1 + m2); $('c-total').textContent = inr(h1 + h2 + h3 + m1 + m2); $('c-m1').textContent = inr(m1); $('c-m2').textContent = inr(m2); }
-  $('c-stockn').textContent = stock.length; $('c-soldn').textContent = sold.length; $('c-profit').textContent = lakh(profit);
-  const al = [], late = stock.filter((c) => daysOf(c) > LIMIT);
-  if (late.length) al.push(['bad', `${late.length} car${late.length > 1 ? 's' : ''} parked over ${LIMIT} days: ${late.map((c) => c.model).join(', ')}. Sell now.`]);
-  const last = cars.map((c) => c.bought).filter(Boolean).sort().pop();
-  if (last && dn(today()) - dn(last) > 7) al.push(['warn', `No car bought for ${Math.round(dn(today()) - dn(last))} days.`]);
-  $('alerts').innerHTML = al.map(([k, t]) => `<div class="${k}" style="padding:12px 14px;border-radius:14px;font-weight:700;margin-bottom:8px;border:1px solid currentColor">${esc(t)}</div>`).join('');
+  $('c-stockn').textContent = stock.length; $('c-soldn').textContent = sold.length; $('c-profit').textContent = lakh(profit); $('c-turn').textContent = inr(soldAll.reduce((t, c) => t + n0(c.soldPrice), 0)) + ' (' + soldAll.length + ' cars)';
+  const late = stock.filter((c) => daysOf(c) > LIMIT).sort((a, b) => daysOf(b) - daysOf(a));
+  const last = cars.map((c) => c.bought).filter(Boolean).sort().pop(), idle = last ? Math.round(dn(today()) - dn(last)) : 0;
+  let alh = '';
+  if (late.length) {
+    const stuck = late.reduce((t, c) => t + costOf(c), 0);
+    alh += `<div class="al carp" role="status"><svg viewBox="0 0 92 72" aria-hidden="true">
+      <rect x="4" y="6" width="22" height="22" rx="4" fill="#1a5fb4"/><text x="15" y="23" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="system-ui">P</text><rect x="14" y="28" width="2.5" height="36" fill="#888"/>
+      <g class="carbody"><path d="M30 52 L34 40 Q36 35 42 35 L66 35 Q72 35 75 40 L82 52 Z" fill="#e8590c"/><rect x="28" y="50" width="58" height="10" rx="4" fill="#e8590c"/><path d="M40 47 L43 39 L55 39 L55 47 Z M58 47 L58 39 L68 39 L72 47 Z" fill="#cfe3f8"/>
+      <circle cx="40" cy="61" r="6" fill="#222"/><circle cx="40" cy="61" r="2.5" fill="#bbb"/><circle cx="74" cy="61" r="6" fill="#222"/><circle cx="74" cy="61" r="2.5" fill="#bbb"/>
+      <circle class="haz" cx="30" cy="54" r="2.6" fill="#ffd23f"/><circle class="haz" cx="85" cy="54" r="2.6" fill="#ffd23f"/></g>
+      <rect x="62" y="4" width="26" height="24" rx="3" fill="#fff" stroke="#c2261b"/><rect x="62" y="4" width="26" height="7" rx="3" fill="#c2261b"/>
+      <g class="page"><rect x="63" y="11" width="24" height="16" fill="#fff"/><text x="75" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#c2261b" font-family="system-ui">${esc(daysOf(late[0]))}</text></g></svg>
+      <div class="tx"><div class="big">${late.length} car${late.length > 1 ? 's' : ''} parked</div><div class="msg">Over ${LIMIT} days · ${esc(inr(stuck))} stuck. Sell now.</div>
+      <div class="chips">${late.map((c) => `<span>${esc(c.model)} · ${esc(daysOf(c))}d</span>`).join('')}</div></div></div>`;
+  }
+  if (last && idle > 7) {
+    alh += `<div class="al cashp" role="status"><svg viewBox="0 0 92 72" aria-hidden="true">
+      <g class="stack"><rect x="8" y="46" width="52" height="14" rx="3" fill="#5dcaa5" stroke="#0f6e56"/><rect x="11" y="37" width="52" height="14" rx="3" fill="#5dcaa5" stroke="#0f6e56"/><rect x="14" y="28" width="52" height="14" rx="3" fill="#97e0c4" stroke="#0f6e56"/>
+      <circle cx="40" cy="35" r="5" fill="none" stroke="#0f6e56"/><text x="40" y="38.5" text-anchor="middle" font-size="8" font-weight="800" fill="#0f6e56" font-family="system-ui">₹</text>
+      <path d="M33 33 q2 2 4 0 M43 33 q2 2 4 0" stroke="#0f6e56" fill="none" stroke-width="1.2"/></g>
+      <text class="z" x="62" y="26" font-size="10" font-weight="800" fill="currentColor" font-family="system-ui">z</text><text class="z z2" x="66" y="22" font-size="12" font-weight="800" fill="currentColor" font-family="system-ui">z</text><text class="z z3" x="70" y="18" font-size="14" font-weight="800" fill="currentColor" font-family="system-ui">Z</text>
+      <circle cx="72" cy="22" r="0" fill="none"/></svg>
+      <div class="tx"><div class="big">${esc(idle)} days, no buying</div><div class="msg">Cash is sleeping: <span id="al-free">—</span> free. Last car bought ${esc(fmtD(last))}.</div></div></div>`;
+  }
+  $('alerts').innerHTML = alh;
   const q = $('q').value.trim().toLowerCase();
   let list = filter === 'stock' ? stock : filter === 'sold' ? soldAll : cars.slice();
   if (q) list = list.filter((c) => (c.model + ' ' + (c.variant || '') + ' ' + (c.color || '') + ' ' + (c.customer || '')).toLowerCase().includes(q));
@@ -411,7 +528,7 @@ function render() {
       + L('Total selling value (all cars sold)', inr(cars.reduce((s, c) => s + n0(c.soldPrice), 0)))
       + L('Total profit', inr(profit), 'ok')
       + `<div class="ln tot"><span>Total free cash</span><b class="num">${esc(inr(eFree + mFree))}</b></div>`;
-    $('i-free').textContent = inr(eFree + mFree); $('i-efree').textContent = inr(eFree); $('i-mfree').textContent = inr(mFree); $('i-incars').textContent = inr(eHold); $('i-pend').textContent = inr(mHold);
+    $('i-free').textContent = inr(eFree + mFree); { const af = $('al-free'); if (af) af.textContent = inr(eFree + mFree); } $('i-efree').textContent = inr(eFree); $('i-mfree').textContent = inr(mFree); $('i-incars').textContent = inr(eHold); $('i-pend').textContent = inr(mHold);
     $('i-ecap').textContent = inr(eCap); $('i-mcap').textContent = inr(mCap); $('i-b1').style.width = Math.min(100, eHold / (eCap || 1) * 100) + '%'; $('i-b2').style.width = Math.min(100, mHold / (mCap || 1) * 100) + '%';
   }
   $('stockTbl').innerHTML = stock.length ? stock.sort((a, b) => (daysOf(b) ?? -1) - (daysOf(a) ?? -1)).map((c) => `<tr><td>${esc(c.model)}</td><td class="${daysOf(c) > LIMIT ? 'bad' : ''}">${daysOf(c) ?? '—'}</td><td>${esc(inr(ejazOf(c)))}</td><td>${esc(inr(mushOf(c)))}</td><td>${esc(inr(outOf(c)))}</td></tr>`).join('')
@@ -422,17 +539,17 @@ function render() {
   const pb = soldAll.filter((c) => pendingOf(c) > 0).sort((a, b) => pendingOf(b) - pendingOf(a));
   const openDues = dues.filter((d) => !d.settled), doneDues = dues.filter((d) => d.settled);
   const pbT = pb.reduce((s, c) => s + pendingOf(c), 0), phT = held.reduce((s, c) => s + costOf(c), 0), pdT = openDues.reduce((s, d) => s + n0(d.amount), 0) + phT;
-  $('pHeld').innerHTML = held.length ? held.map((c) => `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}</div><div class="d">${esc(c.notes ? c.notes.split('\n')[0] : 'Money given out')}</div></div><div class="r num bad">${esc(inr(costOf(c)))}</div></button>`).join('') : '<div class="empty">None.</div>';
+  $('pHeld').innerHTML = held.length ? held.map((c) => `<button class="item" data-car="${esc(c.id)}">${badge(c)}<div class="m"><div class="n">${esc(c.model)}</div><div class="d">${esc(c.notes ? c.notes.split('\n')[0] : 'Money given out')}</div></div><div class="r num bad">${esc(inr(costOf(c)))}</div></button>`).join('') : '<div class="empty">None.</div>';
   const ccIn = cars.filter((c) => ccSellOpen(c)), ccOut = cars.filter((c) => ccBuyOpen(c));
   $('cc-in').textContent = inr(ccIn.reduce((s, c) => s + ccSellOpen(c), 0)); $('cc-out').textContent = inr(ccOut.reduce((s, c) => s + ccBuyOpen(c), 0));
   $('cc-n').textContent = (ccIn.length + ccOut.length) + ' open';
-  $('ccList').innerHTML = (ccIn.map((c) => `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}</div><div class="d">Buyer ${esc(c.customer || '')} holding till we finish CC · sold ${esc(fmtD(c.soldOn))}</div><span class="pill ok">We will receive</span></div><div class="r num ok">${esc(inr(ccSellOpen(c)))}</div></button>`).join('')
-    + ccOut.map((c) => `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}</div><div class="d">Seller's CC money we kept · bought ${esc(fmtD(c.bought))}</div><span class="pill bad">We will pay</span></div><div class="r num bad">${esc(inr(ccBuyOpen(c)))}</div></button>`).join('')) || '<div class="empty">No CC pending.</div>';
+  $('ccList').innerHTML = (ccIn.map((c) => `<button class="item" data-car="${esc(c.id)}">${badge(c)}<div class="m"><div class="n">${esc(c.model)}</div><div class="d">Buyer ${esc(c.customer || '')} holding till we finish CC · sold ${esc(fmtD(c.soldOn))}</div><span class="pill ok">We will receive</span></div><div class="r num ok">${esc(inr(ccSellOpen(c)))}</div></button>`).join('')
+    + ccOut.map((c) => `<button class="item" data-car="${esc(c.id)}">${badge(c)}<div class="m"><div class="n">${esc(c.model)}</div><div class="d">Seller's CC money we kept · bought ${esc(fmtD(c.bought))}</div><span class="pill bad">We will pay</span></div><div class="r num bad">${esc(inr(ccBuyOpen(c)))}</div></button>`).join('')) || '<div class="empty">No CC pending.</div>';
   { const mb = soldAll.reduce((s, c) => s + pendSplit(c).mushtaq, 0), md = held.reduce((s, c) => s + mushOf(c), 0), pp = soldAll.reduce((s, c) => s + pendSplit(c).profitUnpaid, 0);
     $('p-m').textContent = inr(mb + md); $('p-mb').textContent = inr(mb); $('p-md').textContent = inr(md); $('p-mdw').hidden = !md;
     $('p-e').textContent = inr(pbT + pdT - mb - md); $('p-eb').textContent = inr(pbT - mb); }
   $('p-total').textContent = inr(pbT + pdT); $('p-buyers').textContent = inr(pbT); $('p-dues').textContent = inr(pdT - held.reduce((s, c) => s + mushOf(c), 0)); $('p-bn').textContent = pb.length + ' cars';
-  $('pBuyers').innerHTML = pb.length ? pb.map((c) => `<button class="item" data-car="${esc(c.id)}"><div class="m"><div class="n">${esc(c.model)}</div><div class="d">Sold ${esc(fmtD(c.soldOn))} for ${esc(inr(c.soldPrice))}${c.customer ? ' · ' + esc(c.customer) : ''}</div><span class="pill warn">${Math.round(dn(today()) - dn(c.soldOn || today()))} days since sale</span></div><div class="r num bad">${esc(inr(pendingOf(c)))}</div></button>`).join('') : '<div class="empty">Nothing pending from buyers.</div>';
+  $('pBuyers').innerHTML = pb.length ? pb.map((c) => `<button class="item" data-car="${esc(c.id)}">${badge(c)}<div class="m"><div class="n">${esc(c.model)}</div><div class="d">Sold ${esc(fmtD(c.soldOn))} for ${esc(inr(c.soldPrice))}${c.customer ? ' · ' + esc(c.customer) : ''}</div><span class="pill warn">${Math.round(dn(today()) - dn(c.soldOn || today()))} days since sale</span></div><div class="r num bad">${esc(inr(pendingOf(c)))}</div></button>`).join('') : '<div class="empty">Nothing pending from buyers.</div>';
   const dueItem = (d) => `<button class="item" data-due="${esc(d.id)}"><div class="m"><div class="n">${esc(d.who)}</div><div class="d">${esc(fmtD(d.date))}${d.note ? ' · ' + esc(d.note) : ''}</div></div><div class="r num ${d.settled ? 'ok' : 'bad'}">${esc(inr(d.amount))}</div></button>`;
   $('pDues').innerHTML = openDues.length ? openDues.map(dueItem).join('') : '<div class="empty">No open dues.</div>';
   $('pSettled').innerHTML = doneDues.length ? doneDues.map(dueItem).join('') : '<div class="empty">None yet.</div>';
@@ -470,7 +587,7 @@ function render() {
     const I = (v) => v == null ? '—' : esc(inr(v));
     const sum = (f) => rows.reduce((s, r) => s + n0(f(r)), 0);
     $('aTbl').innerHTML = rows.map((r) => { const c = r.c, nm = esc(c.model) + (c.year && !String(c.model).includes(String(c.year)) ? ' ' + esc(c.year) : ''), sub = [c.variant, c.color].filter(Boolean).map(esc).join(' · ');
-      return `<tr data-car="${esc(c.id)}" style="cursor:pointer"><td><b>${esc(c.sno ?? '')}.</b> ${nm}${sub ? `<div class="hint" style="margin:0">${sub}</div>` : ''}</td><td>${st(c)}</td><td>${esc(fmtD(c.bought))}</td><td>${r.sold ? esc(fmtD(c.soldOn)) : '—'}</td><td class="${!r.sold && r.d > LIMIT ? 'bad' : ''}">${r.d ?? '—'}</td><td>${I(r.cost)}</td><td>${r.sold ? I(n0(c.soldPrice)) : '—'}</td><td class="${r.p < 0 ? 'bad' : r.p > 0 ? 'ok' : ''}">${r.sold && c.noPL ? '<span class="hint">not counted</span>' : I(r.p)}</td><td>${r.m == null ? '—' : r.m.toFixed(1) + '%'}</td><td>${I(r.ppd == null ? null : Math.round(r.ppd))}</td><td>${I(ejazOf(c))}</td><td>${mushOf(c) ? I(mushOf(c)) : '—'}</td><td>${outOf(c) ? I(outOf(c)) : '—'}</td><td>${r.sp ? I(r.sp.ejaz) : '—'}</td><td>${r.sp ? I(r.sp.shakeel) : '—'}</td><td>${r.sp && r.sp.mushtaq ? I(r.sp.mushtaq) : '—'}</td></tr>`; }).join('')
+      return `<tr data-car="${esc(c.id)}" style="cursor:pointer"><td><span style="display:flex;gap:8px;align-items:flex-start">${badge(c)}<span><b>${esc(c.sno ?? '')}.</b> ${nm}${sub ? `<div class="hint" style="margin:0">${sub}</div>` : ''}</span></span></td><td>${st(c)}</td><td>${esc(fmtD(c.bought))}</td><td>${r.sold ? esc(fmtD(c.soldOn)) : '—'}</td><td class="${!r.sold && r.d > LIMIT ? 'bad' : ''}">${r.d ?? '—'}</td><td>${I(r.cost)}</td><td>${r.sold ? I(n0(c.soldPrice)) : '—'}</td><td class="${r.p < 0 ? 'bad' : r.p > 0 ? 'ok' : ''}">${r.sold && c.noPL ? '<span class="hint">not counted</span>' : I(r.p)}</td><td>${r.m == null ? '—' : r.m.toFixed(1) + '%'}</td><td>${I(r.ppd == null ? null : Math.round(r.ppd))}</td><td>${I(ejazOf(c))}</td><td>${mushOf(c) ? I(mushOf(c)) : '—'}</td><td>${outOf(c) ? I(outOf(c)) : '—'}</td><td>${r.sp ? I(r.sp.ejaz) : '—'}</td><td>${r.sp ? I(r.sp.shakeel) : '—'}</td><td>${r.sp && r.sp.mushtaq ? I(r.sp.mushtaq) : '—'}</td></tr>`; }).join('')
       + `<tr class="tot"><td>Total (${rows.length})</td><td></td><td></td><td></td><td></td><td>${I(sum((r) => r.cost))}</td><td>${I(sum((r) => r.sold ? r.c.soldPrice : 0))}</td><td>${I(sum((r) => r.p))}</td><td></td><td></td><td>${I(sum((r) => ejazOf(r.c)))}</td><td>${I(sum((r) => mushOf(r.c)))}</td><td>${I(sum((r) => outOf(r.c)))}</td><td>${I(sum((r) => r.sp && r.sp.ejaz))}</td><td>${I(sum((r) => r.sp && r.sp.shakeel))}</td><td>${I(sum((r) => r.sp && r.sp.mushtaq))}</td></tr>`;
   }
 }
@@ -490,7 +607,7 @@ function carSheet(id) {
   const c = cars.find((x) => x.id === id); if (!c) return closeSheet();
   const s = split(c), d = daysOf(c), ex = expOf(c.id).sort((a, b) => (a.date || '').localeCompare(b.date || '')), rc = recOf(c.id);
   const kv = (l, v, cls = '') => `<div><span>${esc(l)}</span><b class="num ${cls}">${esc(v)}</b></div>`;
-  let h = `<h3 id="sh-title">${esc(c.model)}</h3><div class="hint">${c.status === 'sold' ? 'Sold' : 'In stock'}${c.variant ? ' · ' + esc(c.variant) : ''}${c.color ? ' · ' + esc(c.color) : ''}${c.year ? ' · ' + esc(c.year) + ' passing' : ''}${c.owners ? ' · ' + esc(c.owners) + ' owner(s)' : ''}</div>`;
+  let h = `<h3 id="sh-title" style="display:flex;align-items:center;gap:10px">${badge(c, 1)}<span>${esc(c.model)}</span></h3><div class="logo-row"><button type="button" class="logo-btn" id="logoBtn">🖼 ${logoOf(brandOf(c)) ? 'Change' : 'Add'} ${esc(brandOf(c).name)} logo</button>${logoOf(brandOf(c)) ? '<button type="button" class="logo-btn" id="logoDel">Remove logo</button>' : ''}</div><div class="hint">${c.status === 'sold' ? 'Sold' : 'In stock'}${c.variant ? ' · ' + esc(c.variant) : ''}${c.color ? ' · ' + esc(c.color) : ''}${c.year ? ' · ' + esc(c.year) + ' passing' : ''}${c.owners ? ' · ' + esc(c.owners) + ' owner(s)' : ''}</div>`;
   h += '<div class="kv">' + kv('Bought', fmtD(c.bought)) + kv(c.status === 'sold' ? 'Days to sell' : 'Days parked', d ?? '—', d > LIMIT && c.status !== 'sold' ? 'bad' : '') + kv('Total cost', inr(costOf(c))) + kv('Internal cut-off', cutOf(c) ? inr(cutOf(c)) : '—');
   if (c.status === 'sold') h += kv('Sold on', fmtD(c.soldOn)) + kv('Sold for', inr(c.soldPrice)) + kv('Profit', inr(s.profit), s.profit < 0 ? 'bad' : 'ok') + kv('Still to receive', inr(pendingOf(c)), pendingOf(c) ? 'bad' : '');
   h += '</div>';
@@ -521,6 +638,7 @@ function carSheet(id) {
   const sh = $('sheet');
   $('expForm').onsubmit = (e) => { e.preventDefault(); save(() => db.doc('expenses/' + uid('e')).set({ carId: c.id, date: $('e-date').value, cat: $('e-cat').value, amount: numv('e-amt'), paidBy: $('e-by').value, note: val('e-note') }), () => setTimeout(() => carSheet(c.id), 300)); };
   sh.querySelectorAll('[data-delexp]').forEach((b) => (b.onclick = () => save(() => db.doc('expenses/' + b.dataset.delexp).delete(), () => setTimeout(() => carSheet(c.id), 300))));
+  { const lb = $('logoBtn'); if (lb) lb.onclick = () => pickLogo(c); const ld = $('logoDel'); if (ld) ld.onclick = () => save(() => db.doc('brands/' + brandKey(brandOf(c))).delete(), () => setTimeout(() => carSheet(c.id), 300)); }
   sh.querySelectorAll('[data-delrec]').forEach((b) => (b.onclick = () => save(() => db.doc('receipts/' + b.dataset.delrec).delete(), () => setTimeout(() => carSheet(c.id), 300))));
   const rf = $('recForm'); if (rf) rf.onsubmit = (e) => { e.preventDefault(); save(() => db.doc('receipts/' + uid('r')).set({ carId: c.id, date: $('r-date').value, amount: numv('r-amt'), note: val('r-note') }), () => setTimeout(() => carSheet(c.id), 300)); };
   const sf = $('sellForm'); if (sf) sf.onsubmit = async (e) => {
@@ -655,6 +773,7 @@ auth.onAuthStateChanged((u) => {
   }, (err) => { $('sync').textContent = err.code === 'permission-denied' ? 'No access for ' + u.email + '. Ask Ejaz.' : 'Could not load ' + name; }));
   db = isAdmin ? fsdb : null;
   sub('cars', (v) => (cars = v)); sub('expenses', (v) => (exps = v)); sub('receipts', (v) => (recs = v)); sub('dues', (v) => (dues = v)); sub('capital', (v) => (caps = v));
+  unsubs.push(fsdb.collection('brands').onSnapshot((snap) => { logos = {}; snap.docs.forEach((d) => (logos[d.id] = d.data().img)); render(); }, () => {}));
 });
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
