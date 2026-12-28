@@ -111,7 +111,7 @@ nav.tabs button:nth-child(5)[aria-current=page]{color:var(--c5)}
 #v-an .tbl th{background:color-mix(in srgb,var(--c5) 14%,transparent)}
 .an .tbl th:first-child{background:light-dark(#ece9fb,#25223f)}
 </style>
-<style id="robotcss">
+<style id="robotcss">.bot-mkt{background:light-dark(#eef6ff,#14283d);border:1px solid light-dark(#cfe3f8,#24405e);border-radius:14px;padding:10px 12px;margin:14px 0 6px;font-size:14px;display:grid;gap:2px}.bot-mkt.warn{background:light-dark(#fff4d1,#3a3014);border-color:light-dark(#f0d36b,#6b5a20)}.bot-mkt .rng{font-size:22px;font-weight:800}.bot-mkt .src{font-size:12.5px;margin-top:4px}.bot-mkt .src a{color:#1a5fb4}.bot-mkt .gse{width:100%;height:64px;border:0;margin-top:6px;background:transparent}.botgo:disabled{opacity:.6}
 .botfab{position:fixed;right:14px;bottom:150px;z-index:7;width:62px;height:62px;border-radius:50%;border:0;background:light-dark(#fff,#1b2229);box-shadow:0 6px 18px rgba(0,0,0,.22);display:grid;place-items:center;cursor:pointer;padding:0;animation:botbob 3s ease-in-out infinite}
 .botfab .lbl{position:absolute;right:68px;top:50%;transform:translateY(-50%);background:#2f7fd8;color:#fff;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;white-space:nowrap;pointer-events:none;animation:lblfade 5s forwards}
 @keyframes lblfade{0%,75%{opacity:1}100%{opacity:0;visibility:hidden}}
@@ -130,6 +130,34 @@ nav.tabs button:nth-child(5)[aria-current=page]{color:var(--c5)}
 .bot-ladder span{font-weight:700;font-size:14px}.bot-ladder b{font-size:20px;font-weight:800;grid-row:span 2}.bot-ladder small{font-size:12px;opacity:.75}
 .bot-tips{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){.botfab,.bot-svg *{animation:none!important}}
+</style>
+<style id="backcss">
+.exitbg{position:fixed;inset:0;z-index:60;background:rgba(10,12,15,.45);display:flex;align-items:center;justify-content:center;padding:24px}
+.exitbg[hidden]{display:none!important}
+.exitbox{background:light-dark(#fff,#1b2229);color:inherit;border-radius:22px;padding:22px 20px 16px;width:100%;max-width:320px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3);animation:exitpop .18s ease-out}
+@keyframes exitpop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.exitic{font-size:34px}.exitbox h3{margin:6px 0 2px;font-size:19px}.exitbox p{margin:0 0 16px;color:var(--mut,#666);font-size:14px}
+.exitacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.exitacts button{border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:800;cursor:pointer}
+#exitNo{background:light-dark(#efece6,#2a3138);color:inherit}#exitYes{background:#d0342c;color:#fff}
+.backtoast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#16181b;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:61}
+.backtoast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<style id="lockcss">
+.pinlock{position:fixed;inset:0;z-index:100;background:light-dark(#fffaf0,#101418);display:flex;align-items:center;justify-content:center;padding:24px}
+.pinlock[hidden]{display:none!important}
+html.locked body{overflow:hidden}
+.pinwrap{width:100%;max-width:300px;text-align:center}
+.pinlogo{width:72px;height:72px;border-radius:18px;margin-bottom:6px}
+.pinwrap h2{margin:0;font-size:22px}.pinwrap p{margin:4px 0 18px;color:light-dark(#5f6368,#a7a9ad);font-size:15px;min-height:20px}
+.pindots{display:flex;justify-content:center;gap:16px;margin-bottom:26px}
+.pindots i{width:16px;height:16px;border-radius:50%;border:2px solid light-dark(#16181b,#f1efe9);transition:background .12s}
+.pindots i.on{background:#ffd23f;border-color:#e0a800}
+.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;justify-items:center}
+.pinpad button{width:74px;height:74px;border-radius:50%;border:0;background:light-dark(#fff,#1d2329);box-shadow:0 2px 0 rgba(0,0,0,.08),inset 0 0 0 1px rgba(16,20,24,.08);font-size:26px;font-weight:700;color:inherit;cursor:pointer}
+.pinpad button:active{background:#ffd23f;transform:scale(.96)}
+.shake{animation:pinshake .4s}
+@keyframes pinshake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 </style>
 </head>
 <body>
@@ -408,7 +436,7 @@ function show(v) {
   view = v;
   document.querySelectorAll('.view').forEach((s) => (s.hidden = s.id !== 'v-' + v));
   document.querySelectorAll('nav.tabs button').forEach((b) => (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
-  if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v);
+  if (location.hash.slice(1) !== v) history.replaceState(history.state, '', '#' + v);
   scrollTo(0, 0);
 }
 
@@ -642,7 +670,7 @@ function robotEstimate(q) {
   if (q.market > 0) {
     const m = q.market * 0.93 * (1 + cf);
     resale = resale ? (resale + m) / 2 : m;
-    how.push('Market listing price counted at 93% (buyers bargain ~7%)');
+    how.push(q.ai ? 'Market price from ' + q.ai + ' + Google counted at 93% (buyers bargain ~7%)' : 'Market listing price counted at 93% (buyers bargain ~7%)');
   }
   if (km > 120000 && resale) { resale *= 0.95; how.push('High km (over 1.2 lakh): −5%'); }
   if (!resale) return { need: true, comps, compKind, key };
@@ -662,6 +690,48 @@ function robotEstimate(q) {
   tips.push('Always check service record, accident history and pending challans before paying.');
   return { resale: roundK(resale), costs: roundK(costs, 500), tm, target, maxBuy, open, profit: roundK(resale - target - costs), days, ppd, comps, compKind, key, how, tips };
 }
+async function robotMarket(q) {
+  const prompt = `You are a used-car pricing assistant for a dealer in Belagavi (Belgaum), Karnataka, India.
+Search current used-car listings and price guides (Cars24, CarDekho, CarWale, OLX, Spinny) for this car and give the realistic selling price range in India today:
+${q.year || ''} ${q.model} · ${q.fuel} · ${q.owners} owner(s) · ${q.km ? q.km + ' km' : 'km not known'} · condition: ${q.cond}.
+Reply with ONLY one line of JSON, no other text: {"low": rupees, "high": rupees, "typical": rupees, "summary": "one short sentence on what drives the price"}. Rupees as plain integers.`;
+  const r = await aiMarket(prompt);
+  const m = String(r.text || '').match(/\{[\s\S]*\}/);
+  if (!m) throw new Error('no price in answer');
+  const j = JSON.parse(m[0]), num = (v) => Math.round(+String(v).replace(/[^\d.]/g, '')) || 0;
+  const low = num(j.low), high = num(j.high), typical = num(j.typical) || Math.round((low + high) / 2);
+  if (!typical || typical < 20000 || typical > 1e8) throw new Error('price looked wrong');
+  return { low, high, typical, summary: String(j.summary || ''), sources: (r.sources || []).filter((s) => /^https?:\/\//.test(s.url || '')).slice(0, 5), entry: r.entry || '', by: r.by };
+}
+function marketHtml(mk) {
+  if (!mk) return '';
+  if (mk.error) return `<div class="bot-mkt warn"><b>Couldn't check market prices online</b><span>${esc(mk.error)}. Using only your past deals. You can type the market price yourself and tap Estimate again.</span></div>`;
+  const src = mk.sources.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>`).join(' · ');
+  return `<div class="bot-mkt"><b>🔎 Market today (${mk.by === 'Gemini' ? 'Gemini + Google search' : 'Claude web search'})</b><div class="rng">${esc(lakh(mk.low))} – ${esc(lakh(mk.high))}</div><span>Typical ${esc(lakh(mk.typical))}. ${esc(mk.summary)}</span>${src ? `<div class="src">Sources: ${src}</div>` : ''}${mk.entry ? `<iframe class="gse" sandbox="allow-popups allow-popups-to-escape-sandbox" srcdoc="${esc(mk.entry)}" title="Google search suggestions"></iframe>` : ''}</div>`;
+}
+// Gemini through Firebase AI Logic (turn it on in Firebase console > AI Logic > Get started > Gemini Developer API)
+const GEMINI_MODELS = (typeof GEMINI_MODEL_LIST !== 'undefined' && GEMINI_MODEL_LIST) || ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+let _gm = null;
+async function aiMarket(prompt) {
+  if (!_gm) {
+    const { initializeApp, getApps } = await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js');
+    const { getAI, getGenerativeModel, GoogleAIBackend } = await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js');
+    const app = getApps().find((a) => a.name === 'ai') || initializeApp(FIREBASE_CONFIG, 'ai');
+    const ai = getAI(app, { backend: new GoogleAIBackend() });
+    _gm = (name) => getGenerativeModel(ai, { model: name, tools: [{ googleSearch: {} }] });
+  }
+  let last;
+  for (const name of GEMINI_MODELS) {
+    try {
+      const res = (await _gm(name).generateContent(prompt)).response;
+      const gm = (res.candidates && res.candidates[0] && res.candidates[0].groundingMetadata) || {};
+      return { text: res.text(), by: 'Gemini', entry: (gm.searchEntryPoint && gm.searchEntryPoint.renderedContent) || '',
+        sources: (gm.groundingChunks || []).map((c) => c.web).filter(Boolean).map((w) => ({ url: w.uri, title: w.title })) };
+    } catch (e) { last = e; }
+  }
+  const msg = String((last && (last.code || last.message)) || 'AI not reachable');
+  throw new Error(/not.*enabled|api-not-enabled|PERMISSION|403/i.test(msg) ? 'Gemini is not turned on in Firebase yet' : msg.slice(0, 120));
+}
 function robotSheet(prev) {
   const p = prev || {}, models = [...new Set(cars.map((c) => c.model))].sort();
   const o = (arr, v) => arr.map((x) => `<option${String(x) === String(v) ? ' selected' : ''}>${esc(x)}</option>`).join('');
@@ -671,19 +741,25 @@ function robotSheet(prev) {
     <div class="two"><label class="fl">Year<input id="r-year" type="number" inputmode="numeric" min="1995" max="2030" placeholder="2017" value="${esc(p.year || '')}"></label><label class="fl">Owners<select id="r-own">${o([1, 2, 3, 4], p.owners || 1)}</select></label></div>
     <div class="two"><label class="fl">Km driven<input id="r-km" type="number" inputmode="numeric" placeholder="80000" value="${esc(p.km || '')}"></label><label class="fl">Fuel<select id="r-fuel">${o(['Petrol', 'Diesel', 'CNG', 'Petrol + CNG'], p.fuel || 'Petrol')}</select></label></div>
     <label class="fl">Condition<select id="r-cond">${o(Object.keys(COND), p.cond || 'Good')}</select></label>
-    <div class="two"><label class="fl">Repair needed ₹ <span class="hint">(optional)</span><input id="r-rep" type="number" inputmode="numeric" placeholder="0" value="${esc(p.repair || '')}"></label><label class="fl">Market price seen ₹ <span class="hint">(OLX / CarDekho)</span><input id="r-mkt" type="number" inputmode="numeric" placeholder="optional" value="${esc(p.market || '')}"></label></div>
+    <div class="two"><label class="fl">Repair needed ₹ <span class="hint">(optional)</span><input id="r-rep" type="number" inputmode="numeric" placeholder="0" value="${esc(p.repair || '')}"></label><label class="fl">Market price ₹ <span class="hint">(empty = robot checks Google)</span><input id="r-mkt" type="number" inputmode="numeric" placeholder="auto" value="${esc(p.market || '')}"></label></div>
     <div class="err" id="r-err" role="status"></div>
     <button type="button" class="botgo" id="r-go">🤖 Estimate price</button>
   </div><div id="r-out" aria-live="polite"></div>`;
   openSheet(h);
-  $('r-go').onclick = () => {
+  $('r-go').onclick = async () => {
     const q = { model: val('r-model'), year: val('r-year'), owners: $('r-own').value, km: val('r-km'), fuel: $('r-fuel').value, cond: $('r-cond').value, repair: +val('r-rep') || 0, market: +val('r-mkt') || 0 };
     if (!q.model) { $('r-err').textContent = 'Type the car model first.'; return; }
     $('r-err').textContent = '';
+    let mk = null;
+    if (!q.market) {
+      $('r-out').innerHTML = `<div class="bot-msg">${robotSvg(34)}<div>Checking today's market prices on Google…</div></div>`; $('r-go').disabled = true;
+      try { mk = await robotMarket(q); q.market = mk.typical; q.ai = mk.by; } catch (e) { mk = { error: String((e && e.message) || e) }; }
+      $('r-go').disabled = false;
+    }
     const r = robotEstimate(q);
-    if (r.need) { $('r-out').innerHTML = `<div class="bot-msg">${robotSvg(34)}<div>I have <b>no past deals</b> for "${esc(q.model)}"${r.compKind === 'same brand' ? ' (only other models of this brand)' : ''}. Enter the <b>Market price seen</b> (what similar cars are listed for on OLX or CarDekho) and tap Estimate again.</div></div>`; return; }
+    if (r.need) { $('r-out').innerHTML = `<div class="bot-msg">${robotSvg(34)}<div>I have <b>no past deals</b> for "${esc(q.model)}"${r.compKind === 'same brand' ? ' (only other models of this brand)' : ''}. Enter the <b>Market price seen</b> (what similar cars are listed for on OLX or CarDekho) and tap Estimate again.</div></div>${marketHtml(mk)}`; return; }
     const pct = (x) => (x * 100).toFixed(1) + '%';
-    $('r-out').innerHTML = `
+    $('r-out').innerHTML = marketHtml(mk) + `
       <div class="bot-msg">${robotSvg(34)}<div>A ${esc(q.year || '')} ${esc(q.model)}, ${esc(q.owners)} owner${q.owners > 1 ? 's' : ''}, should <b>sell for about ${esc(lakh(r.resale))}</b>.</div></div>
       <div class="bot-ladder">
         <div style="background:light-dark(#e1f5ee,#12342b)"><span>1. Opening offer</span><b>${esc(inr(r.open))}</b><small>Start here</small></div>
@@ -853,7 +929,67 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('shee
 
 const h0 = location.hash.slice(1);
 show(['cars', 'invest', 'pending', 'pl', 'an'].includes(h0) ? h0 : 'cars');
-addEventListener('hashchange', () => { const v = location.hash.slice(1); if (['cars', 'invest', 'pending', 'pl', 'an'].includes(v) && v !== view) show(v); });
+addEventListener('hashchange', () => { if (window.__skipHash) { window.__skipHash = false; history.replaceState(history.state, '', '#' + view); return; } const v = location.hash.slice(1); if (['cars', 'invest', 'pending', 'pl', 'an'].includes(v) && v !== view) show(v); });
+// ---------- PIN lock (shown every time the app opens, and after 1 minute in background) ----------
+(function () {
+  const PIN_HASH = 'c829ab3ce0988c54cc0ba7c1851d6b35f9b65872635b03c74bf6614deba35667'; // SHA-256 of "honestcars:" + PIN
+  const LEN = 4, AWAY_MS = 60000;
+  const el = document.createElement('div');
+  el.className = 'pinlock'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Enter PIN');
+  el.innerHTML = '<div class="pinwrap"><img src="icon-192.png" alt="" class="pinlogo" onerror="this.remove()"><h2>Honest Cars</h2><p id="pinMsg">Enter your 4-digit PIN</p><div class="pindots" id="pinDots"></div><div class="pinpad">'
+    + [1, 2, 3, 4, 5, 6, 7, 8, 9, '', 0, '⌫'].map((k) => k === '' ? '<span></span>' : '<button type="button" data-k="' + k + '" aria-label="' + (k === '⌫' ? 'Delete' : k) + '">' + k + '</button>').join('')
+    + '</div></div>';
+  document.body.appendChild(el);
+  let entry = '', hiddenAt = 0;
+  const dots = () => { document.getElementById('pinDots').innerHTML = Array.from({ length: LEN }, (_, i) => '<i class="' + (i < entry.length ? 'on' : '') + '"></i>').join(''); };
+  const sha = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map((b) => b.toString(16).padStart(2, '0')).join('');
+  const lock = () => { entry = ''; dots(); document.getElementById('pinMsg').textContent = 'Enter your 4-digit PIN'; el.hidden = false; document.documentElement.classList.add('locked'); };
+  const unlock = () => { el.hidden = true; document.documentElement.classList.remove('locked'); };
+  async function check() {
+    const ok = (await sha('honestcars:' + entry)) === PIN_HASH;
+    if (ok) { unlock(); return; }
+    el.querySelector('.pinwrap').classList.add('shake'); document.getElementById('pinMsg').textContent = 'Wrong PIN, try again';
+    if (navigator.vibrate) navigator.vibrate(120);
+    setTimeout(() => { el.querySelector('.pinwrap').classList.remove('shake'); entry = ''; dots(); }, 450);
+  }
+  const press = (k) => { if (el.hidden) return; if (k === '⌫') entry = entry.slice(0, -1); else if (entry.length < LEN) entry += k; dots(); if (entry.length === LEN) setTimeout(check, 120); };
+  el.addEventListener('click', (e) => { const b = e.target.closest('button[data-k]'); if (b) press(b.dataset.k); });
+  document.addEventListener('keydown', (e) => { if (el.hidden) return; if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') press('⌫'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hiddenAt = Date.now(); else if (hiddenAt && Date.now() - hiddenAt > AWAY_MS) lock(); });
+  lock();
+})();
+// ---------- Android back button: step back to home, then ask before exit ----------
+(function () {
+  try { if (window.self !== window.top) return; } catch (e) { return; }
+  let exiting = false;
+  const dlg = document.createElement('div');
+  dlg.className = 'exitbg'; dlg.hidden = true;
+  dlg.innerHTML = '<div class="exitbox" role="dialog" aria-modal="true" aria-labelledby="exitT"><div class="exitic">🚗</div><h3 id="exitT">Exit Honest Cars?</h3><p>Your data is saved.</p><div class="exitacts"><button type="button" id="exitNo">Stay</button><button type="button" id="exitYes">Exit</button></div></div>';
+  document.body.appendChild(dlg);
+  const toast = (t) => { let el = document.getElementById('backToast'); if (!el) { el = document.createElement('div'); el.id = 'backToast'; el.className = 'backtoast'; el.setAttribute('role', 'status'); document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2500); };
+  const guard = () => history.pushState({ hc: 1 }, '', location.hash || '#cars');
+  history.replaceState({ hc: 0 }, '', location.hash || '#cars');
+  guard();
+  const closeDlg = () => { dlg.hidden = true; };
+  $('exitNo').onclick = () => closeDlg();
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) closeDlg(); });
+  $('exitYes').onclick = () => {
+    closeDlg(); exiting = true;
+    history.back();
+    setTimeout(() => { if (document.visibilityState === 'visible') toast('Press back once more to close the app'); }, 700);
+  };
+  addEventListener('popstate', (e) => {
+    if (exiting) { exiting = false; history.back(); return; }
+    if (!(e.state && e.state.hc === 0)) return;
+    window.__skipHash = true; setTimeout(() => { window.__skipHash = false; }, 0);
+    if (!dlg.hidden) { closeDlg(); guard(); return; }
+    if (!$('sheetBg').hidden) { closeSheet(); guard(); return; }
+    const lg = document.getElementById('login');
+    if (lg && !lg.hidden) { dlg.hidden = false; guard(); return; }
+    if (view !== 'cars') { show('cars'); guard(); return; }
+    dlg.hidden = false; guard(); $('exitNo').focus();
+  });
+})();
 render();
 
 let isAdmin = false, unsubs = [];
