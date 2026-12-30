@@ -68,7 +68,7 @@ h1,h2,h3{margin:0;line-height:1.15}.num{font-variant-numeric:tabular-nums}
 .al .hand{transform-origin:72px 22px;animation:tick 4s linear infinite}
 .al .carbody{animation:shake 4s ease-in-out infinite}
 </style>
-<style id="brandcss">.bb.img{background:#fff!important;padding:3px;box-shadow:inset 0 0 0 1px rgba(16,20,24,.12)}.bb.img img{width:100%;height:100%;object-fit:contain;display:block}.logo-row{display:flex;gap:8px;margin:6px 0 2px;flex-wrap:wrap}.logo-btn{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}.ro .logo-btn{display:none!important}.bb{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;font-weight:800;font-size:13px;letter-spacing:.02em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}.bb.big{width:46px;height:46px;font-size:15px;border-radius:13px}.tbl .bb{width:28px;height:28px;font-size:11px;border-radius:8px}</style>
+<style id="brandcss">.psplit{display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin-top:4px;font-size:11.5px;font-weight:500;color:var(--mut)}.psplit b{font-weight:700;color:var(--ink)}.psplit .pcount{font-weight:700;font-size:11px;background:var(--line);border-radius:99px;padding:1px 7px;margin-bottom:2px;color:var(--ink)}.bb.img{background:#fff!important;padding:3px;box-shadow:inset 0 0 0 1px rgba(16,20,24,.12)}.bb.img img{width:100%;height:100%;object-fit:contain;display:block}.logo-row{display:flex;gap:8px;margin:6px 0 2px;flex-wrap:wrap}.logo-btn{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;cursor:pointer}.ro .logo-btn{display:none!important}.bb{flex:none;display:inline-grid;place-items:center;width:38px;height:38px;border-radius:11px;color:#fff;font-weight:800;font-size:13px;letter-spacing:.02em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}.bb.big{width:46px;height:46px;font-size:15px;border-radius:13px}.tbl .bb{width:28px;height:28px;font-size:11px;border-radius:8px}</style>
 <style id="pastel">
 :root{--yel:#ffd23f;--c1:#ffd23f;--c2:#1d8a6a;--c3:#d85a30;--c4:#2f7fd8;--c5:#6d63d6;--line:light-dark(rgba(16,20,24,.1),#2c333a)}
 body{background:light-dark(#faf8f4,#101418)}
@@ -445,7 +445,8 @@ function carItem(c) {
   let right, pill;
   if (c.status === 'sold') {
     const s = split(c), pend = pendingOf(c);
-    right = `<div class="r num ${s.profit < 0 ? 'bad' : 'ok'}">${esc(inr(s.profit))}</div>`;
+    const who = [['Ejaz', s.ejaz], ['Shakeel', s.shakeel], ['Mushtaq', s.mushtaq], [c.outsideName && c.outsideName !== 'Outside' ? c.outsideName : 'Outside', s.outside]].filter(([, v]) => Math.round(v) !== 0);
+    right = `<div class="r num ${s.profit < 0 ? 'bad' : 'ok'}">${esc(inr(s.profit))}${who.length ? `<div class="psplit"><span class="pcount">👥 ${who.length} ${s.profit < 0 ? 'share loss' : 'got profit'}</span>${who.map(([n, v]) => `<span>${esc(n)} <b>${esc(inr(v))}</b></span>`).join('')}</div>` : ''}</div>`;
     pill = `<span class="pill ${d != null && d > 15 ? 'warn' : 'ok'}">Sold${d != null ? ' in ' + d + ' days' : ''}</span>` + (pend ? ` <span class="pill bad">${esc(inr(pend))} pending${ccSellOpen(c) ? ' (incl. CC)' : ''}</span>` : '');
   } else {
     const k = c.status === 'held' ? 'warn' : d == null ? 'warn' : d > LIMIT ? 'bad' : d > PUSH ? 'warn' : 'ok';
