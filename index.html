@@ -159,6 +159,22 @@ html.locked body{overflow:hidden}
 .shake{animation:pinshake .4s}
 @keyframes pinshake{0%,100%{transform:none}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 </style>
+<style id="tgtcss">
+.tgtbg{position:fixed;inset:0;z-index:70;background:rgba(10,12,15,.5);display:flex;align-items:center;justify-content:center;padding:22px}
+.tgtbg[hidden]{display:none!important}
+.tgtbox{width:100%;max-width:340px;background:light-dark(#fff,#1b2229);border-radius:24px;padding:20px 20px 16px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3);animation:exitpop .2s ease-out}
+.tgtmon{display:inline-block;background:#ffd23f;color:#16181b;font-size:12px;font-weight:800;border-radius:99px;padding:3px 12px}
+.tgtbox h3{margin:10px 0 0;font-size:18px}
+.tgtbig{font-size:34px;font-weight:800;margin:2px 0 10px}
+.tgtbar{height:12px;border-radius:99px;background:light-dark(#efece6,#2a3138);overflow:hidden;margin-bottom:12px}
+.tgtbar i{display:block;height:100%;background:linear-gradient(90deg,#1d8a6a,#5dcaa5);border-radius:99px;transition:width .6s}
+.tgtrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.tgtrow div{background:light-dark(#f6f4ef,#232a31);border-radius:12px;padding:8px}
+.tgtrow span{display:block;font-size:11.5px;opacity:.7}.tgtrow b{font-size:17px}
+.tgtmsg{font-size:13.5px;margin:6px 0 12px;opacity:.85}
+.tgtgo{width:100%;border:0;border-radius:14px;padding:13px;font-size:16px;font-weight:800;background:#ffd23f;color:#16181b;cursor:pointer}
+@keyframes exitpop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+</style>
 </head>
 <body>
 
@@ -931,6 +947,29 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('shee
 const h0 = location.hash.slice(1);
 show(['cars', 'invest', 'pending', 'pl', 'an'].includes(h0) ? h0 : 'cars');
 addEventListener('hashchange', () => { if (window.__skipHash) { window.__skipHash = false; history.replaceState(history.state, '', '#' + view); return; } const v = location.hash.slice(1); if (['cars', 'invest', 'pending', 'pl', 'an'].includes(v) && v !== view) show(v); });
+// ---------- Monthly target popup (after every unlock) ----------
+const MONTHLY_TARGET = 80000;
+function showTarget(tries = 0) {
+  if (!cars.length && tries < 8) { setTimeout(() => showTarget(tries + 1), 700); return; }
+  const now = new Date(), ym = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
+  const sold = cars.filter((c) => c.status === 'sold' && !c.noPL && String(c.soldOn || '').slice(0, 7) === ym && profitOf(c) != null);
+  const earned = sold.reduce((t, c) => t + profitOf(c), 0), pct = Math.max(0, Math.min(100, earned / MONTHLY_TARGET * 100));
+  const daysIn = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), left = daysIn - now.getDate() + 1, need = Math.max(0, MONTHLY_TARGET - earned);
+  const mon = now.toLocaleString('en-IN', { month: 'long', year: 'numeric' });
+  const msg = earned >= MONTHLY_TARGET ? '🎉 Target achieved! Alhamdulillah.' : pct >= 60 ? 'Almost there, keep pushing!' : earned > 0 ? 'Good start. Keep selling!' : 'New month, fresh start. Bismillah!';
+  let el = document.getElementById('tgtPop');
+  if (!el) { el = document.createElement('div'); el.id = 'tgtPop'; el.className = 'tgtbg'; document.body.appendChild(el); el.addEventListener('click', (e) => { if (e.target === el || e.target.closest('[data-tgt-close]')) el.hidden = true; }); }
+  el.innerHTML = `<div class="tgtbox" role="dialog" aria-modal="true" aria-labelledby="tgtT">
+    <div class="tgtmon">${esc(mon)}</div><h3 id="tgtT">🎯 This month's target</h3>
+    <div class="tgtbig">${esc(inr(MONTHLY_TARGET))}</div>
+    <div class="tgtbar"><i style="width:${pct.toFixed(1)}%"></i></div>
+    <div class="tgtrow"><div><span>Current earning</span><b class="${earned < 0 ? 'bad' : 'ok'}">${esc(inr(earned))}</b></div><div><span>Achieved</span><b>${Math.round(pct)}%</b></div></div>
+    <div class="tgtrow"><div><span>Cars sold</span><b>${sold.length}</b></div><div><span>Still needed</span><b>${esc(inr(need))}</b></div></div>
+    <p class="tgtmsg">${esc(msg)}${need > 0 ? ` ${left} day${left > 1 ? 's' : ''} left · about ${esc(inr(Math.ceil(need / Math.max(1, left))))} a day.` : ''}</p>
+    <button type="button" class="tgtgo" data-tgt-close>Let's go 🚗</button></div>`;
+  el.hidden = false;
+}
+addEventListener('hc-unlocked', () => setTimeout(showTarget, 250));
 // ---------- PIN lock (shown every time the app opens, and after 1 minute in background) ----------
 (function () {
   const PIN_HASH = 'c829ab3ce0988c54cc0ba7c1851d6b35f9b65872635b03c74bf6614deba35667'; // SHA-256 of "honestcars:" + PIN
@@ -945,7 +984,7 @@ addEventListener('hashchange', () => { if (window.__skipHash) { window.__skipHas
   const dots = () => { document.getElementById('pinDots').innerHTML = Array.from({ length: LEN }, (_, i) => '<i class="' + (i < entry.length ? 'on' : '') + '"></i>').join(''); };
   const sha = async (t) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))).map((b) => b.toString(16).padStart(2, '0')).join('');
   const lock = () => { entry = ''; dots(); document.getElementById('pinMsg').textContent = 'Enter your 4-digit PIN'; el.hidden = false; document.documentElement.classList.add('locked'); };
-  const unlock = () => { el.hidden = true; document.documentElement.classList.remove('locked'); };
+  const unlock = () => { el.hidden = true; document.documentElement.classList.remove('locked'); dispatchEvent(new Event('hc-unlocked')); };
   async function check() {
     const ok = (await sha('honestcars:' + entry)) === PIN_HASH;
     if (ok) { unlock(); return; }
@@ -983,6 +1022,7 @@ addEventListener('hashchange', () => { if (window.__skipHash) { window.__skipHas
     if (exiting) { exiting = false; history.back(); return; }
     if (!(e.state && e.state.hc === 0)) return;
     window.__skipHash = true; setTimeout(() => { window.__skipHash = false; }, 0);
+    { const tp = document.getElementById('tgtPop'); if (tp && !tp.hidden) { tp.hidden = true; guard(); return; } }
     if (!dlg.hidden) { closeDlg(); guard(); return; }
     if (!$('sheetBg').hidden) { closeSheet(); guard(); return; }
     const lg = document.getElementById('login');
